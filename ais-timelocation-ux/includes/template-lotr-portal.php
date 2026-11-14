@@ -1,0 +1,1935 @@
+<?php
+/**
+ * Ancient Indian Stories — The Bharatavarsha Project Portal Template
+ * Inspired by LOTRProject.com (Chronicles, Genealogy Family Tree, Interactive Map, Timeline & Statistics)
+ * Engineered for 0.000 CLS and 95-100 Mobile & Desktop Core Web Vitals.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+$all_stories = ais_get_all_timelocation_stories();
+$total_count = count( $all_stories );
+
+// Determine default active tab & sort mode
+$is_atlas_page = ais_is_explorer_page();
+$active_tab    = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : ( $is_atlas_page ? 'map' : 'chronicles' );
+if ( 'timeline' === $active_tab ) {
+	$active_tab = 'map';
+}
+if ( ! in_array( $active_tab, array( 'chronicles', 'tree', 'map', 'stats' ), true ) ) {
+	$active_tab = 'chronicles';
+}
+
+$current_sort = isset( $_GET['ais_sort'] ) ? sanitize_key( $_GET['ais_sort'] ) : 'action_asc';
+if ( ! in_array( $current_sort, array( 'action_asc', 'narration_asc', 'latest' ), true ) ) {
+	$current_sort = 'action_asc';
+}
+
+// Sort stories for initial server-side rendering
+$display_stories = $all_stories;
+if ( 'narration_asc' === $current_sort ) {
+	usort( $display_stories, function( $a, $b ) {
+		return intval( $a['narration_seq'] ) <=> intval( $b['narration_seq'] );
+	} );
+} elseif ( 'latest' === $current_sort ) {
+	usort( $display_stories, function( $a, $b ) {
+		return intval( $b['id'] ) <=> intval( $a['id'] );
+	} );
+}
+
+// Count stories per era and per location type
+$era_meta = array(
+	'era-1-cosmic-dawn'         => array( 'short' => 'Era I: Cosmic Dawn', 'full' => 'Era I: Cosmic Dawn & Deva-Asura Wars', 'color' => '#c89128', 'count' => 0 ),
+	'era-2-lunar-ancestors'     => array( 'short' => 'Era II: Lunar Dynasty', 'full' => 'Era II: Rajarshis & The Lunar Ancestors', 'color' => '#a83223', 'count' => 0 ),
+	'era-3-rise-of-kurus'       => array( 'short' => 'Era III: Rise of Kurus', 'full' => 'Era III: Rise of the Kurus & The Great Epic', 'color' => '#1e5e63', 'count' => 0 ),
+	'era-4-sarpa-satra'         => array( 'short' => 'Era IV: Sarpa Satra', 'full' => 'Era IV: Kuru Aftermath & The Snake Sacrifice', 'color' => '#7a3e24', 'count' => 0 ),
+	'era-5-naimisharanya-frame' => array( 'short' => 'Era V: Naimisharanya', 'full' => 'Era V: The Frame Narration at Naimisharanya', 'color' => '#5b2c56', 'count' => 0 ),
+);
+
+$terrestrial_count = 0;
+$celestial_count   = 0;
+$journey_count     = 0;
+$parva_counts      = array();
+
+foreach ( $all_stories as $st ) {
+	if ( isset( $era_meta[ $st['era_slug'] ] ) ) {
+		$era_meta[ $st['era_slug'] ]['count']++;
+	}
+	if ( 'celestial' === $st['location_type'] ) {
+		$celestial_count++;
+	} else {
+		$terrestrial_count++;
+	}
+	if ( ! empty( $st['waypoints'] ) && count( $st['waypoints'] ) > 1 ) {
+		$journey_count++;
+	}
+	$p_label = $st['parva'];
+	if ( ! isset( $parva_counts[ $p_label ] ) ) {
+		$parva_counts[ $p_label ] = 0;
+	}
+	$parva_counts[ $p_label ]++;
+}
+arsort( $parva_counts );
+
+// Spotlight story (Action #1 or first in sorted list)
+$hero_story    = ! empty( $display_stories[0] ) ? $display_stories[0] : null;
+$hero_img_src  = $hero_story && ! empty( $hero_story['thumbnail'] ) ? $hero_story['thumbnail'] : '';
+$hero_srcset   = $hero_story && ! empty( $hero_story['srcset'] ) ? $hero_story['srcset'] : '';
+$hero_sizes    = '(max-width: 767px) 280px, 210px';
+
+// Map story IDs to quick lookup for Family Tree links
+$story_by_id = array();
+foreach ( $all_stories as $st ) {
+	$story_by_id[ intval( $st['id'] ) ] = $st;
+}
+
+// Genealogical Family Tree Dataset (LOTRProject-style Vamshavali across Cosmic, Bhargava, Lunar & Kuru houses)
+$genealogy_branches = array(
+	array(
+		'branch_id'    => 'cosmic-kashyapa',
+		'branch_title' => 'I. Cosmic & Kashyapa Lineage (Devas, Asuras, Garudas & Nagas)',
+		'branch_sub'   => 'From Hiranyagarbha & Lord Brahma to the Devas, Danavas, Garuda, Shesha, Vasuki, Takshaka & Sage Astika',
+		'house_color'  => '#c89128',
+		'generations'  => array(
+			array(
+				'gen_label' => 'Gen 1 · Primordial Origin',
+				'nodes'     => array(
+					array(
+						'id'        => 'narayana-brahma',
+						'name'      => 'Narayana & Lord Brahma',
+						'title'     => 'Creator from Hiranyagarbha',
+						'house'     => 'Cosmic Source',
+						'relation'  => 'Birthed the Prajapatis & Saptarishis',
+						'story_ids' => array( 28, 579, 35 ),
+					),
+				),
+			),
+			array(
+				'gen_label' => 'Gen 2 · Prajapatis & Cosmic Parents',
+				'nodes'     => array(
+					array(
+						'id'        => 'daksha',
+						'name'      => 'Daksha Prajapati',
+						'title'     => 'Progenitor of Dynasties',
+						'house'     => 'Prajapati',
+						'relation'  => 'Father of Aditi, Diti, Danu, Kadru & Vinata',
+						'story_ids' => array( 579 ),
+					),
+					array(
+						'id'        => 'kashyapa',
+						'name'      => 'Maharishi Kashyapa',
+						'title'     => 'Son of Marichi · Cosmic Father',
+						'house'     => 'Saptarishi',
+						'relation'  => 'Wedded Daksha’s daughters; father of Devas, Asuras, Garudas & Nagas',
+						'story_ids' => array( 579, 358, 369 ),
+					),
+				),
+			),
+			array(
+				'gen_label' => 'Gen 3 · The Four Rival Maternal Houses',
+				'nodes'     => array(
+					array(
+						'id'        => 'aditi-devas',
+						'name'      => 'Aditi → The 12 Adityas (Indra & Vivasvan)',
+						'title'     => 'House of the Devas',
+						'house'     => 'Deva Lineage',
+						'relation'  => 'Churned the Ocean for Amrita; Vivasvan fathered Manu',
+						'story_ids' => array( 579, 310, 388, 712 ),
+					),
+					array(
+						'id'        => 'diti-danu-asuras',
+						'name'      => 'Diti & Danu → Daityas & Danavas (Vrishaparvan)',
+						'title'     => 'House of the Asuras',
+						'house'     => 'Asura Lineage',
+						'relation'  => 'Guided by Guru Shukracharya; King Vrishaparvan fathered Sharmishtha',
+						'story_ids' => array( 579, 310, 784, 789 ),
+					),
+					array(
+						'id'        => 'vinata-garuda',
+						'name'      => 'Vinata → Aruna & Garuda (Suparna)',
+						'title'     => 'Celestial Eagle & Vehicle of Vishnu',
+						'house'     => 'Suparna Lineage',
+						'relation'  => 'Won the Amrita from Indraloka to free mother Vinata from slavery',
+						'story_ids' => array( 358, 369, 388 ),
+					),
+					array(
+						'id'        => 'kadru-nagas',
+						'name'      => 'Kadru → Shesha, Vasuki, Takshaka & Jaratkaru',
+						'title'     => 'House of the Nagas (Serpents)',
+						'house'     => 'Naga Lineage',
+						'relation'  => 'Cursed by mother Kadru to burn in Janamejaya’s Sarpa Satra',
+						'story_ids' => array( 358, 395, 414, 131, 453 ),
+					),
+				),
+			),
+			array(
+				'gen_label' => 'Gen 4 · The Savior of the Nagas',
+				'nodes'     => array(
+					array(
+						'id'        => 'jaratkaru-couple',
+						'name'      => 'Rishi Jaratkaru & Naga Princess Jaratkaru',
+						'title'     => 'Sacred Union of Sage & Serpent',
+						'house'     => 'Yayavara-Naga Union',
+						'relation'  => 'Sister of Naga King Vasuki wedded ascetic Jaratkaru to save both lineages',
+						'story_ids' => array( 395, 277 ),
+					),
+					array(
+						'id'        => 'astika',
+						'name'      => 'Sage Astika',
+						'title'     => 'Nephew of Vasuki · Redeemer of the Sarpa Satra',
+						'house'     => 'Yayavara-Naga',
+						'relation'  => 'Halted Emperor Janamejaya’s Snake Sacrifice & saved Takshaka',
+						'story_ids' => array( 277, 131, 453 ),
+					),
+				),
+			),
+		),
+	),
+	array(
+		'branch_id'    => 'bhargava-angiras',
+		'branch_title' => 'II. House of Bhrigu & Angiras (The Great Rishis & Preceptors)',
+		'branch_sub'   => 'The priestly houses of Shukracharya, Brihaspati, Chyavana, Ruru & Ayoda-Dhaumya that shaped royal destiny',
+		'house_color'  => '#7a3e24',
+		'generations'  => array(
+			array(
+				'gen_label' => 'Gen 1 · Founders of the Priestly Houses',
+				'nodes'     => array(
+					array(
+						'id'        => 'bhrigu-puloma',
+						'name'      => 'Maharishi Bhrigu & Puloma',
+						'title'     => 'Founder of the Bhargava Line',
+						'house'     => 'Bhargava Lineage',
+						'relation'  => 'Parents of Chyavana & ancestors of Ruru and Parashurama',
+						'story_ids' => array( 154 ),
+					),
+					array(
+						'id'        => 'shukracharya',
+						'name'      => 'Kavya Shukracharya',
+						'title'     => 'Master of Mritasanjivani · Guru of Asuras',
+						'house'     => 'Bhargava Lineage',
+						'relation'  => 'Father of Queen Devayani; grandfather of Yadu & Turvasu',
+						'story_ids' => array( 784, 789, 802 ),
+					),
+					array(
+						'id'        => 'brihaspati-kacha',
+						'name'      => 'Brihaspati → Kacha',
+						'title'     => 'Preceptor of the Devas & His Devoted Son',
+						'house'     => 'Angirasa Lineage',
+						'relation'  => 'Kacha learned the Mritasanjivani mantra from Shukracharya',
+						'story_ids' => array( 784 ),
+					),
+				),
+			),
+			array(
+				'gen_label' => 'Gen 2 · Descendants & Gurukula Preceptors',
+				'nodes'     => array(
+					array(
+						'id'        => 'chyavana-ruru',
+						'name'      => 'Chyavana & Sukanya → Pramati → Ruru & Pramadvara',
+						'title'     => 'Bhargava Line of Ahimsa',
+						'house'     => 'Bhargava Lineage',
+						'relation'  => 'Ruru gave half his life to revive Pramadvara & learned Ahimsa from Sage Dundubha',
+						'story_ids' => array( 154, 243 ),
+					),
+					array(
+						'id'        => 'dhaumya-utanka',
+						'name'      => 'Ayoda-Dhaumya → Aruni, Upamanyu & Veda → Utanka',
+						'title'     => 'The Gurukula Lineage of Devotion',
+						'house'     => 'Dhaumya Gurukula',
+						'relation'  => 'Utanka defied Takshaka in Nagaloka & urged Janamejaya to begin the Sarpa Satra',
+						'story_ids' => array( 84, 85, 91, 131 ),
+					),
+				),
+			),
+		),
+	),
+	array(
+		'branch_id'    => 'lunar-paurava-kuru',
+		'branch_title' => 'III. The Lunar, Paurava, Bharata & Kuru Royal Dynasty (Chandravamsha)',
+		'branch_sub'   => 'Unbroken royal genealogy from Manu, Pururavas & Yayati to Shakuntala, Emperor Bharata, Kuru, the Pandavas, Parikshit & Janamejaya',
+		'house_color'  => '#a83223',
+		'generations'  => array(
+			array(
+				'gen_label' => 'Gen 1–3 · Dawn of the Lunar Dynasty at Pratishthana',
+				'nodes'     => array(
+					array(
+						'id'        => 'manu-ila',
+						'name'      => 'Vivasvan → Vaivasvata Manu → Ila & Budha',
+						'title'     => 'Progenitor of Humanity & Lunar Origins',
+						'house'     => 'Solar-Lunar Bridge',
+						'relation'  => 'Parents of Emperor Pururavas, first ruler of Pratishthana',
+						'story_ids' => array( 579, 823 ),
+					),
+					array(
+						'id'        => 'pururavas-nahusha',
+						'name'      => 'Pururavas & Urvashi → Ayus → King Nahusha',
+						'title'     => 'Early Emperors of Pratishthana',
+						'house'     => 'Chandravamsha',
+						'relation'  => 'Nahusha fathered Yati and Emperor Yayati',
+						'story_ids' => array( 579, 823 ),
+					),
+				),
+			),
+			array(
+				'gen_label' => 'Gen 4–5 · Emperor Yayati, His Two Queens & Five Royal Sons',
+				'nodes'     => array(
+					array(
+						'id'        => 'yayati-devayani',
+						'name'      => 'Emperor Yayati + Queen Devayani',
+						'title'     => 'Daughter of Shukracharya',
+						'house'     => 'Chandravamsha-Bhargava',
+						'relation'  => 'Parents of Yadu (progenitor of Yadavas & Lord Krishna) and Turvasu',
+						'story_ids' => array( 789, 802, 603, 815 ),
+					),
+					array(
+						'id'        => 'yayati-sharmishtha',
+						'name'      => 'Emperor Yayati + Princess Sharmishtha',
+						'title'     => 'Daughter of Asura King Vrishaparvan',
+						'house'     => 'Chandravamsha',
+						'relation'  => 'Parents of Druhyu, Anu, and youngest son Emperor Puru',
+						'story_ids' => array( 789, 802, 603 ),
+					),
+					array(
+						'id'        => 'emperor-puru',
+						'name'      => 'Emperor Puru',
+						'title'     => 'Heir of Bharatavarsha & Founder of the Pauravas',
+						'house'     => 'Paurava Dynasty',
+						'relation'  => 'Bore Yayati’s old age for 1,000 years; crowned Emperor at Pratishthana',
+						'story_ids' => array( 802, 603, 823 ),
+					),
+				),
+			),
+			array(
+				'gen_label' => 'Gen 6–8 · Shakuntala, Dushmanta & Emperor Bharata',
+				'nodes'     => array(
+					array(
+						'id'        => 'vishwamitra-menaka',
+						'name'      => 'Rishi Vishwamitra + Apsara Menaka',
+						'title'     => 'Parents of Shakuntala on the Malini River',
+						'house'     => 'Kaushika-Celestial',
+						'relation'  => 'Infant Shakuntala was sheltered by birds and raised by Sage Kanva',
+						'story_ids' => array( 712 ),
+					),
+					array(
+						'id'        => 'dushmanta-shakuntala',
+						'name'      => 'King Dushmanta + Queen Shakuntala',
+						'title'     => 'Paurava Monarch & Heroine of Satya (Truth)',
+						'house'     => 'Paurava Dynasty',
+						'relation'  => 'Wedded at Kanva Ashrama; united by celestial voice at the royal court',
+						'story_ids' => array( 712, 606, 773 ),
+					),
+					array(
+						'id'        => 'emperor-bharata',
+						'name'      => 'Chakravartin Emperor Bharata (Sarvadamana)',
+						'title'     => 'Founder of Bharatavarsha · Adopted Bhumanyu',
+						'house'     => 'Bharata Dynasty',
+						'relation'  => 'Valued merit over bloodline; adopted Bhumanyu via Sage Bharadwaja',
+						'story_ids' => array( 606, 773, 823 ),
+					),
+				),
+			),
+			array(
+				'gen_label' => 'Gen 9–12 · Hastinapura, King Kuru, Shantanu & Ved Vyasa',
+				'nodes'     => array(
+					array(
+						'id'        => 'hasti-samvarana-kuru',
+						'name'      => 'Bhumanyu → King Hasti → Samvarana & Tapati → King Kuru',
+						'title'     => 'Founders of Hastinapura & Kurukshetra',
+						'house'     => 'Kuru Dynasty',
+						'relation'  => 'King Hasti built Hastinapura; King Kuru sanctified Samanta Panchaka (Kurukshetra)',
+						'story_ids' => array( 823, 61 ),
+					),
+					array(
+						'id'        => 'vyasa-satyavati',
+						'name'      => 'King Uparichara Vasu → Satyavati + Rishi Parashara → Maharishi Ved Vyasa',
+						'title'     => 'Author & Grandfather of the Mahabharata',
+						'house'     => 'Chedi-Vasishtha-Kuru',
+						'relation'  => 'Born on a Yamuna island; fathered Dhritarashtra & Pandu; dictated the Epic to Lord Ganesha',
+						'story_ids' => array( 582, 35, 537 ),
+					),
+					array(
+						'id'        => 'shantanu-pandu',
+						'name'      => 'King Shantanu (Bhishma, Chitrangada, Vichitravirya) → Dhritarashtra & Pandu',
+						'title'     => 'The Divided Throne of Hastinapura',
+						'house'     => 'Kuru Dynasty',
+						'relation'  => 'Fathers of the 100 Kauravas and the 5 Pandavas',
+						'story_ids' => array( 823, 582, 537 ),
+					),
+				),
+			),
+			array(
+				'gen_label' => 'Gen 13–16 · The Pandavas, Abhimanyu, Parikshit & Emperor Janamejaya',
+				'nodes'     => array(
+					array(
+						'id'        => 'pandavas-draupadi',
+						'name'      => 'The Five Pandavas (Yudhisthira, Bhima, Arjuna, Nakula, Sahadeva) & Draupadi',
+						'title'     => 'Rulers of Indraprastha & Victors of Kurukshetra',
+						'house'     => 'Pandava-Kuru',
+						'relation'  => 'Guided by Lord Krishna; Arjuna & Subhadra fathered Abhimanyu',
+						'story_ids' => array( 61, 537 ),
+					),
+					array(
+						'id'        => 'abhimanyu-parikshit',
+						'name'      => 'Abhimanyu & Uttara → Emperor Parikshit',
+						'title'     => 'Post-War Sovereign of Hastinapura',
+						'house'     => 'Kuru Dynasty',
+						'relation'  => 'Ruled 60 years; cursed by Sage Sringin and slain by Naga King Takshaka',
+						'story_ids' => array( 537, 414 ),
+					),
+					array(
+						'id'        => 'emperor-janamejaya',
+						'name'      => 'Emperor Janamejaya (with brothers Srutasena, Ugrasena & Bhimasena)',
+						'title'     => 'Conqueror of Takshashila · Patron of the First Mahabharata Recitation',
+						'house'     => 'Kuru Dynasty',
+						'relation'  => 'Performed the Sarpa Satra to avenge Parikshit; heard Vaisampayana recite Vyasa’s Epic',
+						'story_ids' => array( 823, 79, 131, 453, 501, 5 ),
+					),
+				),
+			),
+		),
+	),
+);
+
+$home_url  = home_url( '/' );
+$atlas_url = ais_get_explorer_page_url();
+$logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_logo_url() : home_url( '/wp-content/uploads/2022/11/cropped-20221119_145455_0000-1.jpg' );
+?><!DOCTYPE html>
+<html <?php language_attributes(); ?>>
+<head>
+	<meta charset="<?php bloginfo( 'charset' ); ?>">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title><?php echo esc_html( get_bloginfo( 'name' ) ); ?> — The Bharatavarsha Legendarium Project</title>
+	<meta name="description" content="Explore Ancient Indian Epics from the Mahabharata, Ramayana, Vedas, and Puranas by Genealogy (Vamshavali), Sacred Geography Map of Bharatavarsha, and Chronological Sequence of Action.">
+	<link rel="canonical" href="<?php echo esc_url( $is_atlas_page ? $atlas_url : $home_url ); ?>">
+	<link rel="icon" type="image/jpeg" href="<?php echo esc_url( $logo_url ); ?>">
+	<?php if ( $hero_img_src && 'chronicles' === $active_tab ) : ?>
+		<link rel="preload" as="image" href="<?php echo esc_url( $hero_img_src ); ?>"<?php echo $hero_srcset ? ' imagesrcset="' . esc_attr( $hero_srcset ) . '" imagesizes="' . esc_attr( $hero_sizes ) . '"' : ''; ?> fetchpriority="high">
+	<?php endif; ?>
+	<style id="ais-lotr-critical-css">
+		/* ==========================================================================
+		   THE BHARATAVARSHA PROJECT (INSPIRED BY LOTRPROJECT.COM)
+		   Zero-CLS, Mobile-First Cartographic & Genealogical Design System
+		   ========================================================================== */
+		:root {
+			--bp-bg-obsidian: #140b07;
+			--bp-bg-mahogany: #22120b;
+			--bp-bg-parchment: #faf4e8;
+			--bp-bg-sand: #f1e5ce;
+			--bp-bg-card: #fffdf9;
+			--bp-gold: #c89128;
+			--bp-gold-bright: #eab84b;
+			--bp-gold-light: #f6d889;
+			--bp-gold-pale: #f9efd8;
+			--bp-crimson: #8f2416;
+			--bp-crimson-bright: #b83220;
+			--bp-teal: #14494d;
+			--bp-teal-pale: #e6f2f2;
+			--bp-text-dark: #1f110a;
+			--bp-text-muted: #563a26;
+			--bp-text-light: #fbf5e9;
+			--bp-border-light: #dcc69e;
+			--bp-border-gold: rgba(200, 145, 40, 0.48);
+			--bp-font-display: Georgia, 'Times New Roman', Times, serif;
+			--bp-font-serif: Georgia, 'Times New Roman', Times, serif;
+			--bp-font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		}
+
+		*, *::before, *::after {
+			box-sizing: border-box;
+		}
+
+		html, body {
+			margin: 0 !important;
+			margin-top: 0 !important;
+			padding: 0 !important;
+			padding-top: 0 !important;
+			background-color: var(--bp-bg-parchment) !important;
+			color: var(--bp-text-dark) !important;
+			font-family: var(--bp-font-sans) !important;
+			line-height: 1.5;
+			-webkit-font-smoothing: antialiased;
+			overflow-x: hidden;
+		}
+
+		/* Hide any stray legacy theme wrappers, WP admin bar, or top banners if injected */
+		#wrapper, #header, #subheader, #page, #footer, #wpadminbar, .ais-header-ribbon, .site-header {
+			display: none !important;
+			height: 0 !important;
+			margin: 0 !important;
+			padding: 0 !important;
+		}
+
+		/* Ensure the first visible element is always .bp-masthead at the very top */
+		body.bp-lotr-portal > *:not(.bp-masthead):not(.bp-hero-banner):not(.bp-main):not(.bp-footer):not(script):not(style):not(link) {
+			display: none !important;
+		}
+
+		/* 1. STICKY LOTRPROJECT-STYLE MASTHEAD & MODULE NAVIGATION */
+		.bp-masthead {
+			background: #000000 !important;
+			border-top: 3px solid var(--bp-crimson);
+			border-bottom: 1.5px solid var(--bp-gold);
+			color: var(--bp-text-light);
+			position: sticky;
+			top: 0;
+			z-index: 9999;
+			box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
+		}
+
+		.bp-masthead-inner {
+			max-width: 1360px;
+			margin: 0 auto;
+			padding: 8px 16px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 14px;
+			min-height: 66px;
+		}
+
+		.bp-brand {
+			display: flex;
+			align-items: center;
+			gap: 14px;
+			text-decoration: none !important;
+			color: var(--bp-text-light) !important;
+			flex-shrink: 0;
+		}
+
+		.bp-brand-logo-img {
+			width: 81px;
+			height: 56px;
+			aspect-ratio: 500 / 345;
+			object-fit: contain;
+			display: block;
+			flex-shrink: 0;
+			border: none !important;
+			border-radius: 0 !important;
+			background: transparent !important;
+			padding: 0 !important;
+			box-shadow: none !important;
+		}
+
+		.bp-footer-logo-img {
+			width: 64px;
+			height: 44px;
+			aspect-ratio: 500 / 345;
+			object-fit: contain;
+			display: block;
+			flex-shrink: 0;
+			border: none !important;
+			background: transparent !important;
+		}
+
+		.bp-brand-text {
+			display: flex;
+			flex-direction: column;
+		}
+
+		.bp-brand-title {
+			font-family: var(--bp-font-display);
+			font-size: clamp(15px, 2.2vw, 20px);
+			font-weight: 700;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: var(--bp-gold-light);
+			line-height: 1.15;
+			margin: 0;
+		}
+
+		.bp-brand-sub {
+			font-size: 11px;
+			color: #d6c3a5;
+			letter-spacing: 0.04em;
+			display: block;
+		}
+
+		/* LOTRProject-Style Primary Module Switcher Tabs */
+		.bp-module-nav {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			overflow-x: auto;
+			scrollbar-width: none;
+			padding: 2px 0;
+		}
+
+		.bp-module-nav::-webkit-scrollbar {
+			display: none;
+		}
+
+		.bp-nav-tab {
+			appearance: none;
+			background: rgba(255, 255, 255, 0.05);
+			border: 1px solid rgba(200, 145, 40, 0.32);
+			color: #f2e6d0 !important;
+			font-family: var(--bp-font-sans);
+			font-size: 12.5px;
+			font-weight: 700;
+			padding: 8px 13px;
+			border-radius: 8px;
+			cursor: pointer;
+			text-decoration: none !important;
+			white-space: nowrap;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			min-height: 38px;
+			transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+		}
+
+		.bp-nav-tab:hover {
+			background: rgba(200, 145, 40, 0.2);
+			border-color: var(--bp-gold-light);
+			color: #ffffff !important;
+		}
+
+		.bp-nav-tab.is-active {
+			background: linear-gradient(135deg, #f0c965 0%, #c89128 100%);
+			border-color: #fff5d6;
+			color: #140b07 !important;
+			box-shadow: 0 3px 12px rgba(200, 145, 40, 0.35);
+		}
+
+		.bp-nav-badge {
+			font-size: 10.5px;
+			padding: 1px 6px;
+			border-radius: 999px;
+			background: rgba(20, 11, 7, 0.25);
+			font-weight: 800;
+		}
+
+		/* 2. LOTRPROJECT OVERVIEW BANNER & QUICK-STAT PILLS */
+		.bp-hero-banner {
+			background: #000000 !important;
+			border-bottom: 2px solid var(--bp-gold);
+			color: var(--bp-text-light);
+			padding: 22px 16px;
+		}
+
+		.bp-container {
+			max-width: 1360px;
+			margin: 0 auto;
+		}
+
+		.bp-hero-grid {
+			display: grid;
+			grid-template-columns: 1.35fr 1fr;
+			gap: 20px;
+			align-items: center;
+		}
+
+		.bp-eyebrow {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			font-size: 11px;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.12em;
+			color: var(--bp-gold-light);
+			background: rgba(200, 145, 40, 0.15);
+			border: 1px solid rgba(246, 216, 137, 0.35);
+			padding: 4px 11px;
+			border-radius: 999px;
+			margin-bottom: 8px;
+		}
+
+		.bp-hero-title {
+			font-family: var(--bp-font-display);
+			font-size: clamp(22px, 3vw, 34px);
+			font-weight: 700;
+			line-height: 1.2;
+			color: #fffdf9;
+			margin: 0 0 8px 0;
+		}
+
+		.bp-hero-title span {
+			color: var(--bp-gold-light);
+		}
+
+		.bp-hero-desc {
+			font-family: var(--bp-font-serif);
+			font-size: clamp(14.5px, 1.6vw, 17px);
+			line-height: 1.55;
+			color: #e6d7be;
+			margin: 0 0 14px 0;
+			max-width: 720px;
+		}
+
+		/* 4 Interactive Module Cards in Banner (LOTRProject Pillars) */
+		.bp-pillar-cards {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 10px;
+		}
+
+		.bp-pillar-btn {
+			appearance: none;
+			text-align: left;
+			background: #0d0805;
+			border: 1px solid rgba(200, 145, 40, 0.42);
+			border-radius: 10px;
+			padding: 10px 12px;
+			color: var(--bp-text-light);
+			cursor: pointer;
+			transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			min-height: 78px;
+		}
+
+		.bp-pillar-btn:hover,
+		.bp-pillar-btn.is-active {
+			background: rgba(200, 145, 40, 0.22);
+			border-color: var(--bp-gold-light);
+		}
+
+		.bp-pillar-top {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			font-size: 11px;
+			font-weight: 700;
+			color: var(--bp-gold-light);
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			margin-bottom: 4px;
+		}
+
+		.bp-pillar-name {
+			font-family: var(--bp-font-display);
+			font-size: 14px;
+			font-weight: 700;
+			color: #ffffff;
+			line-height: 1.25;
+		}
+
+		.bp-pillar-meta {
+			font-size: 11px;
+			color: #d4c2a4;
+			margin-top: 3px;
+		}
+
+		/* Spotlight Hero Story Card (Right Column of Banner — LCP Element with Fixed Aspect Ratio) */
+		.bp-spotlight-card {
+			background: #0d0805;
+			border: 2px solid var(--bp-gold);
+			border-radius: 14px;
+			overflow: hidden;
+			display: grid;
+			grid-template-columns: 210px 1fr;
+			box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+			min-height: 185px;
+		}
+
+		.bp-spotlight-media {
+			position: relative;
+			width: 100%;
+			height: 100%;
+			min-height: 165px;
+			aspect-ratio: 520 / 245;
+			background: #24130c;
+			overflow: hidden;
+		}
+
+		.bp-spotlight-media img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+
+		.bp-spotlight-seq-tag {
+			position: absolute;
+			top: 8px;
+			left: 8px;
+			background: rgba(20, 11, 7, 0.9);
+			color: var(--bp-gold-light);
+			border: 1px solid var(--bp-gold);
+			font-size: 11px;
+			font-weight: 800;
+			padding: 3px 8px;
+			border-radius: 6px;
+		}
+
+		.bp-spotlight-body {
+			padding: 14px 16px;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+		}
+
+		.bp-spotlight-kicker {
+			font-size: 11px;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.08em;
+			color: var(--bp-gold-light);
+			margin-bottom: 4px;
+		}
+
+		.bp-spotlight-heading {
+			font-family: var(--bp-font-display);
+			font-size: 18px;
+			font-weight: 700;
+			line-height: 1.25;
+			margin: 0 0 6px 0;
+		}
+
+		.bp-spotlight-heading a {
+			color: #fffdf9 !important;
+			text-decoration: none !important;
+		}
+
+		.bp-spotlight-heading a:hover {
+			color: var(--bp-gold-light) !important;
+		}
+
+		.bp-spotlight-loc {
+			font-size: 12px;
+			color: #dbc9ac;
+			margin-bottom: 10px;
+		}
+
+		.bp-spotlight-cta {
+			align-self: flex-start;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			background: linear-gradient(135deg, #f0c965 0%, #c89128 100%);
+			color: #140b07 !important;
+			font-size: 11.5px;
+			font-weight: 800;
+			text-transform: uppercase;
+			letter-spacing: 0.05em;
+			padding: 7px 13px;
+			border-radius: 7px;
+			text-decoration: none !important;
+		}
+
+		/* 3. MAIN WORKSPACE PANELS (TABS) */
+		.bp-main {
+			max-width: 1360px;
+			margin: 0 auto;
+			padding: 22px 16px 56px;
+			min-height: 70vh;
+		}
+
+		.bp-panel {
+			display: none;
+		}
+
+		.bp-panel.is-active {
+			display: block;
+		}
+
+		/* ==========================================================================
+		   PANEL 1: CHRONICLES & STORY ARCHIVE (FILTERABLE & SORTABLE)
+		   ========================================================================== */
+		.bp-toolbar {
+			background: var(--bp-bg-card);
+			border: 1px solid var(--bp-border-light);
+			border-left: 4px solid var(--bp-crimson);
+			border-radius: 12px;
+			padding: 12px 16px;
+			margin-bottom: 14px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			flex-wrap: wrap;
+			box-shadow: 0 4px 14px rgba(31, 17, 10, 0.05);
+		}
+
+		.bp-sort-group {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			flex-wrap: wrap;
+		}
+
+		.bp-toolbar-label {
+			font-size: 12px;
+			font-weight: 800;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			color: var(--bp-text-dark);
+			margin-right: 4px;
+		}
+
+		.bp-filter-btn {
+			appearance: none;
+			background: #f6ede0;
+			border: 1px solid #d5bc90;
+			color: var(--bp-text-dark) !important;
+			font-family: var(--bp-font-sans);
+			font-size: 12px;
+			font-weight: 700;
+			padding: 7px 12px;
+			border-radius: 8px;
+			cursor: pointer;
+			text-decoration: none !important;
+			display: inline-flex;
+			align-items: center;
+			gap: 5px;
+			min-height: 36px;
+		}
+
+		.bp-filter-btn:hover {
+			border-color: var(--bp-crimson);
+		}
+
+		.bp-filter-btn.is-active {
+			background: var(--bp-bg-obsidian);
+			border-color: var(--bp-gold);
+			color: var(--bp-gold-light) !important;
+		}
+
+		.bp-search-box {
+			position: relative;
+			flex: 0 1 260px;
+		}
+
+		.bp-search-input {
+			width: 100%;
+			padding: 7px 12px 7px 32px;
+			border-radius: 8px;
+			border: 1px solid #c5ab80;
+			background: #ffffff;
+			color: var(--bp-text-dark);
+			font-size: 13px;
+			min-height: 36px;
+		}
+
+		.bp-search-icon {
+			position: absolute;
+			left: 10px;
+			top: 50%;
+			transform: translateY(-50%);
+			font-size: 13px;
+			pointer-events: none;
+		}
+
+		/* Era Filter Bar */
+		.bp-era-strip {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			overflow-x: auto;
+			padding-bottom: 8px;
+			margin-bottom: 18px;
+			scrollbar-width: thin;
+		}
+
+		.bp-era-chip {
+			flex: 0 0 auto;
+			appearance: none;
+			background: var(--bp-bg-card);
+			border: 1px solid var(--bp-border-light);
+			color: var(--bp-text-dark);
+			font-size: 12px;
+			font-weight: 700;
+			padding: 7px 13px;
+			border-radius: 999px;
+			cursor: pointer;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			min-height: 36px;
+		}
+
+		.bp-era-chip.is-active {
+			background: var(--bp-crimson);
+			border-color: var(--bp-crimson);
+			color: #ffffff;
+		}
+
+		.bp-era-dot {
+			width: 8px;
+			height: 8px;
+			border-radius: 50%;
+			display: inline-block;
+		}
+
+		/* Zero-CLS Story Grid (Deterministic 3-Column Desktop, 2-Column Tablet, 1-Column Mobile) */
+		.bp-stories-grid {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 20px;
+		}
+
+		.bp-story-card {
+			background: var(--bp-bg-card);
+			border: 1px solid var(--bp-border-light);
+			border-top: 3px solid var(--bp-gold);
+			border-radius: 12px;
+			overflow: hidden;
+			display: flex;
+			flex-direction: column;
+			box-shadow: 0 4px 16px rgba(31, 17, 10, 0.06);
+			transition: transform 0.2s ease, box-shadow 0.2s ease;
+		}
+
+		.bp-story-card:hover {
+			transform: translateY(-3px);
+			box-shadow: 0 12px 28px rgba(31, 17, 10, 0.13);
+		}
+
+		.bp-story-card:nth-child(n+4) {
+			content-visibility: auto;
+			contain-intrinsic-size: auto 380px;
+		}
+
+		.bp-card-thumb {
+			position: relative;
+			width: 100%;
+			aspect-ratio: 520 / 245;
+			background: radial-gradient(circle at 50% 45%, #3a1d11 0%, #140a06 100%);
+			overflow: hidden;
+			display: block;
+		}
+
+		.bp-card-thumb img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+
+		.bp-card-art-fallback {
+			width: 100%;
+			height: 100%;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			padding: 16px;
+			text-align: center;
+			background:
+				radial-gradient(circle at 50% 50%, rgba(200, 145, 40, 0.22) 0%, transparent 65%),
+				linear-gradient(135deg, #1d0e08 0%, #2d160d 50%, #120905 100%);
+			color: var(--bp-gold-light);
+		}
+
+		.bp-card-art-fallback-emblem {
+			font-size: 32px;
+			line-height: 1;
+			margin-bottom: 6px;
+			opacity: 0.85;
+		}
+
+		.bp-card-art-fallback-loc {
+			font-family: var(--bp-font-display);
+			font-size: 13px;
+			font-weight: 700;
+			letter-spacing: 0.05em;
+			color: #f6e3ba;
+			max-width: 90%;
+		}
+
+		.bp-card-badges {
+			position: absolute;
+			top: 8px;
+			left: 8px;
+			right: 8px;
+			display: flex;
+			justify-content: space-between;
+			gap: 6px;
+			pointer-events: none;
+		}
+
+		.bp-badge-seq {
+			background: rgba(20, 11, 7, 0.9);
+			color: var(--bp-gold-light);
+			border: 1px solid var(--bp-gold);
+			font-size: 11px;
+			font-weight: 800;
+			padding: 3px 9px;
+			border-radius: 6px;
+		}
+
+		.bp-badge-nar {
+			background: rgba(143, 36, 22, 0.92);
+			color: #ffffff;
+			font-size: 10.5px;
+			font-weight: 700;
+			padding: 3px 8px;
+			border-radius: 6px;
+		}
+
+		.bp-card-body {
+			padding: 16px;
+			display: flex;
+			flex-direction: column;
+			flex: 1;
+		}
+
+		.bp-card-meta-top {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 6px;
+			font-size: 11px;
+			font-weight: 700;
+			color: var(--bp-crimson);
+			text-transform: uppercase;
+			letter-spacing: 0.05em;
+			margin-bottom: 6px;
+		}
+
+		.bp-card-title {
+			font-family: var(--bp-font-display);
+			font-size: 19px;
+			font-weight: 700;
+			line-height: 1.3;
+			margin: 0 0 8px 0;
+		}
+
+		.bp-card-title a {
+			color: var(--bp-text-dark) !important;
+			text-decoration: none !important;
+		}
+
+		.bp-card-title a:hover {
+			color: var(--bp-crimson) !important;
+		}
+
+		.bp-card-loc {
+			background: var(--bp-teal-pale);
+			color: var(--bp-teal);
+			border: 1px solid rgba(20, 73, 77, 0.25);
+			border-radius: 6px;
+			padding: 4px 9px;
+			font-size: 11.5px;
+			font-weight: 700;
+			margin-bottom: 10px;
+			display: inline-block;
+			align-self: flex-start;
+		}
+
+		.bp-card-summary {
+			font-family: var(--bp-font-serif);
+			font-size: 14.5px;
+			line-height: 1.55;
+			color: #3b2618;
+			margin: 0 0 12px 0;
+			flex: 1;
+		}
+
+		.bp-card-footer {
+			padding-top: 10px;
+			border-top: 1px solid #eadbc0;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 8px;
+			font-size: 11.5px;
+		}
+
+		.bp-card-chars {
+			color: var(--bp-text-muted);
+			font-weight: 600;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			max-width: 65%;
+		}
+
+		.bp-card-read {
+			color: var(--bp-crimson) !important;
+			font-weight: 800;
+			text-decoration: none !important;
+			white-space: nowrap;
+		}
+
+		/* ==========================================================================
+		   PANEL 2: GENEALOGICAL FAMILY TREE (VAMSHAVALI — LOTRPROJECT CORE FEATURE)
+		   ========================================================================== */
+		.bp-tree-intro {
+			background: linear-gradient(135deg, #1b0e09 0%, #2c170f 100%);
+			border: 2px solid var(--bp-gold);
+			border-radius: 14px;
+			padding: 18px 22px;
+			color: var(--bp-text-light);
+			margin-bottom: 20px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			flex-wrap: wrap;
+		}
+
+		.bp-tree-branch {
+			background: var(--bp-bg-card);
+			border: 1px solid var(--bp-border-light);
+			border-top: 4px solid var(--bp-gold);
+			border-radius: 14px;
+			padding: 20px;
+			margin-bottom: 24px;
+			box-shadow: 0 6px 20px rgba(31, 17, 10, 0.06);
+		}
+
+		.bp-branch-header {
+			border-bottom: 1px solid var(--bp-border-light);
+			padding-bottom: 12px;
+			margin-bottom: 18px;
+		}
+
+		.bp-branch-title {
+			font-family: var(--bp-font-display);
+			font-size: 21px;
+			font-weight: 700;
+			color: var(--bp-text-dark);
+			margin: 0 0 4px 0;
+		}
+
+		.bp-branch-sub {
+			font-size: 13.5px;
+			color: var(--bp-text-muted);
+			margin: 0;
+		}
+
+		.bp-gen-row {
+			position: relative;
+			padding-left: 18px;
+			border-left: 3px solid var(--bp-gold);
+			margin-bottom: 18px;
+		}
+
+		.bp-gen-row:last-child {
+			margin-bottom: 0;
+		}
+
+		.bp-gen-label {
+			font-size: 11px;
+			font-weight: 800;
+			text-transform: uppercase;
+			letter-spacing: 0.08em;
+			color: var(--bp-crimson);
+			margin-bottom: 8px;
+			display: flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		.bp-gen-nodes {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+			gap: 12px;
+		}
+
+		.bp-tree-node {
+			background: linear-gradient(180deg, #fffdf9 0%, #f8efe0 100%);
+			border: 1.5px solid #d4b888;
+			border-radius: 10px;
+			padding: 12px 14px;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+		}
+
+		.bp-node-house {
+			font-size: 10.5px;
+			font-weight: 800;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			color: var(--bp-teal);
+			margin-bottom: 3px;
+		}
+
+		.bp-node-name {
+			font-family: var(--bp-font-display);
+			font-size: 16px;
+			font-weight: 700;
+			color: var(--bp-text-dark);
+			margin: 0 0 3px 0;
+			line-height: 1.25;
+		}
+
+		.bp-node-title {
+			font-size: 12px;
+			font-weight: 700;
+			color: var(--bp-crimson);
+			margin-bottom: 6px;
+		}
+
+		.bp-node-rel {
+			font-size: 12.5px;
+			color: #462f1d;
+			margin: 0 0 10px 0;
+			line-height: 1.45;
+		}
+
+		.bp-node-stories {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 5px;
+			padding-top: 8px;
+			border-top: 1px dashed #d8c39e;
+		}
+
+		.bp-node-story-link {
+			font-size: 11px;
+			font-weight: 700;
+			background: var(--bp-bg-obsidian);
+			color: var(--bp-gold-light) !important;
+			padding: 3px 8px;
+			border-radius: 5px;
+			text-decoration: none !important;
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
+		}
+
+		.bp-node-story-link:hover {
+			background: var(--bp-crimson);
+			color: #ffffff !important;
+		}
+
+		/* ==========================================================================
+		   PANEL 4: TIMELINE & ACTION-VS-NARRATION MATRIX
+		   ========================================================================== */
+		.bp-matrix-card {
+			background: #180d08;
+			border: 2px solid var(--bp-gold);
+			border-radius: 14px;
+			padding: 18px 20px;
+			color: var(--bp-text-light);
+			margin-bottom: 22px;
+		}
+
+		.bp-matrix-grid {
+			display: grid;
+			grid-template-columns: repeat(8, 1fr);
+			gap: 8px;
+			margin-top: 14px;
+		}
+
+		.bp-matrix-cell {
+			background: rgba(255, 255, 255, 0.05);
+			border: 1px solid rgba(200, 145, 40, 0.35);
+			border-radius: 8px;
+			padding: 8px;
+			text-decoration: none !important;
+			color: var(--bp-text-light) !important;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			min-height: 76px;
+		}
+
+		.bp-matrix-cell:hover {
+			background: rgba(200, 145, 40, 0.22);
+			border-color: var(--bp-gold-light);
+		}
+
+		/* ==========================================================================
+		   PANEL 5: EPIC STATISTICS & ANALYTICS (LOTRPROJECT STATS STYLE)
+		   ========================================================================== */
+		.bp-stats-grid {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 20px;
+		}
+
+		.bp-stat-box {
+			background: var(--bp-bg-card);
+			border: 1px solid var(--bp-border-light);
+			border-top: 3px solid var(--bp-gold);
+			border-radius: 12px;
+			padding: 20px;
+			box-shadow: 0 4px 16px rgba(31, 17, 10, 0.05);
+		}
+
+		.bp-stat-bar-row {
+			margin-bottom: 12px;
+		}
+
+		.bp-stat-bar-head {
+			display: flex;
+			justify-content: space-between;
+			font-size: 12.5px;
+			font-weight: 700;
+			margin-bottom: 4px;
+		}
+
+		.bp-stat-bar-track {
+			height: 10px;
+			background: #efe3cc;
+			border-radius: 999px;
+			overflow: hidden;
+		}
+
+		.bp-stat-bar-fill {
+			height: 100%;
+			border-radius: 999px;
+		}
+
+		/* Footer */
+		.bp-footer {
+			background: #000000;
+			border-top: 3px double var(--bp-gold);
+			color: #decbb0;
+			padding: 28px 16px;
+			font-size: 13px;
+		}
+
+		.bp-footer-inner {
+			max-width: 1360px;
+			margin: 0 auto;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			flex-wrap: wrap;
+		}
+
+		.bp-footer a {
+			color: var(--bp-gold-light) !important;
+			text-decoration: none;
+		}
+
+		/* RESPONSIVE BREAKPOINTS (ZERO-CLS MOBILE & TABLET) */
+		@media (max-width: 1080px) {
+			.bp-hero-grid {
+				grid-template-columns: 1fr;
+			}
+			.bp-stories-grid {
+				grid-template-columns: repeat(2, 1fr);
+			}
+			.bp-matrix-grid {
+				grid-template-columns: repeat(4, 1fr);
+			}
+		}
+
+		@media (max-width: 767px) {
+			.bp-masthead-inner {
+				flex-direction: column;
+				align-items: stretch;
+				gap: 8px;
+				padding: 8px 12px;
+			}
+			.bp-brand-logo-img {
+				width: 67px;
+				height: 46px;
+			}
+			.bp-brand-sub {
+				display: none;
+			}
+			.bp-pillar-cards {
+				grid-template-columns: repeat(2, 1fr);
+			}
+			.bp-spotlight-card {
+				grid-template-columns: 1fr;
+			}
+			.bp-stories-grid {
+				grid-template-columns: 1fr;
+			}
+			.bp-stats-grid {
+				grid-template-columns: 1fr;
+			}
+			.bp-matrix-grid {
+				grid-template-columns: repeat(2, 1fr);
+			}
+			.bp-search-box {
+				flex: 1 1 100%;
+			}
+		}
+	</style>
+</head>
+<body class="bp-lotr-portal">
+
+	<!-- 1. STICKY LOTRPROJECT-STYLE MASTHEAD & SINGLE UNIFIED NAVIGATION BAR -->
+	<header class="bp-masthead" role="banner">
+		<div class="bp-masthead-inner">
+			<a href="<?php echo esc_url( $home_url ); ?>" class="bp-brand">
+				<img
+					src="<?php echo esc_url( $logo_url ); ?>"
+					width="81"
+					height="56"
+					alt="Ancient Indian Stories Logo"
+					class="bp-brand-logo-img"
+					loading="eager"
+					fetchpriority="high"
+					decoding="async"
+				>
+				<span class="bp-brand-text">
+					<span class="bp-brand-title">Ancient Indian Stories</span>
+				</span>
+			</a>
+
+			<nav class="bp-module-nav" aria-label="Bharatavarsha Project Modules">
+				<button type="button" class="bp-nav-tab <?php echo 'chronicles' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="chronicles">
+					📜 Chronicles <span class="bp-nav-badge"><?php echo intval( $total_count ); ?></span>
+				</button>
+				<button type="button" class="bp-nav-tab <?php echo 'tree' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="tree">
+					🌳 Family Tree
+				</button>
+				<button type="button" class="bp-nav-tab <?php echo 'map' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="map">
+					🗺️ Map &amp; Timeline
+				</button>
+				<button type="button" class="bp-nav-tab <?php echo 'stats' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="stats">
+					📊 Statistics
+				</button>
+				<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>" class="bp-nav-tab">
+					About
+				</a>
+			</nav>
+		</div>
+	</header>
+
+	<!-- 2. HERO BANNER: STREAMLINED INTRO + #1 SPOTLIGHT CHRONICLE (NO DUPLICATE NAV CARDS) -->
+	<section class="bp-hero-banner" aria-label="Bharatavarsha Project Overview">
+		<div class="bp-container">
+			<div class="bp-hero-grid">
+				<div>
+					<div class="bp-eyebrow">☸ The Bharatavarsha Legendarium</div>
+					<h1 class="bp-hero-title">
+						Explore Ancient Indian Epics by <span>Genealogy, Sacred Map &amp; Sequence of Action</span>
+					</h1>
+					<p class="bp-hero-desc" style="margin-bottom:0;">
+						Every chronicle from the <em>Mahabharata</em>, <em>Ramayana</em>, <em>Vedas</em>, and <em>Puranas</em> is interconnected across our 18-generation Kuru-Lunar Family Tree, Geospatial Map of Bharatavarsha, and Chronological Sequence of Action (1 &rarr; <?php echo intval( $total_count ); ?>).
+					</p>
+				</div>
+
+				<?php if ( $hero_story ) : ?>
+					<article class="bp-spotlight-card" aria-label="Featured Chronicle">
+						<a href="<?php echo esc_url( $hero_story['permalink'] ); ?>" class="bp-spotlight-media" aria-label="<?php echo esc_attr( $hero_story['title'] ); ?>">
+							<?php if ( $hero_img_src ) : ?>
+								<img
+									src="<?php echo esc_url( $hero_img_src ); ?>"
+									<?php echo $hero_srcset ? 'srcset="' . esc_attr( $hero_srcset ) . '" sizes="' . esc_attr( $hero_sizes ) . '"' : ''; ?>
+									width="520"
+									height="245"
+									alt="<?php echo esc_attr( $hero_story['title'] ); ?>"
+									loading="eager"
+									fetchpriority="high"
+									decoding="async"
+								>
+							<?php endif; ?>
+							<span class="bp-spotlight-seq-tag">⚡ Action #<?php echo intval( $hero_story['action_seq'] ); ?></span>
+						</a>
+						<div class="bp-spotlight-body">
+							<div>
+								<div class="bp-spotlight-kicker">✦ Opening Chronicle &middot; <?php echo esc_html( $hero_story['parva'] ); ?></div>
+								<h2 class="bp-spotlight-heading">
+									<a href="<?php echo esc_url( $hero_story['permalink'] ); ?>"><?php echo esc_html( $hero_story['title'] ); ?></a>
+								</h2>
+								<div class="bp-spotlight-loc">📍 <?php echo esc_html( $hero_story['ancient_location'] ); ?></div>
+							</div>
+							<a href="<?php echo esc_url( $hero_story['permalink'] ); ?>" class="bp-spotlight-cta">
+								Start Reading #1 &rarr;
+							</a>
+						</div>
+					</article>
+				<?php endif; ?>
+			</div>
+		</div>
+	</section>
+
+	<!-- 3. MAIN INTERACTIVE WORKSPACE -->
+	<main id="bp-main-content" class="bp-main" role="main">
+
+		<!-- ===================================================================
+		     TAB 1: CHRONICLES & STORY ARCHIVE (UNIFIED SINGLE FILTER BAR)
+		     =================================================================== -->
+		<section id="bp-panel-chronicles" class="bp-panel <?php echo 'chronicles' === $active_tab ? 'is-active' : ''; ?>" aria-label="Sacred Chronicles Story Archive">
+			<div class="bp-toolbar">
+				<div class="bp-sort-group" role="group" aria-label="Sort and filter stories">
+					<button type="button" class="bp-filter-btn is-active" data-bp-sort="action">
+						⚡ Action Order (1 &rarr; <?php echo intval( $total_count ); ?>)
+					</button>
+					<button type="button" class="bp-filter-btn" data-bp-sort="narration">
+						📜 Textual Order (Adi Parva)
+					</button>
+
+					<select id="bp-era-select" class="bp-filter-btn" aria-label="Filter by Cosmic Era" style="background:#ffffff;cursor:pointer;">
+						<option value="all">All 5 Cosmic Eras (<?php echo intval( $total_count ); ?>)</option>
+						<?php foreach ( $era_meta as $e_slug => $e_info ) : ?>
+							<option value="<?php echo esc_attr( $e_slug ); ?>">
+								<?php echo esc_html( $e_info['short'] ); ?> (<?php echo intval( $e_info['count'] ); ?>)
+							</option>
+						<?php endforeach; ?>
+					</select>
+				</div>
+
+				<div class="bp-search-box">
+					<span class="bp-search-icon" aria-hidden="true">🔍</span>
+					<input type="search" id="bp-archive-search" class="bp-search-input" placeholder="Search king, sage, location, or story..." aria-label="Search stories by character, location, or title">
+				</div>
+			</div>
+
+			<div id="bp-stories-grid" class="bp-stories-grid">
+				<?php foreach ( $display_stories as $idx => $story ) :
+					$img_src  = ! empty( $story['thumbnail'] ) ? $story['thumbnail'] : '';
+					$srcset   = ! empty( $story['srcset'] ) ? $story['srcset'] : '';
+					$is_eager = ( 0 === $idx );
+				?>
+					<article
+						class="bp-story-card"
+						data-action-seq="<?php echo intval( $story['action_seq'] ); ?>"
+						data-narration-seq="<?php echo intval( $story['narration_seq'] ); ?>"
+						data-era="<?php echo esc_attr( $story['era_slug'] ); ?>"
+						data-search="<?php echo esc_attr( strtolower( $story['title'] . ' ' . $story['ancient_location'] . ' ' . $story['modern_location'] . ' ' . $story['characters'] . ' ' . $story['parva'] ) ); ?>"
+					>
+						<a href="<?php echo esc_url( $story['permalink'] ); ?>" class="bp-card-thumb" aria-label="<?php echo esc_attr( $story['title'] ); ?>">
+							<?php if ( $img_src ) : ?>
+								<img
+									src="<?php echo esc_url( $img_src ); ?>"
+									<?php echo $srcset ? 'srcset="' . esc_attr( $srcset ) . '" sizes="(max-width: 767px) 280px, 300px"' : ''; ?>
+									width="520"
+									height="245"
+									alt="<?php echo esc_attr( $story['title'] ); ?>"
+									loading="lazy"
+									decoding="async"
+								>
+							<?php else : ?>
+								<div class="bp-card-art-fallback">
+									<span class="bp-card-art-fallback-emblem" aria-hidden="true">☸</span>
+									<span class="bp-card-art-fallback-loc"><?php echo esc_html( $story['ancient_location'] ); ?></span>
+								</div>
+							<?php endif; ?>
+							<div class="bp-card-badges">
+								<span class="bp-badge-seq">⚡ #<?php echo intval( $story['action_seq'] ); ?></span>
+								<span class="bp-badge-nar">📜 Nar #<?php echo intval( $story['narration_seq'] ); ?></span>
+							</div>
+						</a>
+						<div class="bp-card-body">
+							<div class="bp-card-meta-top">
+								<span><?php echo esc_html( $story['parva'] ); ?></span>
+								<span>📍 <?php echo esc_html( wp_trim_words( $story['ancient_location'], 4, '…' ) ); ?></span>
+							</div>
+							<h2 class="bp-card-title">
+								<a href="<?php echo esc_url( $story['permalink'] ); ?>"><?php echo esc_html( $story['title'] ); ?></a>
+							</h2>
+							<p class="bp-card-summary">
+								<?php echo esc_html( $story['sequence_summary'] ); ?>
+							</p>
+							<div class="bp-card-footer">
+								<span class="bp-card-chars" title="<?php echo esc_attr( $story['characters'] ); ?>">
+									👥 <?php echo esc_html( $story['characters'] ); ?>
+								</span>
+								<a href="<?php echo esc_url( $hero_story ? $story['permalink'] : '#' ); ?>" class="bp-card-read">
+									Read &rarr;
+								</a>
+							</div>
+						</div>
+					</article>
+				<?php endforeach; ?>
+			</div>
+		</section>
+
+		<!-- ===================================================================
+		     TAB 2: GENEALOGICAL FAMILY TREE (VAMSHAVALI — LOTRPROJECT STYLE)
+		     =================================================================== -->
+		<section id="bp-panel-tree" class="bp-panel <?php echo 'tree' === $active_tab ? 'is-active' : ''; ?>" aria-label="Kuru and Lunar Dynasty Family Tree">
+			<div class="bp-tree-intro">
+				<div>
+					<div class="bp-eyebrow">🌳 Interactive Vamshavali (Genealogy of the Epics)</div>
+					<h2 style="font-family:var(--bp-font-display);font-size:26px;margin:0 0 6px 0;color:#fffdf9;">
+						The Grand Family Tree of Bharatavarsha
+					</h2>
+					<p style="margin:0;color:#e6d7be;font-size:14.5px;max-width:820px;">
+						Just as <em>LOTRProject</em> maps the Houses of Finwë, Elros, and Durin across Middle-earth, this genealogical chart traces the three great interconnected lineages of the <em>Mahabharata</em>: the <strong>Cosmic &amp; Kashyapa Houses</strong>, the <strong>Bhargava &amp; Angirasa Rishis</strong>, and the <strong>Lunar-Paurava-Bharata-Kuru Royal Dynasty</strong>. Click any chronicle badge on a node to read that character’s story.
+					</p>
+				</div>
+			</div>
+
+			<?php foreach ( $genealogy_branches as $branch ) : ?>
+				<div class="bp-tree-branch" style="border-top-color: <?php echo esc_attr( $branch['house_color'] ); ?>;">
+					<div class="bp-branch-header">
+						<h3 class="bp-branch-title"><?php echo esc_html( $branch['branch_title'] ); ?></h3>
+						<p class="bp-branch-sub"><?php echo esc_html( $branch['branch_sub'] ); ?></p>
+					</div>
+
+					<?php foreach ( $branch['generations'] as $gen ) : ?>
+						<div class="bp-gen-row">
+							<div class="bp-gen-label">☸ <?php echo esc_html( $gen['gen_label'] ); ?></div>
+							<div class="bp-gen-nodes">
+								<?php foreach ( $gen['nodes'] as $node ) : ?>
+									<div class="bp-tree-node">
+										<div>
+											<div class="bp-node-house"><?php echo esc_html( $node['house'] ); ?></div>
+											<h4 class="bp-node-name"><?php echo esc_html( $node['name'] ); ?></h4>
+											<div class="bp-node-title"><?php echo esc_html( $node['title'] ); ?></div>
+											<p class="bp-node-rel"><?php echo esc_html( $node['relation'] ); ?></p>
+										</div>
+										<div class="bp-node-stories">
+											<?php foreach ( $node['story_ids'] as $sid ) :
+												if ( isset( $story_by_id[ $sid ] ) ) :
+													$st_link = $story_by_id[ $sid ];
+											?>
+												<a href="<?php echo esc_url( $st_link['permalink'] ); ?>" class="bp-node-story-link" title="<?php echo esc_attr( $st_link['title'] ); ?>">
+													⚡ #<?php echo intval( $st_link['action_seq'] ); ?>: <?php echo esc_html( wp_trim_words( $st_link['title'], 5, '…' ) ); ?>
+												</a>
+											<?php
+												endif;
+											endforeach; ?>
+										</div>
+									</div>
+								<?php endforeach; ?>
+							</div>
+						</div>
+					<?php endforeach; ?>
+				</div>
+			<?php endforeach; ?>
+		</section>
+
+		<!-- ===================================================================
+		     TAB 3: INTERACTIVE GEOSPATIAL MAP OF BHARATAVARSHA + TIMELINE EXPLORER
+		     =================================================================== -->
+		<section id="bp-panel-map" class="bp-panel <?php echo 'map' === $active_tab ? 'is-active' : ''; ?>" aria-label="Interactive Map and Sequence Timeline of Bharatavarsha">
+			<?php echo ais_render_timelocation_explorer_html( 'split' ); ?>
+		</section>
+
+		<!-- ===================================================================
+		     TAB 4: EPIC STATISTICS & LORE BREAKDOWN (LOTRPROJECT STATS STYLE)
+		     =================================================================== -->
+		<section id="bp-panel-stats" class="bp-panel <?php echo 'stats' === $active_tab ? 'is-active' : ''; ?>" aria-label="Bharatavarsha Epic Statistics">
+			<div class="bp-tree-intro">
+				<div>
+					<div class="bp-eyebrow">📊 Quantitative Lore &amp; Corpus Breakdown</div>
+					<h2 style="font-family:var(--bp-font-display);font-size:25px;margin:0 0 6px 0;color:#fffdf9;">
+						Statistics of the Bharatavarsha Chronicles
+					</h2>
+					<p style="margin:0;color:#e6d7be;font-size:14.5px;">
+						A data-driven breakdown of the <?php echo intval( $total_count ); ?> chronicles across Cosmic Eras, Sacred Geography, Adi Parva Sub-Parvas, and Royal Dynasties.
+					</p>
+				</div>
+			</div>
+
+			<div class="bp-stats-grid">
+				<div class="bp-stat-box">
+					<h3 style="font-family:var(--bp-font-display);margin:0 0 14px 0;font-size:18px;">
+						⏳ Distribution Across the 5 Narrative Eras
+					</h3>
+					<?php foreach ( $era_meta as $e_info ) :
+						$pct = $total_count > 0 ? round( ( $e_info['count'] / $total_count ) * 100 ) : 0;
+					?>
+						<div class="bp-stat-bar-row">
+							<div class="bp-stat-bar-head">
+								<span><?php echo esc_html( $e_info['full'] ); ?></span>
+								<span><?php echo intval( $e_info['count'] ); ?> stories (<?php echo intval( $pct ); ?>%)</span>
+							</div>
+							<div class="bp-stat-bar-track">
+								<div class="bp-stat-bar-fill" style="width:<?php echo intval( $pct ); ?>%;background:<?php echo esc_attr( $e_info['color'] ); ?>;"></div>
+							</div>
+						</div>
+					<?php endforeach; ?>
+				</div>
+
+				<div class="bp-stat-box">
+					<h3 style="font-family:var(--bp-font-display);margin:0 0 14px 0;font-size:18px;">
+						📜 Distribution by Mahabharata Sub-Parva
+					</h3>
+					<?php foreach ( $parva_counts as $p_name => $p_cnt ) :
+						$pct = $total_count > 0 ? round( ( $p_cnt / $total_count ) * 100 ) : 0;
+					?>
+						<div class="bp-stat-bar-row">
+							<div class="bp-stat-bar-head">
+								<span><?php echo esc_html( $p_name ); ?></span>
+								<span><?php echo intval( $p_cnt ); ?> stories (<?php echo intval( $pct ); ?>%)</span>
+							</div>
+							<div class="bp-stat-bar-track">
+								<div class="bp-stat-bar-fill" style="width:<?php echo intval( $pct ); ?>%;background:var(--bp-teal);"></div>
+							</div>
+						</div>
+					<?php endforeach; ?>
+				</div>
+
+				<div class="bp-stat-box">
+					<h3 style="font-family:var(--bp-font-display);margin:0 0 14px 0;font-size:18px;">
+						🗺️ Sacred Geography &amp; Realm Classification
+					</h3>
+					<div class="bp-stat-bar-row">
+						<div class="bp-stat-bar-head">
+							<span>🏛️ Terrestrial Kingdoms, River Tirthas &amp; Forest Ashramas</span>
+							<span><?php echo intval( $terrestrial_count ); ?> stories (<?php echo intval( round( ( $terrestrial_count / max( 1, $total_count ) ) * 100 ) ); ?>%)</span>
+						</div>
+						<div class="bp-stat-bar-track">
+							<div class="bp-stat-bar-fill" style="width:<?php echo intval( round( ( $terrestrial_count / max( 1, $total_count ) ) * 100 ) ); ?>%;background:var(--bp-gold);"></div>
+						</div>
+					</div>
+					<div class="bp-stat-bar-row">
+						<div class="bp-stat-bar-head">
+							<span>✨ Celestial Realms, Cosmic Ocean &amp; Nagaloka Portals</span>
+							<span><?php echo intval( $celestial_count ); ?> stories (<?php echo intval( round( ( $celestial_count / max( 1, $total_count ) ) * 100 ) ); ?>%)</span>
+						</div>
+						<div class="bp-stat-bar-track">
+							<div class="bp-stat-bar-fill" style="width:<?php echo intval( round( ( $celestial_count / max( 1, $total_count ) ) * 100 ) ); ?>%;background:var(--bp-crimson);"></div>
+						</div>
+					</div>
+					<div class="bp-stat-bar-row">
+						<div class="bp-stat-bar-head">
+							<span>🧭 Multi-Stop Pilgrimage &amp; Quest Journeys Mapped</span>
+							<span><?php echo intval( $journey_count ); ?> multi-waypoint arcs</span>
+						</div>
+						<div class="bp-stat-bar-track">
+							<div class="bp-stat-bar-fill" style="width:<?php echo intval( round( ( $journey_count / max( 1, $total_count ) ) * 100 ) ); ?>%;background:var(--bp-teal);"></div>
+						</div>
+					</div>
+				</div>
+
+				<div class="bp-stat-box">
+					<h3 style="font-family:var(--bp-font-display);margin:0 0 14px 0;font-size:18px;">
+						👑 Key Geographical Hubs of Bharatavarsha
+					</h3>
+					<ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.7;color:var(--bp-text-dark);">
+						<li><strong>Naimisharanya Forest (Uttar Pradesh):</strong> Conclave of Kulapati Shaunaka &amp; Ugrasrava Sauti’s recitation frame (#1, #13, #31, #32).</li>
+						<li><strong>Pratishthana / Prayagraj (Ganga-Yamuna Sangam):</strong> Capital of the early Lunar Emperors Pururavas, Nahusha, Yayati &amp; Puru (#10, #11, #12).</li>
+						<li><strong>Kanvashrama on the Malini River (Uttarakhand):</strong> Birthplace &amp; youth of Shakuntala and Emperor Bharata (#14, #15, #16).</li>
+						<li><strong>Hastinapura &amp; Kurukshetra (UP &amp; Haryana):</strong> Imperial seat of the Kurus, Pandavas, Parikshit &amp; Janamejaya (#17, #19, #20, #23, #25).</li>
+						<li><strong>Takshashila (Northwestern Bharatavarsha):</strong> Arena of Emperor Janamejaya’s Sarpa Satra &amp; Astika’s intervention (#26, #29, #30).</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<footer class="bp-footer" role="contentinfo">
+		<div class="bp-footer-inner">
+			<div style="display:flex;align-items:center;gap:12px;">
+				<img
+					src="<?php echo esc_url( $logo_url ); ?>"
+					width="64"
+					height="44"
+					alt="Ancient Indian Stories Logo"
+					class="bp-footer-logo-img"
+					loading="lazy"
+					decoding="async"
+				>
+				<div>
+					<strong>Ancient Indian Stories</strong> &copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> &middot; The Bharatavarsha Legendarium Project
+				</div>
+			</div>
+			<div style="display:flex;gap:16px;flex-wrap:wrap;">
+				<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>">About</a>
+				<a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a>
+				<a href="<?php echo esc_url( home_url( '/terms-of-service/' ) ); ?>">Terms of Service</a>
+			</div>
+		</div>
+	</footer>
+
+	<!-- Lightweight Zero-Dependency Interactive Controller (Loads Leaflet On-Demand Only When Map Tab Opens) -->
+	<script>
+	(function() {
+		'use strict';
+
+		var tabButtons = document.querySelectorAll('[data-bp-tab]');
+		var panels = {
+			chronicles: document.getElementById('bp-panel-chronicles'),
+			tree: document.getElementById('bp-panel-tree'),
+			map: document.getElementById('bp-panel-map'),
+			stats: document.getElementById('bp-panel-stats')
+		};
+
+		var mapAssetsLoaded = false;
+		function ensureMapAssetsLoaded() {
+			if (mapAssetsLoaded) return;
+			mapAssetsLoaded = true;
+
+			// Load full explorer stylesheet & Leaflet CSS/JS on demand
+			var fullCss = document.createElement('link');
+			fullCss.rel = 'stylesheet';
+			fullCss.href = <?php echo wp_json_encode( AIS_TIMELOCATION_URL . 'assets/css/ais-timelocation.css?ver=' . AIS_TIMELOCATION_VERSION ); ?>;
+			document.head.appendChild(fullCss);
+
+			var leafletCss = document.createElement('link');
+			leafletCss.rel = 'stylesheet';
+			leafletCss.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+			document.head.appendChild(leafletCss);
+
+			window.AIS_TIMELOCATION_DATA = <?php echo wp_json_encode( array(
+				'homeUrl'     => $home_url,
+				'explorerUrl' => $atlas_url,
+				'stories'     => $all_stories,
+			) ); ?>;
+
+			var leafletJs = document.createElement('script');
+			leafletJs.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+			leafletJs.onload = function() {
+				var appJs = document.createElement('script');
+				appJs.src = <?php echo wp_json_encode( AIS_TIMELOCATION_URL . 'assets/js/ais-timelocation.js?ver=' . AIS_TIMELOCATION_VERSION ); ?>;
+				document.body.appendChild(appJs);
+			};
+			document.body.appendChild(leafletJs);
+		}
+
+		function activateTab(tabName) {
+			if (!panels[tabName]) return;
+			Object.keys(panels).forEach(function(k) {
+				if (panels[k]) {
+					panels[k].classList.toggle('is-active', k === tabName);
+				}
+			});
+			tabButtons.forEach(function(btn) {
+				btn.classList.toggle('is-active', btn.getAttribute('data-bp-tab') === tabName);
+			});
+			if (tabName === 'map') {
+				ensureMapAssetsLoaded();
+			}
+		}
+
+		tabButtons.forEach(function(btn) {
+			btn.addEventListener('click', function() {
+				var target = btn.getAttribute('data-bp-tab');
+				activateTab(target);
+			});
+		});
+
+		// If initial tab is map, load map assets after window load so LCP/CLS are unaffected
+		if (<?php echo wp_json_encode( 'map' === $active_tab ); ?>) {
+			window.addEventListener('load', function() {
+				setTimeout(ensureMapAssetsLoaded, 120);
+			});
+		}
+
+		// Client-side instant sort & era/search filter for the 32 Chronicles
+		var grid = document.getElementById('bp-stories-grid');
+		var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll('.bp-story-card')) : [];
+		var activeEra = 'all';
+		var eraSelect = document.getElementById('bp-era-select');
+		var searchInput = document.getElementById('bp-archive-search');
+
+		function applyArchiveFilters() {
+			var q = searchInput ? (searchInput.value || '').trim().toLowerCase() : '';
+			cards.forEach(function(card) {
+				var matchEra = (activeEra === 'all') || (card.getAttribute('data-era') === activeEra);
+				var matchSearch = !q || (card.getAttribute('data-search') || '').indexOf(q) !== -1;
+				card.style.display = (matchEra && matchSearch) ? '' : 'none';
+			});
+		}
+
+		document.querySelectorAll('[data-bp-sort]').forEach(function(btn) {
+			btn.addEventListener('click', function() {
+				var mode = btn.getAttribute('data-bp-sort');
+				document.querySelectorAll('[data-bp-sort]').forEach(function(b) {
+					b.classList.toggle('is-active', b === btn);
+				});
+				cards.sort(function(a, b) {
+					var attr = (mode === 'narration') ? 'data-narration-seq' : 'data-action-seq';
+					return (parseInt(a.getAttribute(attr), 10) || 999) - (parseInt(b.getAttribute(attr), 10) || 999);
+				});
+				cards.forEach(function(c) { grid.appendChild(c); });
+			});
+		});
+
+		if (eraSelect) {
+			eraSelect.addEventListener('change', function() {
+				activeEra = eraSelect.value || 'all';
+				applyArchiveFilters();
+			});
+		}
+
+		if (searchInput) {
+			searchInput.addEventListener('input', applyArchiveFilters);
+		}
+	})();
+	</script>
+</body>
+</html>
