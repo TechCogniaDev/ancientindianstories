@@ -1477,147 +1477,266 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		}
 
 		/* ==========================================================================
-		   PANEL 2: GENEALOGICAL FAMILY TREE (VAMSHAVALI — LOTRPROJECT CORE FEATURE)
+		   PANEL 2: INTERACTIVE VAMSHAVALI MIND MAP & RIGHT-SIDE INSPECTOR (ZERO BOXES)
 		   ========================================================================== */
-		.bp-tree-intro {
-			background: linear-gradient(135deg, #1b0e09 0%, #2c170f 100%);
-			border: 2px solid var(--bp-gold);
-			border-radius: 14px;
-			padding: 18px 22px;
-			color: var(--bp-text-light);
-			margin-bottom: 20px;
+		.bp-mindmap-controls {
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
-			gap: 16px;
+			gap: 14px 22px;
+			flex-wrap: wrap;
+			padding: 4px 0 14px;
+			margin-bottom: 24px;
+			border-bottom: 1px solid rgba(139, 98, 48, 0.22);
+		}
+
+		.bp-mindmap-tabs {
+			display: flex;
+			align-items: center;
+			gap: 20px;
 			flex-wrap: wrap;
 		}
 
-		.bp-tree-branch {
-			background: var(--bp-bg-card);
-			border: 1px solid var(--bp-border-light);
-			border-top: 4px solid var(--bp-gold);
-			border-radius: 14px;
-			padding: 20px;
-			margin-bottom: 24px;
-			box-shadow: 0 6px 20px rgba(31, 17, 10, 0.06);
+		.bp-mindmap-workspace {
+			display: grid;
+			grid-template-columns: 1.42fr 0.88fr;
+			gap: 34px;
+			align-items: start;
 		}
 
-		.bp-branch-header {
-			border-bottom: 1px solid var(--bp-border-light);
-			padding-bottom: 12px;
-			margin-bottom: 18px;
-		}
-
-		.bp-branch-title {
-			font-family: var(--bp-font-display);
-			font-size: 21px;
-			font-weight: 700;
-			color: var(--bp-text-dark);
-			margin: 0 0 4px 0;
-		}
-
-		.bp-branch-sub {
-			font-size: 13.5px;
-			color: var(--bp-text-muted);
-			margin: 0;
-		}
-
-		.bp-gen-row {
+		.bp-mindmap-stage {
 			position: relative;
-			padding-left: 18px;
-			border-left: 3px solid var(--bp-gold);
-			margin-bottom: 18px;
+			width: 100%;
+			height: 640px;
+			border-radius: 14px;
+			overflow: hidden;
+			background-color: #090d16;
+			background-image:
+				radial-gradient(circle at 40% 45%, rgba(200, 145, 40, 0.11) 0%, transparent 55%),
+				radial-gradient(rgba(246, 216, 137, 0.08) 1px, transparent 1px);
+			background-size: 100% 100%, 26px 26px;
+			box-shadow: 0 22px 50px -16px rgba(6, 11, 20, 0.55);
 		}
 
-		.bp-gen-row:last-child {
-			margin-bottom: 0;
+		.bp-mindmap-svg {
+			width: 100%;
+			height: 100%;
+			display: block;
+			user-select: none;
+			cursor: grab;
+			touch-action: none;
 		}
 
-		.bp-gen-label {
+		.bp-mindmap-svg.is-dragging {
+			cursor: grabbing;
+		}
+
+		.bp-mm-hint {
+			position: absolute;
+			left: 14px;
+			bottom: 12px;
+			z-index: 4;
+			font-size: 11px;
+			color: rgba(226, 216, 198, 0.6);
+			pointer-events: none;
+		}
+
+		.bp-mm-edge {
+			fill: none;
+			stroke-linecap: round;
+			transition: opacity 0.25s ease, stroke-width 0.25s ease;
+		}
+
+		.bp-mm-node {
+			cursor: pointer;
+			transition: opacity 0.25s ease;
+		}
+
+		.bp-mm-node:focus {
+			outline: none;
+		}
+
+		.bp-mm-node-bg {
+			transition: fill 0.2s ease, stroke 0.2s ease, stroke-width 0.2s ease;
+		}
+
+		.bp-mm-node:hover .bp-mm-node-bg {
+			fill: #1b2438;
+			stroke: #fde68a;
+		}
+
+		.bp-mm-node.is-active .bp-mm-node-bg {
+			fill: #24190c;
+			stroke: #f6d889;
+			stroke-width: 2.2;
+		}
+
+		.bp-mm-node.is-dimmed {
+			opacity: 0.34;
+		}
+
+		.bp-mm-node-pulse {
+			fill: none;
+			stroke: #f6d889;
+			stroke-width: 1.8;
+			opacity: 0;
+			transform-box: fill-box;
+			transform-origin: center;
+		}
+
+		.bp-mm-node.is-active .bp-mm-node-pulse {
+			opacity: 0.75;
+			animation: bpPinPulse 2.2s ease-out infinite;
+		}
+
+		/* Right-Side Frameless Individual Inspector */
+		.bp-mm-inspector {
+			border-left: 1px solid rgba(139, 98, 48, 0.22);
+			padding-left: 28px;
+			max-height: 640px;
+			overflow-y: auto;
+			scrollbar-width: thin;
+			scrollbar-color: rgba(139, 98, 48, 0.32) transparent;
+		}
+
+		.bp-mm-insp-kicker {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
 			font-size: 11px;
 			font-weight: 700;
 			text-transform: uppercase;
-			letter-spacing: 0.08em;
-			color: var(--bp-crimson);
-			margin-bottom: 8px;
-			display: flex;
-			align-items: center;
-			gap: 6px;
-		}
-
-		.bp-gen-nodes {
-			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-			gap: 12px;
-		}
-
-		.bp-tree-node {
-			background: linear-gradient(180deg, #fffdf9 0%, #f8efe0 100%);
-			border: 1.5px solid #d4b888;
-			border-radius: 10px;
-			padding: 12px 14px;
-			display: flex;
-			flex-direction: column;
-			justify-content: space-between;
-		}
-
-		.bp-node-house {
-			font-size: 10.5px;
-			font-weight: 700;
-			text-transform: uppercase;
-			letter-spacing: 0.06em;
-			color: var(--bp-teal);
-			margin-bottom: 3px;
-		}
-
-		.bp-node-name {
-			font-family: var(--bp-font-display);
-			font-size: 16px;
-			font-weight: 700;
-			color: var(--bp-text-dark);
-			margin: 0 0 3px 0;
-			line-height: 1.25;
-		}
-
-		.bp-node-title {
-			font-size: 12px;
-			font-weight: 700;
+			letter-spacing: 0.1em;
 			color: var(--bp-crimson);
 			margin-bottom: 6px;
 		}
 
-		.bp-node-rel {
-			font-size: 12.5px;
-			color: #462f1d;
-			margin: 0 0 10px 0;
-			line-height: 1.45;
+		.bp-mm-insp-name {
+			font-family: var(--bp-font-display);
+			font-size: 22px;
+			font-weight: 800;
+			color: var(--bp-text-dark);
+			margin: 0 0 4px;
+			line-height: 1.24;
 		}
 
-		.bp-node-stories {
+		.bp-mm-insp-title {
+			font-size: 13.5px;
+			font-weight: 600;
+			color: #7c542b;
+			margin-bottom: 12px;
+		}
+
+		.bp-mm-insp-bio {
+			font-size: 14px;
+			color: #3d2a1c;
+			line-height: 1.65;
+			margin: 0 0 20px;
+		}
+
+		.bp-mm-insp-group {
+			padding-top: 16px;
+			margin-top: 16px;
+			border-top: 1px solid rgba(139, 98, 48, 0.18);
+		}
+
+		.bp-mm-insp-label {
+			font-size: 10.5px;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.12em;
+			color: #7c6044;
+			margin-bottom: 10px;
+		}
+
+		.bp-mm-rel-list {
 			display: flex;
 			flex-wrap: wrap;
-			gap: 5px;
-			padding-top: 8px;
-			border-top: 1px dashed #d8c39e;
+			gap: 8px 14px;
 		}
 
-		.bp-node-story-link {
-			font-size: 11px;
-			font-weight: 700;
-			background: var(--bp-bg-obsidian);
-			color: var(--bp-gold-light) !important;
-			padding: 3px 8px;
-			border-radius: 5px;
-			text-decoration: none !important;
+		.bp-mm-rel-btn {
+			appearance: none;
+			background: transparent;
+			border: none;
+			border-bottom: 1px solid rgba(143, 36, 22, 0.35);
+			padding: 2px 0;
+			color: var(--bp-text-dark);
+			font-family: var(--bp-font-sans);
+			font-size: 12.5px;
+			font-weight: 600;
+			cursor: pointer;
 			display: inline-flex;
 			align-items: center;
-			gap: 4px;
+			gap: 6px;
+			transition: color 0.16s ease, border-color 0.16s ease;
 		}
 
-		.bp-node-story-link:hover {
-			background: var(--bp-crimson);
-			color: #ffffff !important;
+		.bp-mm-rel-btn:hover {
+			color: var(--bp-crimson);
+			border-bottom-color: var(--bp-crimson);
+		}
+
+		.bp-mm-story-item {
+			display: block;
+			padding: 12px 0;
+			border-bottom: 1px solid rgba(139, 98, 48, 0.14);
+			text-decoration: none !important;
+			color: inherit;
+			transition: padding-left 0.18s ease;
+		}
+
+		.bp-mm-story-item:last-child {
+			border-bottom: none;
+		}
+
+		.bp-mm-story-item:hover {
+			padding-left: 4px;
+		}
+
+		.bp-mm-story-meta {
+			font-size: 10.5px;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.08em;
+			color: var(--bp-crimson);
+			margin-bottom: 3px;
+		}
+
+		.bp-mm-story-title {
+			font-family: var(--bp-font-display);
+			font-size: 14.5px;
+			font-weight: 700;
+			color: var(--bp-text-dark);
+			line-height: 1.32;
+			margin-bottom: 4px;
+			transition: color 0.16s ease;
+		}
+
+		.bp-mm-story-item:hover .bp-mm-story-title {
+			color: var(--bp-crimson);
+		}
+
+		.bp-mm-story-loc {
+			font-size: 12px;
+			color: #7c6044;
+			margin-bottom: 5px;
+		}
+
+		.bp-mm-story-cta {
+			font-size: 12px;
+			font-weight: 700;
+			color: var(--bp-crimson);
+		}
+
+		.bp-mm-legend {
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 10px 18px;
+			padding-top: 12px;
+			font-size: 11.5px;
+			color: #6b523c;
 		}
 
 		/* ==========================================================================
@@ -2528,9 +2647,20 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 				grid-template-columns: repeat(2, minmax(0, 1fr));
 			}
 			.bp-stats-grid,
-			.bp-atlas-workspace {
+			.bp-atlas-workspace,
+			.bp-mindmap-workspace {
 				grid-template-columns: 1fr;
 				gap: 28px;
+			}
+			.bp-mindmap-stage {
+				height: 480px;
+			}
+			.bp-mm-inspector {
+				border-left: none;
+				border-top: 1px solid rgba(139, 98, 48, 0.22);
+				padding-left: 0;
+				padding-top: 22px;
+				max-height: none;
 			}
 			.bp-atlas-timeline-col {
 				border-left: none;
@@ -2823,59 +2953,157 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		</section>
 
 		<!-- ===================================================================
-		     TAB 2: GENEALOGICAL FAMILY TREE (VAMSHAVALI — LOTRPROJECT STYLE)
+		     TAB 2: INTERACTIVE VAMSHAVALI MIND MAP & RIGHT-SIDE INDIVIDUAL INSPECTOR
 		     =================================================================== -->
-		<section id="bp-panel-tree" class="bp-panel <?php echo 'tree' === $active_tab ? 'is-active' : ''; ?>" aria-label="Kuru and Lunar Dynasty Family Tree">
-			<div class="bp-tree-intro">
-				<div>
-					<div class="bp-eyebrow">🌳 Interactive Vamshavali (Genealogy of the Epics)</div>
-					<h2 style="font-family:var(--bp-font-display);font-size:26px;margin:0 0 6px 0;color:#fffdf9;">
-						The Grand Family Tree of Bharatavarsha
-					</h2>
-					<p style="margin:0;color:#e6d7be;font-size:14.5px;max-width:820px;">
-						Just as <em>LOTRProject</em> maps the Houses of Finwë, Elros, and Durin across Middle-earth, this genealogical chart traces the three great interconnected lineages of the <em>Mahabharata</em>: the <strong>Cosmic &amp; Kashyapa Houses</strong>, the <strong>Bhargava &amp; Angirasa Rishis</strong>, and the <strong>Lunar-Paurava-Bharata-Kuru Royal Dynasty</strong>. Click any chronicle badge on a node to read that character’s story.
+		<?php
+		$mindmap_layout = array(
+			'narayana-brahma'      => array( 'x' => 680,  'y' => 520, 'short' => 'Narayana & Brahma',     'parents' => array(),                                      'links' => array() ),
+			'daksha'               => array( 'x' => 465,  'y' => 400, 'short' => 'Daksha Prajapati',      'parents' => array( 'narayana-brahma' ),                   'links' => array( 'kashyapa' ) ),
+			'kashyapa'             => array( 'x' => 465,  'y' => 260, 'short' => 'Maharishi Kashyapa',    'parents' => array( 'narayana-brahma' ),                   'links' => array( 'daksha' ) ),
+			'aditi-devas'          => array( 'x' => 220,  'y' => 120, 'short' => 'Aditi · 12 Adityas',    'parents' => array( 'kashyapa', 'daksha' ),                'links' => array( 'manu-ila' ) ),
+			'diti-danu-asuras'     => array( 'x' => 210,  'y' => 240, 'short' => 'Diti & Danu · Asuras',  'parents' => array( 'kashyapa', 'daksha' ),                'links' => array( 'yayati-sharmishtha' ) ),
+			'vinata-garuda'        => array( 'x' => 210,  'y' => 360, 'short' => 'Vinata · Garuda',       'parents' => array( 'kashyapa', 'daksha' ),                'links' => array() ),
+			'kadru-nagas'          => array( 'x' => 215,  'y' => 490, 'short' => 'Kadru · Nagas',         'parents' => array( 'kashyapa', 'daksha' ),                'links' => array( 'abhimanyu-parikshit' ) ),
+			'jaratkaru-couple'     => array( 'x' => 135,  'y' => 630, 'short' => 'Rishi & Naga Jaratkaru','parents' => array( 'kadru-nagas' ),                       'links' => array() ),
+			'astika'               => array( 'x' => 155,  'y' => 775, 'short' => 'Sage Astika',           'parents' => array( 'jaratkaru-couple' ),                  'links' => array( 'emperor-janamejaya' ) ),
+			'bhrigu-puloma'        => array( 'x' => 495,  'y' => 675, 'short' => 'Bhrigu & Puloma',       'parents' => array( 'narayana-brahma' ),                   'links' => array() ),
+			'shukracharya'         => array( 'x' => 455,  'y' => 815, 'short' => 'Kavya Shukracharya',    'parents' => array( 'bhrigu-puloma' ),                     'links' => array( 'yayati-devayani' ) ),
+			'brihaspati-kacha'     => array( 'x' => 695,  'y' => 745, 'short' => 'Brihaspati · Kacha',    'parents' => array( 'narayana-brahma' ),                   'links' => array( 'shukracharya' ) ),
+			'chyavana-ruru'        => array( 'x' => 345,  'y' => 955, 'short' => 'Chyavana · Ruru',       'parents' => array( 'bhrigu-puloma' ),                     'links' => array() ),
+			'dhaumya-utanka'       => array( 'x' => 625,  'y' => 955, 'short' => 'Dhaumya · Utanka',      'parents' => array( 'brihaspati-kacha' ),                  'links' => array( 'emperor-janamejaya' ) ),
+			'manu-ila'             => array( 'x' => 915,  'y' => 390, 'short' => 'Manu · Ila & Budha',    'parents' => array( 'narayana-brahma' ),                   'links' => array( 'aditi-devas' ) ),
+			'pururavas-nahusha'    => array( 'x' => 1110, 'y' => 275, 'short' => 'Pururavas · Nahusha',   'parents' => array( 'manu-ila' ),                          'links' => array() ),
+			'yayati-devayani'      => array( 'x' => 1105, 'y' => 445, 'short' => 'Yayati + Devayani',     'parents' => array( 'pururavas-nahusha' ),                 'links' => array( 'shukracharya' ) ),
+			'yayati-sharmishtha'   => array( 'x' => 1320, 'y' => 345, 'short' => 'Yayati + Sharmishtha',  'parents' => array( 'pururavas-nahusha' ),                 'links' => array( 'diti-danu-asuras' ) ),
+			'emperor-puru'         => array( 'x' => 1335, 'y' => 505, 'short' => 'Emperor Puru',          'parents' => array( 'yayati-sharmishtha' ),                'links' => array() ),
+			'vishwamitra-menaka'   => array( 'x' => 1545, 'y' => 335, 'short' => 'Vishwamitra + Menaka',  'parents' => array( 'narayana-brahma' ),                   'links' => array() ),
+			'dushmanta-shakuntala' => array( 'x' => 1545, 'y' => 505, 'short' => 'Dushmanta + Shakuntala','parents' => array( 'emperor-puru', 'vishwamitra-menaka' ),'links' => array() ),
+			'emperor-bharata'      => array( 'x' => 1545, 'y' => 660, 'short' => 'Emperor Bharata',       'parents' => array( 'dushmanta-shakuntala' ),              'links' => array() ),
+			'hasti-samvarana-kuru' => array( 'x' => 1335, 'y' => 720, 'short' => 'Hasti · King Kuru',     'parents' => array( 'emperor-bharata' ),                   'links' => array() ),
+			'vyasa-satyavati'      => array( 'x' => 1120, 'y' => 675, 'short' => 'Satyavati · Ved Vyasa', 'parents' => array( 'hasti-samvarana-kuru' ),              'links' => array() ),
+			'shantanu-pandu'       => array( 'x' => 1335, 'y' => 865, 'short' => 'Shantanu · Pandu',      'parents' => array( 'hasti-samvarana-kuru', 'vyasa-satyavati' ), 'links' => array() ),
+			'pandavas-draupadi'    => array( 'x' => 1120, 'y' => 880, 'short' => 'Pandavas & Draupadi',   'parents' => array( 'shantanu-pandu' ),                    'links' => array() ),
+			'abhimanyu-parikshit'  => array( 'x' => 915,  'y' => 940, 'short' => 'Abhimanyu · Parikshit', 'parents' => array( 'pandavas-draupadi' ),                 'links' => array( 'kadru-nagas' ) ),
+			'emperor-janamejaya'   => array( 'x' => 915,  'y' => 1065,'short' => 'Emperor Janamejaya',    'parents' => array( 'abhimanyu-parikshit' ),               'links' => array( 'astika', 'dhaumya-utanka' ) ),
+		);
+
+		$mindmap_nodes = array();
+		foreach ( $genealogy_branches as $br ) {
+			foreach ( $br['generations'] as $gen ) {
+				foreach ( $gen['nodes'] as $nd ) {
+					$nid    = $nd['id'];
+					$pos    = isset( $mindmap_layout[ $nid ] ) ? $mindmap_layout[ $nid ] : array( 'x' => 900, 'y' => 520, 'short' => $nd['name'], 'parents' => array(), 'links' => array() );
+					$linked = array();
+					foreach ( $nd['story_ids'] as $sid ) {
+						if ( isset( $story_by_id[ $sid ] ) ) {
+							$st_obj   = $story_by_id[ $sid ];
+							$linked[] = array(
+								'id'        => intval( $st_obj['id'] ),
+								'action'    => intval( $st_obj['action_seq'] ),
+								'parva'     => $st_obj['parva'],
+								'location'  => $st_obj['ancient_location'],
+								'title'     => $st_obj['title'],
+								'permalink' => $st_obj['permalink'],
+							);
+						}
+					}
+					$mindmap_nodes[] = array(
+						'id'          => $nid,
+						'shortName'   => $pos['short'],
+						'name'        => $nd['name'],
+						'title'       => $nd['title'],
+						'house'       => $nd['house'],
+						'relation'    => $nd['relation'],
+						'genLabel'    => $gen['gen_label'],
+						'branchId'    => $br['branch_id'],
+						'branchTitle' => $br['branch_title'],
+						'color'       => $br['house_color'],
+						'x'           => $pos['x'],
+						'y'           => $pos['y'],
+						'parents'     => $pos['parents'],
+						'links'       => $pos['links'],
+						'stories'     => $linked,
+					);
+				}
+			}
+		}
+		?>
+		<section id="bp-panel-tree" class="bp-panel <?php echo 'tree' === $active_tab ? 'is-active' : ''; ?>" aria-label="Interactive Vamshavali Mind Map">
+			<div class="bp-stats-header">
+				<div class="bp-stats-header-copy">
+					<div class="bp-stats-kicker">Interactive Vamshavali · Genealogy Mind Map</div>
+					<h2 class="bp-stats-title">The Grand Family Tree of Bharatavarsha</h2>
+					<p class="bp-stats-lead">
+						Navigate freely across the interconnected lineages of the <em>Mahabharata</em>—drag to explore, zoom in or out, and click any individual node to inspect their lineage, jump to relatives, and read their associated chronicles.
 					</p>
+				</div>
+
+				<div class="bp-stats-kpis" aria-label="Vamshavali Metrics">
+					<div class="bp-kpi-item">
+						<div class="bp-kpi-val"><?php echo intval( count( $mindmap_nodes ) ); ?></div>
+						<div class="bp-kpi-lbl">Key Figures</div>
+					</div>
+					<div class="bp-kpi-item">
+						<div class="bp-kpi-val">3</div>
+						<div class="bp-kpi-lbl">Great Houses</div>
+					</div>
+					<div class="bp-kpi-item">
+						<div class="bp-kpi-val">18</div>
+						<div class="bp-kpi-lbl">Generations</div>
+					</div>
+					<div class="bp-kpi-item">
+						<div class="bp-kpi-val"><?php echo intval( $total_count ); ?></div>
+						<div class="bp-kpi-lbl">Chronicles</div>
+					</div>
 				</div>
 			</div>
 
-			<?php foreach ( $genealogy_branches as $branch ) : ?>
-				<div class="bp-tree-branch" style="border-top-color: <?php echo esc_attr( $branch['house_color'] ); ?>;">
-					<div class="bp-branch-header">
-						<h3 class="bp-branch-title"><?php echo esc_html( $branch['branch_title'] ); ?></h3>
-						<p class="bp-branch-sub"><?php echo esc_html( $branch['branch_sub'] ); ?></p>
+			<!-- Frameless Mind Map Controls -->
+			<div class="bp-mindmap-controls">
+				<div class="bp-mindmap-tabs" role="group" aria-label="Focus lineage branch">
+					<button type="button" class="bp-filter-btn is-active" data-bp-mm-branch="all">All Lineages</button>
+					<button type="button" class="bp-filter-btn" data-bp-mm-branch="cosmic-kashyapa">Cosmic &amp; Kashyapa</button>
+					<button type="button" class="bp-filter-btn" data-bp-mm-branch="bhargava-angiras">Bhargava &amp; Angirasa</button>
+					<button type="button" class="bp-filter-btn" data-bp-mm-branch="lunar-paurava-kuru">Lunar–Kuru Dynasty</button>
+				</div>
+
+				<div class="bp-search-box" style="width:260px;">
+					<svg class="bp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+					<input type="search" id="bp-mm-search" class="bp-search-input" placeholder="Find king, sage, or house..." aria-label="Search individual in family tree">
+				</div>
+			</div>
+
+			<!-- Split Mind Map Canvas (Left) + Frameless Individual Detail Inspector (Right) -->
+			<div class="bp-mindmap-workspace">
+				<div>
+					<div id="bp-mindmap-stage" class="bp-mindmap-stage">
+						<div class="bp-svg-map-tools" role="group" aria-label="Mind map zoom controls">
+							<button type="button" class="bp-map-tool-btn" data-bp-mm-action="center">Center Selected</button>
+							<button type="button" class="bp-map-tool-btn" data-bp-mm-action="fit">Fit All</button>
+							<span class="bp-map-tool-sep" aria-hidden="true"></span>
+							<button type="button" class="bp-map-tool-btn" data-bp-mm-zoom="in" aria-label="Zoom in">+</button>
+							<button type="button" class="bp-map-tool-btn" data-bp-mm-zoom="out" aria-label="Zoom out">&minus;</button>
+						</div>
+
+						<svg id="bp-mindmap-svg" class="bp-mindmap-svg" viewBox="80 60 1560 1050" role="img" aria-label="Interactive Mind Map of Bharatavarsha Lineages">
+							<g id="bp-mm-edges"></g>
+							<g id="bp-mm-nodes"></g>
+						</svg>
+
+						<div class="bp-mm-hint">Drag to pan &middot; Scroll to zoom &middot; Click any node to inspect &amp; navigate</div>
 					</div>
 
-					<?php foreach ( $branch['generations'] as $gen ) : ?>
-						<div class="bp-gen-row">
-							<div class="bp-gen-label">☸ <?php echo esc_html( $gen['gen_label'] ); ?></div>
-							<div class="bp-gen-nodes">
-								<?php foreach ( $gen['nodes'] as $node ) : ?>
-									<div class="bp-tree-node">
-										<div>
-											<div class="bp-node-house"><?php echo esc_html( $node['house'] ); ?></div>
-											<h4 class="bp-node-name"><?php echo esc_html( $node['name'] ); ?></h4>
-											<div class="bp-node-title"><?php echo esc_html( $node['title'] ); ?></div>
-											<p class="bp-node-rel"><?php echo esc_html( $node['relation'] ); ?></p>
-										</div>
-										<div class="bp-node-stories">
-											<?php foreach ( $node['story_ids'] as $sid ) :
-												if ( isset( $story_by_id[ $sid ] ) ) :
-													$st_link = $story_by_id[ $sid ];
-											?>
-												<a href="<?php echo esc_url( $st_link['permalink'] ); ?>" class="bp-node-story-link" title="<?php echo esc_attr( $st_link['title'] ); ?>">
-													⚡ #<?php echo intval( $st_link['action_seq'] ); ?>: <?php echo esc_html( wp_trim_words( $st_link['title'], 5, '…' ) ); ?>
-												</a>
-											<?php
-												endif;
-											endforeach; ?>
-										</div>
-									</div>
-								<?php endforeach; ?>
-							</div>
-						</div>
-					<?php endforeach; ?>
+					<div class="bp-mm-legend" aria-label="Lineage color legend">
+						<span class="bp-svg-legend-item"><span class="bp-stat-dot" style="background:#eab84b;"></span><span>Cosmic &amp; Kashyapa</span></span>
+						<span class="bp-svg-legend-item"><span class="bp-stat-dot" style="background:#d97745;"></span><span>Bhargava &amp; Angirasa Rishis</span></span>
+						<span class="bp-svg-legend-item"><span class="bp-stat-dot" style="background:#e0523c;"></span><span>Lunar–Paurava–Kuru Dynasty</span></span>
+						<span class="bp-svg-legend-item"><span style="width:16px;height:0;border-top:1.5px dashed #b79557;display:inline-block;"></span><span>Cross-Lineage Union / Destiny</span></span>
+					</div>
 				</div>
-			<?php endforeach; ?>
+
+				<!-- Right-Side Individual Detail & Associated Links Inspector -->
+				<aside id="bp-mm-inspector" class="bp-mm-inspector" aria-live="polite" aria-label="Selected Individual Details"></aside>
+			</div>
 		</section>
 
 		<!-- ===================================================================
@@ -4283,6 +4511,455 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			renderSvgAtlas();
 		}
 
+		/* ======================================================================
+		   INTERACTIVE VAMSHAVALI MIND MAP ENGINE (PAN, ZOOM, FOCUS & INSPECTOR)
+		   ====================================================================== */
+		var MM_NODES = <?php echo wp_json_encode( $mindmap_nodes ); ?>;
+		var MM_BRANCH_COLORS = {
+			'cosmic-kashyapa': '#eab84b',
+			'bhargava-angiras': '#d97745',
+			'lunar-paurava-kuru': '#e0523c'
+		};
+		var mmNodeById = {};
+		var mmChildrenById = {};
+		MM_NODES.forEach(function(n) {
+			mmNodeById[n.id] = n;
+			mmChildrenById[n.id] = [];
+		});
+		MM_NODES.forEach(function(n) {
+			(n.parents || []).forEach(function(pid) {
+				if (mmChildrenById[pid]) mmChildrenById[pid].push(n.id);
+			});
+		});
+
+		var mmSvg = document.getElementById('bp-mindmap-svg');
+		var mmEdgesG = document.getElementById('bp-mm-edges');
+		var mmNodesG = document.getElementById('bp-mm-nodes');
+		var mmInspector = document.getElementById('bp-mm-inspector');
+		var mmSearch = document.getElementById('bp-mm-search');
+
+		var mmState = {
+			inited: false,
+			activeId: 'narayana-brahma',
+			branchFilter: 'all',
+			vb: [80, 60, 1560, 1050],
+			animFrame: null,
+			dragging: false,
+			dragMoved: false,
+			dragStart: null
+		};
+
+		function setMmViewBox(vb) {
+			mmState.vb = vb;
+			if (mmSvg) {
+				mmSvg.setAttribute('viewBox', vb.map(function(n) { return n.toFixed(1); }).join(' '));
+			}
+		}
+
+		function animateMmViewBox(targetVb, durationMs) {
+			if (mmState.animFrame) cancelAnimationFrame(mmState.animFrame);
+			var startVb = mmState.vb.slice();
+			var startTime = performance.now();
+			var dur = durationMs || 380;
+			function tick(now) {
+				var t = Math.min(1, (now - startTime) / dur);
+				var ease = 1 - Math.pow(1 - t, 3);
+				setMmViewBox([
+					startVb[0] + (targetVb[0] - startVb[0]) * ease,
+					startVb[1] + (targetVb[1] - startVb[1]) * ease,
+					startVb[2] + (targetVb[2] - startVb[2]) * ease,
+					startVb[3] + (targetVb[3] - startVb[3]) * ease
+				]);
+				if (t < 1) {
+					mmState.animFrame = requestAnimationFrame(tick);
+				} else {
+					mmState.animFrame = null;
+				}
+			}
+			mmState.animFrame = requestAnimationFrame(tick);
+		}
+
+		function focusMmNode(nodeId, zoomW) {
+			var nd = mmNodeById[nodeId];
+			if (!nd) return;
+			var w = zoomW || Math.min(mmState.vb[2], 980);
+			var h = w * (1050 / 1560);
+			var nx = Math.max(-120, Math.min(1820 - w, nd.x - w / 2));
+			var ny = Math.max(-60, Math.min(1180 - h, nd.y - h / 2));
+			animateMmViewBox([nx, ny, w, h], 420);
+		}
+
+		function getConnectedSet(nodeId) {
+			var set = {};
+			if (!nodeId || !mmNodeById[nodeId]) return set;
+			set[nodeId] = true;
+			var nd = mmNodeById[nodeId];
+			(nd.parents || []).forEach(function(p) { set[p] = true; });
+			(mmChildrenById[nodeId] || []).forEach(function(c) { set[c] = true; });
+			(nd.links || []).forEach(function(l) { set[l] = true; });
+			MM_NODES.forEach(function(other) {
+				if ((other.links || []).indexOf(nodeId) !== -1) set[other.id] = true;
+			});
+			return set;
+		}
+
+		function renderMmInspector(nodeId) {
+			if (!mmInspector) return;
+			var nd = mmNodeById[nodeId];
+			if (!nd) return;
+			var col = MM_BRANCH_COLORS[nd.branchId] || '#eab84b';
+
+			// Build clickable predecessor & descendant/connected lists
+			var parentIds = (nd.parents || []).filter(function(id) { return !!mmNodeById[id]; });
+			var childIds = (mmChildrenById[nodeId] || []).filter(function(id) { return !!mmNodeById[id]; });
+			var crossIds = [];
+			(nd.links || []).forEach(function(id) {
+				if (mmNodeById[id] && crossIds.indexOf(id) === -1 && parentIds.indexOf(id) === -1 && childIds.indexOf(id) === -1) crossIds.push(id);
+			});
+			MM_NODES.forEach(function(other) {
+				if ((other.links || []).indexOf(nodeId) !== -1 && crossIds.indexOf(other.id) === -1 && parentIds.indexOf(other.id) === -1 && childIds.indexOf(other.id) === -1) {
+					crossIds.push(other.id);
+				}
+			});
+
+			var mkRelBtns = function(ids) {
+				return ids.map(function(id) {
+					var rel = mmNodeById[id];
+					var rCol = MM_BRANCH_COLORS[rel.branchId] || '#eab84b';
+					return '<button type="button" class="bp-mm-rel-btn" data-bp-mm-goto="' + escHtml(rel.id) + '">' +
+						'<span class="bp-stat-dot" style="background:' + rCol + ';"></span>' +
+						'<span>' + escHtml(rel.shortName) + '</span>' +
+					'</button>';
+				}).join('');
+			};
+
+			var storiesHtml = '';
+			if (nd.stories && nd.stories.length) {
+				storiesHtml = nd.stories.map(function(st) {
+					return '<a href="' + escHtml(st.permalink) + '" class="bp-mm-story-item">' +
+						'<div class="bp-mm-story-meta">Action #' + st.action + ' &middot; ' + escHtml(st.parva) + '</div>' +
+						'<div class="bp-mm-story-title">' + escHtml(st.title) + '</div>' +
+						'<div class="bp-mm-story-loc">' + escHtml(st.location) + '</div>' +
+						'<span class="bp-mm-story-cta">Read Chronicle &rarr;</span>' +
+					'</a>';
+				}).join('');
+			} else {
+				storiesHtml = '<p style="font-size:13px;color:#7c6044;margin:0;">Explore connected nodes to discover chronicles from this house.</p>';
+			}
+
+			var html =
+				'<div class="bp-mm-insp-kicker">' +
+					'<span class="bp-stat-dot" style="background:' + col + ';"></span>' +
+					'<span>' + escHtml(nd.house) + ' &middot; ' + escHtml(nd.genLabel) + '</span>' +
+				'</div>' +
+				'<h3 class="bp-mm-insp-name">' + escHtml(nd.name) + '</h3>' +
+				'<div class="bp-mm-insp-title">' + escHtml(nd.title) + '</div>' +
+				'<p class="bp-mm-insp-bio">' + escHtml(nd.relation) + '</p>';
+
+			if (parentIds.length) {
+				html += '<div class="bp-mm-insp-group"><div class="bp-mm-insp-label">Lineage Origin / Parents</div><div class="bp-mm-rel-list">' + mkRelBtns(parentIds) + '</div></div>';
+			}
+			if (childIds.length) {
+				html += '<div class="bp-mm-insp-group"><div class="bp-mm-insp-label">Descendants / Next Generation</div><div class="bp-mm-rel-list">' + mkRelBtns(childIds) + '</div></div>';
+			}
+			if (crossIds.length) {
+				html += '<div class="bp-mm-insp-group"><div class="bp-mm-insp-label">Cross-Lineage Unions &amp; Destiny Links</div><div class="bp-mm-rel-list">' + mkRelBtns(crossIds) + '</div></div>';
+			}
+
+			html += '<div class="bp-mm-insp-group">' +
+				'<div class="bp-mm-insp-label">Associated Chronicles (' + (nd.stories ? nd.stories.length : 0) + ')</div>' +
+				storiesHtml +
+			'</div>';
+
+			mmInspector.innerHTML = html;
+
+			mmInspector.querySelectorAll('[data-bp-mm-goto]').forEach(function(btn) {
+				btn.addEventListener('click', function() {
+					var tid = btn.getAttribute('data-bp-mm-goto');
+					selectMmNode(tid, true);
+				});
+			});
+		}
+
+		function selectMmNode(nodeId, shouldFocus) {
+			if (!mmNodeById[nodeId]) return;
+			mmState.activeId = nodeId;
+			var connected = getConnectedSet(nodeId);
+
+			if (mmNodesG) {
+				mmNodesG.querySelectorAll('.bp-mm-node').forEach(function(g) {
+					var id = g.getAttribute('data-mm-id');
+					var isAct = id === nodeId;
+					var isConn = !!connected[id];
+					var matchesBranch = (mmState.branchFilter === 'all') || (mmNodeById[id].branchId === mmState.branchFilter) || id === 'narayana-brahma';
+					g.classList.toggle('is-active', isAct);
+					g.classList.toggle('is-dimmed', !(isConn && matchesBranch) && !isAct);
+					if (isAct && g.parentNode) g.parentNode.appendChild(g);
+				});
+			}
+
+			if (mmEdgesG) {
+				mmEdgesG.querySelectorAll('.bp-mm-edge').forEach(function(path) {
+					var from = path.getAttribute('data-from');
+					var to = path.getAttribute('data-to');
+					var isTouch = (from === nodeId || to === nodeId);
+					var isCross = path.getAttribute('data-cross') === '1';
+					path.setAttribute('stroke-opacity', isTouch ? '0.95' : (isCross ? '0.18' : '0.24'));
+					path.setAttribute('stroke-width', isTouch ? '2.8' : (isCross ? '1.3' : '1.7'));
+					if (isTouch) {
+						path.setAttribute('stroke', '#f6d889');
+					} else {
+						path.setAttribute('stroke', path.getAttribute('data-base-color') || '#8c6c3f');
+					}
+				});
+			}
+
+			renderMmInspector(nodeId);
+			if (shouldFocus) {
+				focusMmNode(nodeId);
+			}
+		}
+
+		function buildMindMapGraph() {
+			if (!mmEdgesG || !mmNodesG) return;
+			mmEdgesG.innerHTML = '';
+			mmNodesG.innerHTML = '';
+
+			var addCurve = function(a, b, color, isCross) {
+				var dx = b.x - a.x;
+				var dy = b.y - a.y;
+				var cx1 = a.x + dx * 0.45;
+				var cy1 = a.y + (Math.abs(dx) < 80 ? dy * 0.35 : 0);
+				var cx2 = b.x - dx * 0.45;
+				var cy2 = b.y - (Math.abs(dx) < 80 ? dy * 0.35 : 0);
+				var d = 'M ' + a.x + ' ' + a.y + ' C ' + cx1.toFixed(1) + ' ' + cy1.toFixed(1) + ', ' + cx2.toFixed(1) + ' ' + cy2.toFixed(1) + ', ' + b.x + ' ' + b.y;
+				var p = document.createElementNS(SVG_NS, 'path');
+				p.setAttribute('class', 'bp-mm-edge');
+				p.setAttribute('d', d);
+				p.setAttribute('data-from', a.id);
+				p.setAttribute('data-to', b.id);
+				p.setAttribute('data-cross', isCross ? '1' : '0');
+				p.setAttribute('data-base-color', color);
+				p.setAttribute('stroke', color);
+				p.setAttribute('stroke-width', isCross ? '1.3' : '1.8');
+				p.setAttribute('stroke-opacity', isCross ? '0.28' : '0.42');
+				if (isCross) p.setAttribute('stroke-dasharray', '5 5');
+				mmEdgesG.appendChild(p);
+			};
+
+			var drawnCross = {};
+			MM_NODES.forEach(function(nd) {
+				var col = MM_BRANCH_COLORS[nd.branchId] || '#eab84b';
+				(nd.parents || []).forEach(function(pid) {
+					if (mmNodeById[pid]) addCurve(mmNodeById[pid], nd, col, false);
+				});
+				(nd.links || []).forEach(function(lid) {
+					if (!mmNodeById[lid]) return;
+					var key = [nd.id, lid].sort().join('|');
+					if (drawnCross[key]) return;
+					drawnCross[key] = true;
+					addCurve(nd, mmNodeById[lid], '#c89128', true);
+				});
+			});
+
+			MM_NODES.forEach(function(nd) {
+				var isRoot = nd.id === 'narayana-brahma';
+				var col = MM_BRANCH_COLORS[nd.branchId] || '#eab84b';
+				var w = isRoot ? 210 : Math.max(156, Math.min(206, nd.shortName.length * 7.6 + 56));
+				var h = isRoot ? 56 : 48;
+				var rx = h / 2;
+
+				var g = document.createElementNS(SVG_NS, 'g');
+				g.setAttribute('class', 'bp-mm-node');
+				g.setAttribute('data-mm-id', nd.id);
+				g.setAttribute('transform', 'translate(' + nd.x + ',' + nd.y + ')');
+				g.setAttribute('tabindex', '0');
+				g.setAttribute('role', 'button');
+				g.setAttribute('aria-label', nd.name + ' — ' + nd.house);
+
+				var pulse = document.createElementNS(SVG_NS, 'rect');
+				pulse.setAttribute('class', 'bp-mm-node-pulse');
+				pulse.setAttribute('x', (-w / 2 - 4).toFixed(1));
+				pulse.setAttribute('y', (-h / 2 - 4).toFixed(1));
+				pulse.setAttribute('width', (w + 8).toFixed(1));
+				pulse.setAttribute('height', (h + 8).toFixed(1));
+				pulse.setAttribute('rx', (rx + 4).toFixed(1));
+				g.appendChild(pulse);
+
+				var bg = document.createElementNS(SVG_NS, 'rect');
+				bg.setAttribute('class', 'bp-mm-node-bg');
+				bg.setAttribute('x', (-w / 2).toFixed(1));
+				bg.setAttribute('y', (-h / 2).toFixed(1));
+				bg.setAttribute('width', w.toFixed(1));
+				bg.setAttribute('height', h.toFixed(1));
+				bg.setAttribute('rx', rx.toFixed(1));
+				bg.setAttribute('fill', isRoot ? '#1d1409' : '#111827');
+				bg.setAttribute('stroke', col);
+				bg.setAttribute('stroke-width', isRoot ? '2' : '1.3');
+				bg.setAttribute('stroke-opacity', isRoot ? '0.95' : '0.68');
+				g.appendChild(bg);
+
+				var dot = document.createElementNS(SVG_NS, 'circle');
+				dot.setAttribute('cx', (-w / 2 + 18).toFixed(1));
+				dot.setAttribute('cy', '0');
+				dot.setAttribute('r', isRoot ? '5.5' : '4.2');
+				dot.setAttribute('fill', col);
+				g.appendChild(dot);
+
+				var nameTxt = document.createElementNS(SVG_NS, 'text');
+				nameTxt.setAttribute('x', (-w / 2 + 30).toFixed(1));
+				nameTxt.setAttribute('y', '-2');
+				nameTxt.setAttribute('fill', '#fffdf8');
+				nameTxt.setAttribute('font-family', 'Cinzel, Georgia, serif');
+				nameTxt.setAttribute('font-size', isRoot ? '12' : '10.8');
+				nameTxt.setAttribute('font-weight', '700');
+				nameTxt.textContent = nd.shortName;
+				g.appendChild(nameTxt);
+
+				var subTxt = document.createElementNS(SVG_NS, 'text');
+				subTxt.setAttribute('x', (-w / 2 + 30).toFixed(1));
+				subTxt.setAttribute('y', '13');
+				subTxt.setAttribute('fill', '#a9b4c7');
+				subTxt.setAttribute('font-family', 'Plus Jakarta Sans, sans-serif');
+				subTxt.setAttribute('font-size', '9');
+				subTxt.setAttribute('font-weight', '500');
+				var stCnt = nd.stories ? nd.stories.length : 0;
+				subTxt.textContent = nd.house + (stCnt ? (' · ' + stCnt + (stCnt === 1 ? ' story' : ' stories')) : '');
+				g.appendChild(subTxt);
+
+				g.addEventListener('click', function(ev) {
+					if (mmState.dragMoved) return;
+					ev.stopPropagation();
+					selectMmNode(nd.id, true);
+				});
+				g.addEventListener('keydown', function(ev) {
+					if (ev.key === 'Enter' || ev.key === ' ') {
+						ev.preventDefault();
+						selectMmNode(nd.id, true);
+					}
+				});
+
+				mmNodesG.appendChild(g);
+			});
+		}
+
+		function initMindMapOnce() {
+			if (mmState.inited) return;
+			mmState.inited = true;
+
+			buildMindMapGraph();
+			selectMmNode(mmState.activeId, false);
+
+			if (mmSvg) {
+				mmSvg.addEventListener('wheel', function(ev) {
+					ev.preventDefault();
+					var vb = mmState.vb.slice();
+					var factor = ev.deltaY > 0 ? 1.14 : 0.88;
+					var newW = Math.max(460, Math.min(2000, vb[2] * factor));
+					var newH = newW * (1050 / 1560);
+					var rect = mmSvg.getBoundingClientRect();
+					var rx = (ev.clientX - rect.left) / Math.max(1, rect.width);
+					var ry = (ev.clientY - rect.top) / Math.max(1, rect.height);
+					setMmViewBox([
+						vb[0] + (vb[2] - newW) * rx,
+						vb[1] + (vb[3] - newH) * ry,
+						newW,
+						newH
+					]);
+				}, { passive: false });
+
+				mmSvg.addEventListener('pointerdown', function(ev) {
+					if (ev.button !== 0) return;
+					if (mmState.animFrame) { cancelAnimationFrame(mmState.animFrame); mmState.animFrame = null; }
+					mmState.dragging = true;
+					mmState.dragMoved = false;
+					mmState.dragStart = { x: ev.clientX, y: ev.clientY, vb: mmState.vb.slice() };
+					mmSvg.classList.add('is-dragging');
+				});
+
+				window.addEventListener('pointermove', function(ev) {
+					if (!mmState.dragging || !mmState.dragStart || !mmSvg) return;
+					var dxPx = ev.clientX - mmState.dragStart.x;
+					var dyPx = ev.clientY - mmState.dragStart.y;
+					if (Math.abs(dxPx) > 4 || Math.abs(dyPx) > 4) mmState.dragMoved = true;
+					var rect = mmSvg.getBoundingClientRect();
+					var vb = mmState.dragStart.vb;
+					var dx = (dxPx / Math.max(1, rect.width)) * vb[2];
+					var dy = (dyPx / Math.max(1, rect.height)) * vb[3];
+					setMmViewBox([vb[0] - dx, vb[1] - dy, vb[2], vb[3]]);
+				});
+
+				window.addEventListener('pointerup', function() {
+					if (!mmState.dragging) return;
+					mmState.dragging = false;
+					if (mmSvg) mmSvg.classList.remove('is-dragging');
+					setTimeout(function() { mmState.dragMoved = false; }, 30);
+				});
+			}
+
+			document.querySelectorAll('[data-bp-mm-branch]').forEach(function(btn) {
+				btn.addEventListener('click', function() {
+					var br = btn.getAttribute('data-bp-mm-branch') || 'all';
+					mmState.branchFilter = br;
+					document.querySelectorAll('[data-bp-mm-branch]').forEach(function(b) {
+						b.classList.toggle('is-active', b === btn);
+					});
+					if (br === 'all') {
+						selectMmNode('narayana-brahma', false);
+						animateMmViewBox([80, 60, 1560, 1050], 420);
+					} else if (br === 'cosmic-kashyapa') {
+						selectMmNode('kashyapa', false);
+						animateMmViewBox([10, 40, 820, 790], 420);
+					} else if (br === 'bhargava-angiras') {
+						selectMmNode('bhrigu-puloma', false);
+						animateMmViewBox([200, 480, 740, 560], 420);
+					} else if (br === 'lunar-paurava-kuru') {
+						selectMmNode('emperor-bharata', false);
+						animateMmViewBox([760, 210, 960, 910], 420);
+					}
+				});
+			});
+
+			document.querySelectorAll('[data-bp-mm-action]').forEach(function(btn) {
+				btn.addEventListener('click', function() {
+					var act = btn.getAttribute('data-bp-mm-action');
+					if (act === 'fit') {
+						animateMmViewBox([80, 60, 1560, 1050], 380);
+					} else {
+						focusMmNode(mmState.activeId, 860);
+					}
+				});
+			});
+
+			document.querySelectorAll('[data-bp-mm-zoom]').forEach(function(btn) {
+				btn.addEventListener('click', function() {
+					var dir = btn.getAttribute('data-bp-mm-zoom');
+					var vb = mmState.vb.slice();
+					var factor = dir === 'in' ? 0.78 : 1.25;
+					var newW = Math.max(460, Math.min(2000, vb[2] * factor));
+					var newH = newW * (1050 / 1560);
+					var cx = vb[0] + vb[2] / 2;
+					var cy = vb[1] + vb[3] / 2;
+					animateMmViewBox([cx - newW / 2, cy - newH / 2, newW, newH], 220);
+				});
+			});
+
+			if (mmSearch) {
+				mmSearch.addEventListener('input', function() {
+					var q = (mmSearch.value || '').trim().toLowerCase();
+					if (!q) return;
+					for (var i = 0; i < MM_NODES.length; i++) {
+						var nd = MM_NODES[i];
+						var hay = (nd.name + ' ' + nd.title + ' ' + nd.house + ' ' + nd.relation).toLowerCase();
+						if (hay.indexOf(q) !== -1) {
+							selectMmNode(nd.id, true);
+							break;
+						}
+					}
+				});
+			}
+		}
+
 		function activateTab(tabName) {
 			if (!panels[tabName]) return;
 			Object.keys(panels).forEach(function(k) {
@@ -4300,6 +4977,9 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			} else {
 				stopMapPlayback();
 			}
+			if (tabName === 'tree') {
+				initMindMapOnce();
+			}
 		}
 
 		tabButtons.forEach(function(btn) {
@@ -4311,6 +4991,9 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 
 		if (<?php echo wp_json_encode( 'map' === $active_tab ); ?>) {
 			initSvgAtlasOnce();
+		}
+		if (<?php echo wp_json_encode( 'tree' === $active_tab ); ?>) {
+			initMindMapOnce();
 		}
 
 		// Client-side instant sort & era/search filter for the 32 Chronicles
