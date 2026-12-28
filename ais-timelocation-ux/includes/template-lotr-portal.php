@@ -508,35 +508,20 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 		.bp-masthead-inner {
 			max-width: 1360px;
 			margin: 0 auto;
-			padding: 8px 16px;
+			padding: 10px 16px;
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
-			gap: 14px;
-			min-height: 66px;
+			gap: 16px;
+			min-height: 58px;
 		}
 
 		.bp-brand {
 			display: flex;
 			align-items: center;
-			gap: 14px;
 			text-decoration: none !important;
 			color: var(--bp-text-light) !important;
 			flex-shrink: 0;
-		}
-
-		.bp-brand-logo-img {
-			width: 81px;
-			height: 56px;
-			aspect-ratio: 500 / 345;
-			object-fit: contain;
-			display: block;
-			flex-shrink: 0;
-			border: none !important;
-			border-radius: 0 !important;
-			background: transparent !important;
-			padding: 0 !important;
-			box-shadow: none !important;
 		}
 
 		.bp-footer-logo-img {
@@ -1522,11 +1507,7 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 				flex-direction: column;
 				align-items: stretch;
 				gap: 8px;
-				padding: 8px 12px;
-			}
-			.bp-brand-logo-img {
-				width: 67px;
-				height: 46px;
+				padding: 10px 12px;
 			}
 			.bp-brand-sub {
 				display: none;
@@ -1568,16 +1549,6 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 	<header class="bp-masthead" role="banner">
 		<div class="bp-masthead-inner">
 			<a href="<?php echo esc_url( $home_url ); ?>" class="bp-brand">
-				<img
-					src="<?php echo esc_url( $logo_url ); ?>"
-					width="81"
-					height="56"
-					alt="Ancient Indian Stories Logo"
-					class="bp-brand-logo-img"
-					loading="eager"
-					fetchpriority="high"
-					decoding="async"
-				>
 				<span class="bp-brand-text">
 					<span class="bp-brand-title">Ancient Indian Stories</span>
 				</span>
