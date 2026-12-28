@@ -789,27 +789,102 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		}
 
 		.bp-hero-launch-btn {
+			position: relative;
+			overflow: hidden;
 			display: inline-flex;
 			align-items: center;
-			gap: 9px;
-			padding: 12px 24px;
-			border-radius: 8px;
-			background: linear-gradient(135deg, #f5d377 0%, #c89128 100%);
+			gap: 12px;
+			padding: 7px 22px 7px 8px;
+			border-radius: 999px;
+			background: linear-gradient(135deg, #f6d884 0%, #d89b2b 58%, #b37416 100%);
 			color: #140b07 !important;
-			font-family: var(--bp-font-display);
-			font-size: 13.5px;
-			font-weight: 800;
-			letter-spacing: 0.05em;
-			text-transform: uppercase;
 			text-decoration: none !important;
-			box-shadow: inset 0 1px 0 rgba(255, 252, 235, 0.52), 0 8px 24px rgba(200, 145, 40, 0.32);
-			transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+			box-shadow:
+				inset 0 1px 0 rgba(255, 252, 235, 0.62),
+				0 0 0 1px rgba(246, 216, 137, 0.35),
+				0 10px 28px -6px rgba(208, 148, 38, 0.48);
+			transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease, filter 0.22s ease;
+		}
+
+		.bp-hero-launch-btn::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: -120%;
+			width: 60%;
+			height: 100%;
+			background: linear-gradient(110deg, transparent 0%, rgba(255, 252, 235, 0.42) 50%, transparent 100%);
+			transition: left 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+			pointer-events: none;
 		}
 
 		.bp-hero-launch-btn:hover {
 			transform: translateY(-2px);
-			filter: brightness(1.06);
-			box-shadow: inset 0 1px 0 rgba(255, 252, 235, 0.65), 0 12px 30px rgba(200, 145, 40, 0.44);
+			filter: brightness(1.05);
+			box-shadow:
+				inset 0 1px 0 rgba(255, 252, 235, 0.75),
+				0 0 0 1px rgba(246, 216, 137, 0.65),
+				0 14px 36px -4px rgba(216, 155, 43, 0.62);
+		}
+
+		.bp-hero-launch-btn:hover::before {
+			left: 145%;
+		}
+
+		.bp-hero-launch-orb {
+			width: 34px;
+			height: 34px;
+			border-radius: 50%;
+			background: #140b07;
+			color: var(--bp-gold-light);
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			flex-shrink: 0;
+			box-shadow: inset 0 1px 2px rgba(246, 216, 137, 0.28), 0 2px 6px rgba(0, 0, 0, 0.35);
+			transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+		}
+
+		.bp-hero-launch-orb svg {
+			width: 13px;
+			height: 13px;
+			margin-left: 2px;
+		}
+
+		.bp-hero-launch-btn:hover .bp-hero-launch-orb {
+			transform: scale(1.07);
+		}
+
+		.bp-hero-launch-text {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.bp-hero-launch-primary {
+			font-family: var(--bp-font-display);
+			font-size: 14px;
+			font-weight: 800;
+			letter-spacing: 0.055em;
+			text-transform: uppercase;
+			color: #140b07;
+			line-height: 1;
+		}
+
+		.bp-hero-launch-sep {
+			width: 1px;
+			height: 14px;
+			background: rgba(20, 11, 7, 0.28);
+			flex-shrink: 0;
+		}
+
+		.bp-hero-launch-sub {
+			font-family: var(--bp-font-sans);
+			font-size: 12px;
+			font-weight: 600;
+			letter-spacing: 0.015em;
+			color: rgba(20, 11, 7, 0.82);
+			line-height: 1;
 		}
 
 		.bp-hero-more-link {
@@ -1602,14 +1677,10 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 	</header>
 
 	<!-- 2. HERO BANNER: KINGDOMS OF JAMBUDVIPA FREE-TO-PLAY GAME PROMO -->
-	<section class="bp-hero-banner" aria-label="Kingdoms of Jambudvipa — Free Browser Grand Strategy MMO">
+	<section class="bp-hero-banner" aria-label="Kingdoms of Jambudvipa">
 		<div class="bp-container">
 			<div class="bp-hero-grid">
 				<div>
-					<div class="bp-eyebrow">
-						<span class="bp-hero-live-dot" aria-hidden="true"></span>
-						Free Browser Grand Strategy MMO
-					</div>
 					<h1 class="bp-hero-title">
 						Kingdoms of <span>Jambudvipa</span>
 					</h1>
@@ -1618,8 +1689,14 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 					</p>
 					<div class="bp-hero-actions">
 						<a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer" class="bp-hero-launch-btn">
-							<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-							<span>Launch Game — Free to Play</span>
+							<span class="bp-hero-launch-orb" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+							</span>
+							<span class="bp-hero-launch-text">
+								<span class="bp-hero-launch-primary">Launch Game</span>
+								<span class="bp-hero-launch-sep" aria-hidden="true"></span>
+								<span class="bp-hero-launch-sub">Free to Play</span>
+							</span>
 						</a>
 						<a href="<?php echo esc_url( $game_page ); ?>" class="bp-hero-more-link">
 							<span>Know More</span>
@@ -1643,7 +1720,7 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 							src="<?php echo esc_url( $game_cover_url ); ?>"
 							width="1200"
 							height="630"
-							alt="Kingdoms of Jambudvipa — Free Browser Grand Strategy MMO"
+							alt="Kingdoms of Jambudvipa — Historical Grand Strategy Game"
 							loading="eager"
 							fetchpriority="high"
 							decoding="async"
@@ -1651,7 +1728,6 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 					</a>
 					<div class="bp-game-era-caption">
 						<span><strong>4 Eras:</strong> Age of Itihasa &middot; Chakravartins &middot; Suvarna Yuga &middot; Citadels &amp; Fire</span>
-						<span>Desktop &amp; Mobile Browser</span>
 					</div>
 				</div>
 			</div>

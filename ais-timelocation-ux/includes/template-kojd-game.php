@@ -188,7 +188,7 @@ $donation_tiers = array(
 		"genre": ["Grand Strategy", "MMO", "Historical Strategy", "4X"],
 		"gamePlatform": "Web Browser",
 		"applicationCategory": "Game",
-		"operatingSystem": "Any (Desktop & Mobile Browser)",
+		"operatingSystem": "Desktop Web Browser",
 		"offers": {
 			"@type": "Offer",
 			"price": "0",
@@ -1380,7 +1380,7 @@ $donation_tiers = array(
 								<div class="kj-emblem-sub">Sign in with Email, Google, or Mobile SMS</div>
 							</div>
 						</div>
-						<span class="kj-browser-tag">Desktop &amp; Mobile</span>
+						<span class="kj-browser-tag">Desktop Browser</span>
 					</div>
 				</div>
 			</div>
