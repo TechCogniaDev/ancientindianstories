@@ -392,25 +392,26 @@ $genealogy_branches = array(
 	),
 );
 
-$home_url  = home_url( '/' );
-$atlas_url = ais_get_explorer_page_url();
-$game_page = function_exists( 'ais_get_kojd_game_page_url' ) ? ais_get_kojd_game_page_url() : home_url( '/kingdoms-of-jambudvipa/' );
-$logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_logo_url() : home_url( '/wp-content/uploads/2022/11/cropped-20221119_145455_0000-1.jpg' );
+$home_url       = home_url( '/' );
+$atlas_url      = ais_get_explorer_page_url();
+$game_page      = function_exists( 'ais_get_kojd_game_page_url' ) ? ais_get_kojd_game_page_url() : home_url( '/kingdoms-of-jambudvipa/' );
+$game_url       = defined( 'AIS_KOJD_GAME_URL' ) ? AIS_KOJD_GAME_URL : 'https://kojd.ancientindianstories.com/';
+$game_cover_url = 'https://kojd.ancientindianstories.com/images/og-cover.jpg';
+$logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_logo_url() : home_url( '/wp-content/uploads/2022/11/cropped-20221119_145455_0000-1.jpg' );
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title><?php echo esc_html( get_bloginfo( 'name' ) ); ?> — The Bharatavarsha Legendarium Project</title>
-	<meta name="description" content="Explore Ancient Indian Epics from the Mahabharata, Ramayana, Vedas, and Puranas by Genealogy (Vamshavali), Sacred Geography Map of Bharatavarsha, and Chronological Sequence of Action.">
+	<meta name="description" content="Explore Ancient Indian Epics from the Mahabharata, Ramayana, Vedas, and Puranas by Genealogy (Vamshavali), Sacred Geography Map of Bharatavarsha, and play Kingdoms of Jambudvipa free in your browser.">
 	<link rel="canonical" href="<?php echo esc_url( $is_atlas_page ? $atlas_url : $home_url ); ?>">
 	<link rel="icon" type="image/jpeg" href="<?php echo esc_url( $logo_url ); ?>">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="preconnect" href="https://kojd.ancientindianstories.com">
 	<link href="<?php echo esc_url( defined( 'AIS_GOOGLE_FONTS_URL' ) ? AIS_GOOGLE_FONTS_URL : 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap' ); ?>" rel="stylesheet">
-	<?php if ( $hero_img_src && 'chronicles' === $active_tab ) : ?>
-		<link rel="preload" as="image" href="<?php echo esc_url( $hero_img_src ); ?>"<?php echo $hero_srcset ? ' imagesrcset="' . esc_attr( $hero_srcset ) . '" imagesizes="' . esc_attr( $hero_sizes ) . '"' : ''; ?> fetchpriority="high">
-	<?php endif; ?>
+	<link rel="preload" as="image" href="<?php echo esc_url( $game_cover_url ); ?>" fetchpriority="high">
 	<style id="ais-lotr-critical-css">
 		/* ==========================================================================
 		   THE BHARATAVARSHA PROJECT (INSPIRED BY LOTRPROJECT.COM)
@@ -695,10 +696,10 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 			color: var(--bp-gold-light) !important;
 		}
 
-		/* 2. FRAMELESS EDITORIAL HERO BANNER (ZERO BOXES) */
+		/* 2. FRAMELESS EDITORIAL HERO BANNER — KINGDOMS OF JAMBUDVIPA PROMO (ZERO BOXES) */
 		.bp-hero-banner {
 			background:
-				radial-gradient(ellipse 52% 85% at 74% 50%, rgba(200, 145, 40, 0.1) 0%, transparent 70%),
+				radial-gradient(ellipse 52% 85% at 74% 50%, rgba(200, 145, 40, 0.12) 0%, transparent 70%),
 				#000000 !important;
 			border-bottom: 1px solid rgba(200, 145, 40, 0.32);
 			color: var(--bp-text-light);
@@ -712,8 +713,8 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 
 		.bp-hero-grid {
 			display: grid;
-			grid-template-columns: 1.18fr 1fr;
-			gap: 36px;
+			grid-template-columns: 1.12fr 0.96fr;
+			gap: 40px;
 			align-items: center;
 		}
 
@@ -741,12 +742,21 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 			flex-shrink: 0;
 		}
 
+		.bp-hero-live-dot {
+			width: 7px;
+			height: 7px;
+			border-radius: 50%;
+			background: #10b981;
+			box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+			flex-shrink: 0;
+		}
+
 		.bp-hero-title {
 			font-family: var(--bp-font-display);
-			font-size: clamp(24px, 3.1vw, 37px);
+			font-size: clamp(26px, 3.4vw, 42px);
 			font-weight: 800;
-			line-height: 1.18;
-			letter-spacing: 0.015em;
+			line-height: 1.14;
+			letter-spacing: 0.02em;
 			color: #fffdf8;
 			margin: 0 0 12px 0;
 		}
@@ -761,13 +771,76 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 			font-weight: 400;
 			line-height: 1.68;
 			color: #cfc3af;
-			margin: 0 0 18px 0;
-			max-width: 640px;
+			margin: 0 0 22px 0;
+			max-width: 610px;
 		}
 
 		.bp-hero-desc em {
 			color: #f2e4ca;
 			padding-right: 0.1em;
+		}
+
+		.bp-hero-actions {
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 18px 26px;
+			margin-bottom: 22px;
+		}
+
+		.bp-hero-launch-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 9px;
+			padding: 12px 24px;
+			border-radius: 8px;
+			background: linear-gradient(135deg, #f5d377 0%, #c89128 100%);
+			color: #140b07 !important;
+			font-family: var(--bp-font-display);
+			font-size: 13.5px;
+			font-weight: 800;
+			letter-spacing: 0.05em;
+			text-transform: uppercase;
+			text-decoration: none !important;
+			box-shadow: inset 0 1px 0 rgba(255, 252, 235, 0.52), 0 8px 24px rgba(200, 145, 40, 0.32);
+			transition: transform 0.18s ease, filter 0.18s ease, box-shadow 0.18s ease;
+		}
+
+		.bp-hero-launch-btn:hover {
+			transform: translateY(-2px);
+			filter: brightness(1.06);
+			box-shadow: inset 0 1px 0 rgba(255, 252, 235, 0.65), 0 12px 30px rgba(200, 145, 40, 0.44);
+		}
+
+		.bp-hero-more-link {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+			background: transparent;
+			color: var(--bp-gold-light) !important;
+			font-size: 13.5px;
+			font-weight: 600;
+			letter-spacing: 0.025em;
+			padding: 4px 0 5px;
+			border: none;
+			border-bottom: 1px solid rgba(246, 216, 137, 0.45);
+			text-decoration: none !important;
+			transition: color 0.18s ease, border-color 0.18s ease;
+		}
+
+		.bp-hero-more-link svg {
+			width: 15px;
+			height: 15px;
+			transition: transform 0.18s ease;
+		}
+
+		.bp-hero-more-link:hover {
+			color: #ffffff !important;
+			border-bottom-color: var(--bp-gold-light);
+		}
+
+		.bp-hero-more-link:hover svg {
+			transform: translateX(4px);
 		}
 
 		.bp-hero-meta-strip {
@@ -794,127 +867,52 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 			flex-shrink: 0;
 		}
 
-		/* Frameless Spotlight Feature (Right Column — LCP Element with Fixed Aspect Ratio) */
-		.bp-spotlight-card {
-			background: transparent;
-			border: none;
+		/* Frameless Game Artwork Showcase (Right Column — LCP Element with Fixed Aspect Ratio) */
+		.bp-game-showcase {
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
 			border-left: 1px solid rgba(200, 145, 40, 0.22);
-			border-radius: 0;
-			padding-left: 34px;
-			display: grid;
-			grid-template-columns: 224px 1fr;
-			gap: 22px;
-			align-items: center;
-			box-shadow: none;
+			padding-left: 36px;
 		}
 
-		.bp-spotlight-media {
+		.bp-game-artwork-link {
 			position: relative;
-			width: 100%;
-			aspect-ratio: 16 / 10;
-			border-radius: 10px;
-			background: #140b07;
-			overflow: hidden;
 			display: block;
-			box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(200, 145, 40, 0.18);
+			width: 100%;
+			aspect-ratio: 1200 / 630;
+			border-radius: 12px;
+			overflow: hidden;
+			background: #0d121f;
+			box-shadow: 0 20px 48px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(200, 145, 40, 0.2);
 		}
 
-		.bp-spotlight-media img {
+		.bp-game-artwork-link img {
 			width: 100%;
 			height: 100%;
 			object-fit: cover;
 			display: block;
-			transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+			transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 		}
 
-		.bp-spotlight-media:hover img {
-			transform: scale(1.04);
+		.bp-game-artwork-link:hover img {
+			transform: scale(1.03);
 		}
 
-		.bp-spotlight-body {
-			padding: 0;
+		.bp-game-era-caption {
 			display: flex;
-			flex-direction: column;
-			justify-content: center;
-			gap: 8px;
-		}
-
-		.bp-spotlight-kicker {
-			font-size: 11px;
-			font-weight: 700;
-			text-transform: uppercase;
-			letter-spacing: 0.12em;
-			color: var(--bp-gold-bright);
-		}
-
-		.bp-spotlight-heading {
-			font-family: var(--bp-font-display);
-			font-size: clamp(17px, 1.75vw, 20px);
-			font-weight: 700;
-			line-height: 1.28;
-			margin: 0;
-		}
-
-		.bp-spotlight-heading a {
-			color: #fffdf8 !important;
-			text-decoration: none !important;
-			transition: color 0.18s ease;
-		}
-
-		.bp-spotlight-heading a:hover {
-			color: var(--bp-gold-light) !important;
-		}
-
-		.bp-spotlight-loc {
-			display: inline-flex;
-			align-items: flex-start;
-			gap: 6px;
-			font-size: 12.5px;
-			color: #b7a88f;
-			line-height: 1.45;
-		}
-
-		.bp-spotlight-loc svg {
-			width: 14px;
-			height: 14px;
-			flex-shrink: 0;
-			margin-top: 2px;
-			color: var(--bp-gold-bright);
-			opacity: 0.85;
-		}
-
-		.bp-spotlight-cta {
-			align-self: flex-start;
-			display: inline-flex;
 			align-items: center;
-			gap: 8px;
-			background: transparent;
-			color: var(--bp-gold-light) !important;
-			font-size: 13px;
+			justify-content: space-between;
+			gap: 12px;
+			flex-wrap: wrap;
+			font-size: 11.5px;
+			color: #a69984;
+			letter-spacing: 0.02em;
+		}
+
+		.bp-game-era-caption strong {
+			color: var(--bp-gold-light);
 			font-weight: 600;
-			letter-spacing: 0.03em;
-			padding: 4px 0 5px;
-			margin-top: 4px;
-			border: none;
-			border-bottom: 1px solid rgba(246, 216, 137, 0.45);
-			border-radius: 0;
-			text-decoration: none !important;
-			transition: color 0.18s ease, border-color 0.18s ease;
-		}
-
-		.bp-spotlight-cta svg {
-			width: 15px;
-			height: 15px;
-			transition: transform 0.18s ease;
-		}
-
-		.bp-spotlight-cta:hover {
-			color: #ffffff !important;
-			border-bottom-color: var(--bp-gold-light);
-		}
-
-		.bp-spotlight-cta:hover svg {
-			transform: translateX(4px);
 		}
 
 		/* 3. MAIN WORKSPACE PANELS (TABS) */
@@ -1506,7 +1504,7 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 				grid-template-columns: 1fr;
 				gap: 26px;
 			}
-			.bp-spotlight-card {
+			.bp-game-showcase {
 				border-left: none;
 				border-top: 1px solid rgba(200, 145, 40, 0.22);
 				padding-left: 0;
@@ -1543,9 +1541,7 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 			.bp-hero-banner {
 				padding: 24px 14px 28px;
 			}
-			.bp-spotlight-card {
-				grid-template-columns: 1fr;
-				gap: 14px;
+			.bp-game-showcase {
 				padding-top: 20px;
 			}
 			.bp-stories-grid {
@@ -1605,59 +1601,59 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 		</div>
 	</header>
 
-	<!-- 2. HERO BANNER: FRAMELESS EDITORIAL INTRO + BORDERLESS SPOTLIGHT CHRONICLE -->
-	<section class="bp-hero-banner" aria-label="Bharatavarsha Project Overview">
+	<!-- 2. HERO BANNER: KINGDOMS OF JAMBUDVIPA FREE-TO-PLAY GAME PROMO -->
+	<section class="bp-hero-banner" aria-label="Kingdoms of Jambudvipa — Free Browser Grand Strategy MMO">
 		<div class="bp-container">
 			<div class="bp-hero-grid">
 				<div>
-					<div class="bp-eyebrow">The Bharatavarsha Legendarium</div>
+					<div class="bp-eyebrow">
+						<span class="bp-hero-live-dot" aria-hidden="true"></span>
+						Free Browser Grand Strategy MMO
+					</div>
 					<h1 class="bp-hero-title">
-						Explore Ancient Indian Epics by <span>Genealogy, Sacred Map &amp; Sequence of Action</span>
+						Kingdoms of <span>Jambudvipa</span>
 					</h1>
 					<p class="bp-hero-desc">
-						Every chronicle from the <em>Mahabharata</em>, <em>Ramayana</em>, <em>Vedas</em>, and <em>Puranas</em> is interconnected across our 18-generation Kuru-Lunar Family Tree, Geospatial Map of Bharatavarsha, and Chronological Sequence of Action (1 &rarr; <?php echo intval( $total_count ); ?>).
+						Command ancient Indian empires across <strong>78 historic provinces</strong> spanning Bharatavarsha, Persia, Suvarnabhumi, and Nusantara. Forge Mega-Alliances, deploy covert spies, build naval armadas, summon legendary heroes, and compete in real-time <strong>60-day campaigns</strong> across <em>Mahabharata</em>, <em>Maurya</em>, <em>Gupta</em>, and <em>Mughal</em> eras.
 					</p>
+					<div class="bp-hero-actions">
+						<a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer" class="bp-hero-launch-btn">
+							<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+							<span>Launch Game — Free to Play</span>
+						</a>
+						<a href="<?php echo esc_url( $game_page ); ?>" class="bp-hero-more-link">
+							<span>Know More</span>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+						</a>
+					</div>
 					<div class="bp-hero-meta-strip">
-						<span><strong><?php echo intval( $total_count ); ?></strong> Sequenced Chronicles</span>
+						<span><strong>78</strong> Historic Provinces</span>
 						<span class="bp-hero-meta-dot" aria-hidden="true"></span>
-						<span><strong>18</strong> Royal &amp; Rishi Generations</span>
+						<span><strong>4</strong> Playable Historical Eras</span>
 						<span class="bp-hero-meta-dot" aria-hidden="true"></span>
-						<span><strong>5</strong> Cosmic Eras</span>
+						<span><strong>1x &amp; 4x</strong> Speed Servers</span>
+						<span class="bp-hero-meta-dot" aria-hidden="true"></span>
+						<span><strong>Zero</strong> Downloads</span>
 					</div>
 				</div>
 
-				<?php if ( $hero_story ) : ?>
-					<article class="bp-spotlight-card" aria-label="Featured Chronicle">
-						<a href="<?php echo esc_url( $hero_story['permalink'] ); ?>" class="bp-spotlight-media" aria-label="<?php echo esc_attr( $hero_story['title'] ); ?>">
-							<?php if ( $hero_img_src ) : ?>
-								<img
-									src="<?php echo esc_url( $hero_img_src ); ?>"
-									<?php echo $hero_srcset ? 'srcset="' . esc_attr( $hero_srcset ) . '" sizes="' . esc_attr( $hero_sizes ) . '"' : ''; ?>
-									width="520"
-									height="325"
-									alt="<?php echo esc_attr( $hero_story['title'] ); ?>"
-									loading="eager"
-									fetchpriority="high"
-									decoding="async"
-								>
-							<?php endif; ?>
-						</a>
-						<div class="bp-spotlight-body">
-							<div class="bp-spotlight-kicker">Action #<?php echo intval( $hero_story['action_seq'] ); ?> &middot; <?php echo esc_html( $hero_story['parva'] ); ?></div>
-							<h2 class="bp-spotlight-heading">
-								<a href="<?php echo esc_url( $hero_story['permalink'] ); ?>"><?php echo esc_html( $hero_story['title'] ); ?></a>
-							</h2>
-							<div class="bp-spotlight-loc">
-								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-								<span><?php echo esc_html( $hero_story['ancient_location'] ); ?></span>
-							</div>
-							<a href="<?php echo esc_url( $hero_story['permalink'] ); ?>" class="bp-spotlight-cta">
-								<span>Start Reading Chronicle #<?php echo intval( $hero_story['action_seq'] ); ?></span>
-								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-							</a>
-						</div>
-					</article>
-				<?php endif; ?>
+				<div class="bp-game-showcase">
+					<a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer" class="bp-game-artwork-link" aria-label="Launch Kingdoms of Jambudvipa — Free to Play">
+						<img
+							src="<?php echo esc_url( $game_cover_url ); ?>"
+							width="1200"
+							height="630"
+							alt="Kingdoms of Jambudvipa — Free Browser Grand Strategy MMO"
+							loading="eager"
+							fetchpriority="high"
+							decoding="async"
+						>
+					</a>
+					<div class="bp-game-era-caption">
+						<span><strong>4 Eras:</strong> Age of Itihasa &middot; Chakravartins &middot; Suvarna Yuga &middot; Citadels &amp; Fire</span>
+						<span>Desktop &amp; Mobile Browser</span>
+					</div>
+				</div>
 			</div>
 		</div>
 	</section>
