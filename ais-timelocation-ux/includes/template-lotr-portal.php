@@ -2099,6 +2099,369 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			border-bottom-color: var(--bp-crimson);
 		}
 
+		/* ==========================================================================
+		   PANEL 3: INTERACTIVE SVG CARTOGRAPHIC MAP & TIMELINE (FRAMELESS — ZERO BOXES)
+		   ========================================================================== */
+		.bp-atlas-controls {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 14px 22px;
+			flex-wrap: wrap;
+			padding: 4px 0 14px;
+			margin-bottom: 24px;
+			border-bottom: 1px solid rgba(139, 98, 48, 0.22);
+		}
+
+		.bp-atlas-controls-left,
+		.bp-atlas-controls-right {
+			display: flex;
+			align-items: center;
+			gap: 18px;
+			flex-wrap: wrap;
+		}
+
+		.bp-play-controls {
+			display: inline-flex;
+			align-items: center;
+			gap: 14px;
+		}
+
+		.bp-play-link {
+			appearance: none;
+			background: transparent;
+			border: none;
+			color: #5e442c;
+			font-family: var(--bp-font-sans);
+			font-size: 12.5px;
+			font-weight: 700;
+			padding: 6px 0;
+			cursor: pointer;
+			display: inline-flex;
+			align-items: center;
+			gap: 5px;
+			transition: color 0.16s ease;
+		}
+
+		.bp-play-link:hover {
+			color: var(--bp-crimson);
+		}
+
+		.bp-play-link--primary {
+			color: var(--bp-crimson);
+			border-bottom: 1.5px solid rgba(143, 36, 22, 0.45);
+		}
+
+		.bp-play-link--primary.is-playing {
+			color: var(--bp-teal);
+			border-bottom-color: var(--bp-teal);
+		}
+
+		.bp-play-link svg {
+			width: 14px;
+			height: 14px;
+		}
+
+		.bp-atlas-workspace {
+			display: grid;
+			grid-template-columns: 1.25fr 0.95fr;
+			gap: 36px;
+			align-items: start;
+		}
+
+		/* Left Column: Frameless Antique SVG Map */
+		.bp-svg-map-col {
+			position: relative;
+		}
+
+		.bp-svg-map-stage {
+			position: relative;
+			width: 100%;
+			border-radius: 14px;
+			overflow: hidden;
+			background: radial-gradient(circle at 46% 42%, #ece5d5 0%, #e1d8c5 100%);
+		}
+
+		.bp-svg-map-tools {
+			position: absolute;
+			top: 12px;
+			right: 12px;
+			z-index: 4;
+			display: inline-flex;
+			align-items: center;
+			gap: 12px;
+			padding: 6px 12px;
+			border-radius: 999px;
+			background: rgba(250, 244, 232, 0.86);
+			-webkit-backdrop-filter: blur(8px);
+			backdrop-filter: blur(8px);
+		}
+
+		.bp-map-tool-btn {
+			appearance: none;
+			background: transparent;
+			border: none;
+			color: #563a26;
+			font-family: var(--bp-font-sans);
+			font-size: 11.5px;
+			font-weight: 700;
+			padding: 2px 0;
+			cursor: pointer;
+			transition: color 0.15s ease;
+		}
+
+		.bp-map-tool-btn:hover,
+		.bp-map-tool-btn.is-active {
+			color: var(--bp-crimson);
+		}
+
+		.bp-bharat-svg {
+			width: 100%;
+			height: auto;
+			display: block;
+			max-height: 600px;
+			user-select: none;
+		}
+
+		.bp-svg-pin {
+			cursor: pointer;
+			transition: opacity 0.2s ease;
+		}
+
+		.bp-svg-pin:focus {
+			outline: none;
+		}
+
+		.bp-svg-pin-ring {
+			fill: none;
+			stroke-width: 2;
+			opacity: 0;
+			transform-box: fill-box;
+			transform-origin: center;
+		}
+
+		.bp-svg-pin.is-active .bp-svg-pin-ring {
+			opacity: 0.85;
+			animation: bpPinPulse 2s ease-out infinite;
+		}
+
+		@keyframes bpPinPulse {
+			0% { transform: scale(1); opacity: 0.9; }
+			100% { transform: scale(2.15); opacity: 0; }
+		}
+
+		.bp-svg-journey-line {
+			fill: none;
+			stroke: #8f2416;
+			stroke-width: 2.2;
+			stroke-dasharray: 6 5;
+			stroke-linecap: round;
+			opacity: 0.85;
+		}
+
+		.bp-svg-tooltip {
+			position: absolute;
+			z-index: 6;
+			pointer-events: none;
+			opacity: 0;
+			transform: translate(-50%, -115%);
+			background: rgba(20, 11, 7, 0.94);
+			color: #fbf5e9;
+			padding: 8px 12px;
+			border-radius: 8px;
+			font-size: 12px;
+			line-height: 1.35;
+			max-width: 250px;
+			box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+			transition: opacity 0.14s ease;
+		}
+
+		.bp-svg-tooltip.is-visible {
+			opacity: 1;
+		}
+
+		.bp-svg-tooltip-seq {
+			font-size: 10px;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.08em;
+			color: var(--bp-gold-light);
+			margin-bottom: 2px;
+		}
+
+		.bp-svg-tooltip-title {
+			font-family: var(--bp-font-display);
+			font-size: 12.5px;
+			font-weight: 700;
+			color: #fffdf8;
+			margin-bottom: 2px;
+		}
+
+		.bp-svg-tooltip-loc {
+			font-size: 11px;
+			color: #d3c3a8;
+		}
+
+		.bp-svg-legend {
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 10px 16px;
+			padding: 12px 2px 0;
+			font-size: 11.5px;
+			color: #6b523c;
+		}
+
+		.bp-svg-legend-item {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+		}
+
+		/* Frameless Selected Chronicle Spotlight below SVG Map */
+		.bp-atlas-spotlight {
+			margin-top: 22px;
+			padding-top: 20px;
+			border-top: 1px solid rgba(139, 98, 48, 0.24);
+		}
+
+		.bp-atlas-spot-meta {
+			font-size: 11px;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.1em;
+			color: var(--bp-crimson);
+			margin-bottom: 6px;
+		}
+
+		.bp-atlas-spot-title {
+			font-family: var(--bp-font-display);
+			font-size: 20px;
+			font-weight: 700;
+			color: var(--bp-text-dark);
+			margin: 0 0 8px;
+			line-height: 1.28;
+		}
+
+		.bp-atlas-spot-loc {
+			display: flex;
+			align-items: center;
+			flex-wrap: wrap;
+			gap: 6px 14px;
+			font-size: 12.5px;
+			color: #6f543a;
+			margin-bottom: 10px;
+		}
+
+		.bp-atlas-spot-summary {
+			font-size: 13.5px;
+			color: #3d2a1c;
+			margin: 0 0 14px;
+			line-height: 1.65;
+		}
+
+		.bp-atlas-spot-link {
+			display: inline-flex;
+			align-items: center;
+			gap: 7px;
+			color: var(--bp-crimson) !important;
+			font-size: 13px;
+			font-weight: 700;
+			text-decoration: none !important;
+			border-bottom: 1px solid rgba(143, 36, 22, 0.45);
+			padding-bottom: 2px;
+			transition: border-color 0.16s ease;
+		}
+
+		.bp-atlas-spot-link:hover {
+			border-bottom-color: var(--bp-crimson);
+		}
+
+		/* Right Column: Frameless Narrative Sequence Timeline */
+		.bp-atlas-timeline-col {
+			border-left: 1px solid rgba(139, 98, 48, 0.22);
+			padding-left: 28px;
+		}
+
+		.bp-timeline-head {
+			display: flex;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 10px;
+			padding-bottom: 12px;
+			margin-bottom: 8px;
+			border-bottom: 1px solid rgba(139, 98, 48, 0.18);
+		}
+
+		.bp-timeline-title {
+			font-family: var(--bp-font-display);
+			font-size: 16.5px;
+			font-weight: 700;
+			color: var(--bp-text-dark);
+			margin: 0;
+		}
+
+		.bp-timeline-list {
+			max-height: 760px;
+			overflow-y: auto;
+			padding-right: 6px;
+			scrollbar-width: thin;
+			scrollbar-color: rgba(139, 98, 48, 0.35) transparent;
+		}
+
+		.bp-tl-row {
+			width: 100%;
+			appearance: none;
+			background: transparent;
+			border: none;
+			border-bottom: 1px solid rgba(139, 98, 48, 0.12);
+			border-left: 3px solid transparent;
+			padding: 12px 10px 12px 12px;
+			text-align: left;
+			cursor: pointer;
+			display: grid;
+			grid-template-columns: 34px 1fr;
+			gap: 10px;
+			align-items: start;
+			transition: background 0.16s ease, border-left-color 0.16s ease;
+		}
+
+		.bp-tl-row:hover {
+			background: rgba(200, 145, 40, 0.07);
+		}
+
+		.bp-tl-row.is-active {
+			background: rgba(200, 145, 40, 0.12);
+			border-left-color: var(--bp-crimson);
+		}
+
+		.bp-tl-num {
+			font-family: var(--bp-font-display);
+			font-size: 13px;
+			font-weight: 800;
+			color: var(--bp-crimson);
+			font-variant-numeric: tabular-nums;
+			line-height: 1.3;
+		}
+
+		.bp-tl-row-title {
+			font-family: var(--bp-font-display);
+			font-size: 14px;
+			font-weight: 700;
+			color: var(--bp-text-dark);
+			line-height: 1.32;
+			margin-bottom: 4px;
+		}
+
+		.bp-tl-row-meta {
+			display: flex;
+			align-items: center;
+			gap: 6px;
+			font-size: 11.5px;
+			color: #7c6044;
+			line-height: 1.35;
+		}
+
 		/* Footer */
 		.bp-footer {
 			background: #000000;
@@ -2147,9 +2510,19 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			.bp-stories-grid {
 				grid-template-columns: repeat(2, minmax(0, 1fr));
 			}
-			.bp-stats-grid {
+			.bp-stats-grid,
+			.bp-atlas-workspace {
 				grid-template-columns: 1fr;
-				gap: 32px;
+				gap: 28px;
+			}
+			.bp-atlas-timeline-col {
+				border-left: none;
+				border-top: 1px solid rgba(139, 98, 48, 0.22);
+				padding-left: 0;
+				padding-top: 24px;
+			}
+			.bp-timeline-list {
+				max-height: 460px;
 			}
 			.bp-hubs-grid {
 				grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2489,10 +2862,226 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		</section>
 
 		<!-- ===================================================================
-		     TAB 3: INTERACTIVE GEOSPATIAL MAP OF BHARATAVARSHA + TIMELINE EXPLORER
+		     TAB 3: INTERACTIVE SVG MAP OF BHARATAVARSHA + FRAMELESS TIMELINE
 		     =================================================================== -->
-		<section id="bp-panel-map" class="bp-panel <?php echo 'map' === $active_tab ? 'is-active' : ''; ?>" aria-label="Interactive Map and Sequence Timeline of Bharatavarsha">
-			<?php echo ais_render_timelocation_explorer_html( 'split' ); ?>
+		<section id="bp-panel-map" class="bp-panel <?php echo 'map' === $active_tab ? 'is-active' : ''; ?>" aria-label="Interactive SVG Map and Sequence Timeline of Bharatavarsha">
+			<div class="bp-stats-header">
+				<div class="bp-stats-header-copy">
+					<div class="bp-stats-kicker">Sacred Geography &amp; Narrative Sequence Atlas</div>
+					<h2 class="bp-stats-title">Interactive Map &amp; Timeline of Bharatavarsha</h2>
+					<p class="bp-stats-lead">
+						Explore every episode plotted onto an antique cartographic map of Bharatavarsha—from Himalayan hermitages and Takshashila to Kurukshetra, Hastinapura, Naimisharanya, and Pratishthana. Click any pin or timeline entry to trace its journey.
+					</p>
+				</div>
+
+				<div class="bp-stats-kpis" aria-label="Atlas Metrics">
+					<div class="bp-kpi-item">
+						<div class="bp-kpi-val"><?php echo intval( $total_count ); ?></div>
+						<div class="bp-kpi-lbl">Mapped Stories</div>
+					</div>
+					<div class="bp-kpi-item">
+						<div class="bp-kpi-val"><?php echo intval( count( $era_meta ) ); ?></div>
+						<div class="bp-kpi-lbl">Cosmic Eras</div>
+					</div>
+					<div class="bp-kpi-item">
+						<div class="bp-kpi-val">22+</div>
+						<div class="bp-kpi-lbl">Ancient Sites</div>
+					</div>
+					<div class="bp-kpi-item">
+						<div class="bp-kpi-val"><?php echo intval( $journey_count ); ?></div>
+						<div class="bp-kpi-lbl">Journey Arcs</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- Frameless Control Strip -->
+			<div class="bp-atlas-controls">
+				<div class="bp-atlas-controls-left">
+					<button type="button" class="bp-filter-btn is-active" data-bp-map-sort="action">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+						<span>Action Order</span>
+					</button>
+					<button type="button" class="bp-filter-btn" data-bp-map-sort="narration">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+						<span>Textual Order</span>
+					</button>
+					<span class="bp-toolbar-sep" aria-hidden="true"></span>
+					<div class="bp-era-select-wrap">
+						<select id="bp-map-era-select" class="bp-era-select" aria-label="Filter map by Cosmic Era">
+							<option value="all">All 5 Eras (<?php echo intval( $total_count ); ?>)</option>
+							<?php foreach ( $era_meta as $e_slug => $e_info ) : ?>
+								<option value="<?php echo esc_attr( $e_slug ); ?>">
+									<?php echo esc_html( $e_info['short'] ); ?> (<?php echo intval( $e_info['count'] ); ?>)
+								</option>
+							<?php endforeach; ?>
+						</select>
+						<svg class="bp-era-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+					</div>
+					<div class="bp-era-select-wrap">
+						<select id="bp-map-realm-select" class="bp-era-select" aria-label="Filter map by Realm">
+							<option value="all">All Realms</option>
+							<option value="terrestrial">Terrestrial Sites</option>
+							<option value="celestial">Celestial Anchors</option>
+						</select>
+						<svg class="bp-era-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+					</div>
+				</div>
+
+				<div class="bp-atlas-controls-right">
+					<div class="bp-play-controls" aria-label="Sequence playback">
+						<button type="button" id="bp-map-prev" class="bp-play-link">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+							<span>Prev</span>
+						</button>
+						<button type="button" id="bp-map-play" class="bp-play-link bp-play-link--primary">
+							<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+							<span>Play Sequence</span>
+						</button>
+						<button type="button" id="bp-map-next" class="bp-play-link">
+							<span>Next</span>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+						</button>
+					</div>
+					<div class="bp-search-box" style="width:220px;">
+						<svg class="bp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+						<input type="search" id="bp-map-search" class="bp-search-input" placeholder="Filter place or hero..." aria-label="Filter map stories">
+					</div>
+				</div>
+			</div>
+
+			<!-- Frameless Split Workspace: Bespoke SVG Map (Left) + Narrative Sequence Rail (Right) -->
+			<div class="bp-atlas-workspace">
+				<div class="bp-svg-map-col">
+					<div id="bp-svg-map-stage" class="bp-svg-map-stage">
+						<div class="bp-svg-map-tools" role="group" aria-label="Map view zoom">
+							<button type="button" class="bp-map-tool-btn is-active" data-bp-map-view="aryavarta">Aryavarta</button>
+							<button type="button" class="bp-map-tool-btn" data-bp-map-view="full">Full Subcontinent</button>
+							<button type="button" class="bp-map-tool-btn" data-bp-map-zoom="in" aria-label="Zoom in">+</button>
+							<button type="button" class="bp-map-tool-btn" data-bp-map-zoom="out" aria-label="Zoom out">&minus;</button>
+						</div>
+
+						<div id="bp-svg-tooltip" class="bp-svg-tooltip" role="tooltip" aria-hidden="true"></div>
+
+						<!-- Antique Cartographic SVG Map of Bharatavarsha (Projection: lng 66..96 -> x 0..800, lat 37..6 -> y 0..840) -->
+						<svg id="bp-bharat-svg" class="bp-bharat-svg" viewBox="40 20 620 500" role="img" aria-label="Interactive Cartographic Map of Bharatavarsha with Story Pins">
+							<defs>
+								<linearGradient id="bp-land-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+									<stop offset="0%" stop-color="#f8f0dc" />
+									<stop offset="55%" stop-color="#efe2c4" />
+									<stop offset="100%" stop-color="#e5d3ae" />
+								</linearGradient>
+								<filter id="bp-land-shadow" x="-5%" y="-5%" width="110%" height="110%">
+									<feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#5c4223" flood-opacity="0.16" />
+								</filter>
+							</defs>
+
+							<!-- Subtle Latitude / Longitude Cartographic Graticule -->
+							<g stroke="#b89d72" stroke-opacity="0.18" stroke-width="0.7" fill="none">
+								<line x1="0" y1="135" x2="800" y2="135" />
+								<line x1="0" y1="271" x2="800" y2="271" />
+								<line x1="0" y1="406" x2="800" y2="406" />
+								<line x1="0" y1="542" x2="800" y2="542" />
+								<line x1="0" y1="677" x2="800" y2="677" />
+								<line x1="133" y1="0" x2="133" y2="840" />
+								<line x1="267" y1="0" x2="267" y2="840" />
+								<line x1="400" y1="0" x2="400" y2="840" />
+								<line x1="533" y1="0" x2="533" y2="840" />
+								<line x1="667" y1="0" x2="667" y2="840" />
+							</g>
+
+							<!-- Bharatavarsha (Indian Subcontinent) Landmass -->
+							<path
+								d="M 173,14 L 240,5 L 320,41 L 348,84 L 360,122 L 400,184 L 448,214 L 493,230 L 548,242 L 600,249 L 656,246 L 707,249 L 762,226 L 792,238 L 784,282 L 765,332 L 732,374 L 716,412 L 686,416 L 650,404 L 619,414 L 573,418 L 554,448 L 518,474 L 478,510 L 438,554 L 403,575 L 378,610 L 381,650 L 368,694 L 368,724 L 355,751 L 325,764 L 308,784 L 283,759 L 269,726 L 245,672 L 224,612 L 205,580 L 189,528 L 181,485 L 184,415 L 168,420 L 133,442 L 96,422 L 80,401 L 115,382 L 69,360 L 37,333 L 13,317 L 21,230 L 67,157 L 120,87 L 155,41 Z"
+								fill="url(#bp-land-grad)"
+								stroke="#a9854e"
+								stroke-width="1.6"
+								stroke-linejoin="round"
+								filter="url(#bp-land-shadow)"
+							/>
+
+							<!-- Lankadwipa (Sri Lanka) -->
+							<path
+								d="M 371,737 L 392,750 L 418,790 L 411,824 L 384,835 L 368,814 L 365,772 Z"
+								fill="url(#bp-land-grad)"
+								stroke="#a9854e"
+								stroke-width="1.4"
+								stroke-linejoin="round"
+								filter="url(#bp-land-shadow)"
+							/>
+
+							<!-- Himalayan Mountain Range Chevrons -->
+							<g fill="none" stroke="#9e7b49" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+								<path d="M 192,48 L 202,34 L 212,48 M 222,52 L 234,36 L 246,52 M 262,76 L 274,60 L 286,76 M 298,104 L 310,88 L 322,104 M 334,136 L 346,120 L 358,136 M 372,166 L 384,150 L 396,166 M 414,196 L 426,180 L 438,196 M 462,218 L 474,202 L 486,218 M 514,232 L 526,216 L 538,232 M 566,242 L 578,226 L 590,242 M 622,244 L 634,228 L 646,244" />
+							</g>
+
+							<!-- Sacred Rivers of Bharatavarsha -->
+							<g fill="none" stroke="#5d9196" stroke-linecap="round" stroke-linejoin="round" opacity="0.72">
+								<!-- Sindhu (Indus) -->
+								<path d="M 400,154 Q 332,96 276,62 Q 214,68 179,87 Q 152,140 128,195 Q 92,262 64,312 L 40,341" stroke-width="1.7" />
+								<!-- Ganga -->
+								<path d="M 347,165 Q 332,182 323,192 Q 320,214 334,238 Q 362,268 384,285 Q 406,304 424,314 Q 466,318 509,309 Q 554,316 581,331 Q 594,372 597,407" stroke-width="1.9" />
+								<!-- Yamuna -->
+								<path d="M 331,163 Q 312,196 301,228 Q 308,252 324,268 Q 354,290 376,301 L 424,314" stroke-width="1.4" />
+								<!-- Brahmaputra -->
+								<path d="M 762,238 Q 716,274 685,293 Q 652,302 635,312 Q 632,344 638,376 L 653,401" stroke-width="1.5" />
+								<!-- Narmada -->
+								<path d="M 419,387 Q 362,386 312,387 Q 268,395 240,404 L 184,415" stroke-width="1.35" />
+								<!-- Godavari -->
+								<path d="M 205,463 Q 258,478 307,488 Q 344,494 373,501 Q 406,522 432,550" stroke-width="1.35" />
+								<!-- Krishna -->
+								<path d="M 205,518 Q 252,542 288,561 Q 342,562 389,555 L 400,575" stroke-width="1.25" />
+							</g>
+
+							<!-- Classical Engraved Region Labels -->
+							<g fill="#7c5e36" font-family="Cinzel, Georgia, serif" font-weight="700" letter-spacing="3.5" opacity="0.52" text-anchor="middle">
+								<text x="415" y="136" font-size="11">H I M A V A T</text>
+								<text x="145" y="168" font-size="10">SAPTA SINDHU</text>
+								<text x="358" y="250" font-size="13">ARYAVARTA</text>
+								<text x="275" y="346" font-size="10">MADHYADESHA</text>
+								<text x="315" y="542" font-size="12">DAKSHINAPATHA</text>
+								<text x="430" y="794" font-size="9">LANKADWIPA</text>
+							</g>
+							<g fill="#6d7c7a" font-family="Cinzel, Georgia, serif" font-style="italic" letter-spacing="2.5" opacity="0.55" text-anchor="middle">
+								<text x="108" y="565" font-size="10">PASCHIMA SAMUDRA</text>
+								<text x="530" y="605" font-size="10">PURVA SAMUDRA</text>
+							</g>
+
+							<!-- Subtle Compass Rose -->
+							<g transform="translate(105, 480)" opacity="0.55" stroke="#8c6c3f" fill="none">
+								<circle cx="0" cy="0" r="18" stroke-width="0.8" />
+								<path d="M 0,-24 L 4,-4 L 24,0 L 4,4 L 0,24 L -4,4 L -24,0 L -4,-4 Z" fill="#c89128" fill-opacity="0.22" stroke-width="0.9" />
+								<text x="0" y="-28" text-anchor="middle" font-family="Cinzel, serif" font-size="9" font-weight="700" fill="#7c5e36" stroke="none">N</text>
+							</g>
+
+							<!-- Dynamic Journey Arcs & Story Pins Layers (Populated by JS) -->
+							<g id="bp-svg-journeys"></g>
+							<g id="bp-svg-pins"></g>
+						</svg>
+					</div>
+
+					<!-- Era Color Legend -->
+					<div class="bp-svg-legend" aria-label="Era pin color legend">
+						<?php foreach ( $era_meta as $e_info ) : ?>
+							<span class="bp-svg-legend-item">
+								<span class="bp-stat-dot" style="background:<?php echo esc_attr( $e_info['color'] ); ?>;"></span>
+								<span><?php echo esc_html( $e_info['short'] ); ?></span>
+							</span>
+						<?php endforeach; ?>
+					</div>
+
+					<!-- Frameless Active Story Spotlight -->
+					<div id="bp-atlas-spotlight" class="bp-atlas-spotlight" aria-live="polite"></div>
+				</div>
+
+				<!-- Right Column: Frameless Vertical Narrative Sequence Timeline -->
+				<div class="bp-atlas-timeline-col">
+					<div class="bp-timeline-head">
+						<h3 class="bp-timeline-title">Narrative Sequence Timeline</h3>
+						<span id="bp-map-count" class="bp-results-count"><?php echo intval( $total_count ); ?> stories</span>
+					</div>
+					<div id="bp-atlas-timeline-list" class="bp-timeline-list" role="listbox" aria-label="Stories in sequence"></div>
+				</div>
+			</div>
 		</section>
 
 		<!-- ===================================================================
@@ -2749,10 +3338,19 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		</div>
 	</footer>
 
-	<!-- Lightweight Zero-Dependency Interactive Controller (Loads Leaflet On-Demand Only When Map Tab Opens) -->
+	<!-- Lightweight Zero-Dependency Interactive Controller (Native SVG Atlas + Instant Filters) -->
 	<script>
 	(function() {
 		'use strict';
+
+		var ALL_STORIES = <?php echo wp_json_encode( $all_stories ); ?>;
+		var ERA_COLORS = {
+			'era-1-cosmic-dawn': '#c89128',
+			'era-2-lunar-ancestors': '#a83223',
+			'era-3-rise-of-kurus': '#1e5e63',
+			'era-4-sarpa-satra': '#7a3e24',
+			'era-5-naimisharanya-frame': '#5b2c56'
+		};
 
 		var tabButtons = document.querySelectorAll('[data-bp-tab]');
 		var panels = {
@@ -2762,36 +3360,435 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			stats: document.getElementById('bp-panel-stats')
 		};
 
-		var mapAssetsLoaded = false;
-		function ensureMapAssetsLoaded() {
-			if (mapAssetsLoaded) return;
-			mapAssetsLoaded = true;
+		/* ======================================================================
+		   INTERACTIVE SVG CARTOGRAPHIC MAP OF BHARATAVARSHA + TIMELINE ENGINE
+		   ====================================================================== */
+		var svgEl = document.getElementById('bp-bharat-svg');
+		var pinsLayer = document.getElementById('bp-svg-pins');
+		var journeysLayer = document.getElementById('bp-svg-journeys');
+		var tooltipEl = document.getElementById('bp-svg-tooltip');
+		var stageEl = document.getElementById('bp-svg-map-stage');
+		var spotlightEl = document.getElementById('bp-atlas-spotlight');
+		var timelineListEl = document.getElementById('bp-atlas-timeline-list');
+		var mapCountEl = document.getElementById('bp-map-count');
+		var mapEraSelect = document.getElementById('bp-map-era-select');
+		var mapRealmSelect = document.getElementById('bp-map-realm-select');
+		var mapSearchInput = document.getElementById('bp-map-search');
+		var mapPlayBtn = document.getElementById('bp-map-play');
+		var mapPrevBtn = document.getElementById('bp-map-prev');
+		var mapNextBtn = document.getElementById('bp-map-next');
 
-			// Load full explorer stylesheet & Leaflet CSS/JS on demand
-			var fullCss = document.createElement('link');
-			fullCss.rel = 'stylesheet';
-			fullCss.href = <?php echo wp_json_encode( AIS_TIMELOCATION_URL . 'assets/css/ais-timelocation.css?ver=' . AIS_TIMELOCATION_VERSION ); ?>;
-			document.head.appendChild(fullCss);
+		var mapState = {
+			inited: false,
+			sortMode: 'action',
+			era: 'all',
+			realm: 'all',
+			query: '',
+			filtered: [],
+			activeId: null,
+			playTimer: null,
+			viewBox: [40, 20, 620, 500]
+		};
 
-			var leafletCss = document.createElement('link');
-			leafletCss.rel = 'stylesheet';
-			leafletCss.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-			document.head.appendChild(leafletCss);
+		var SVG_NS = 'http://www.w3.org/2000/svg';
 
-			window.AIS_TIMELOCATION_DATA = <?php echo wp_json_encode( array(
-				'homeUrl'     => $home_url,
-				'explorerUrl' => $atlas_url,
-				'stories'     => $all_stories,
-			) ); ?>;
+		function projectCoord(lat, lng) {
+			var x = ((Number(lng) - 66) / 30) * 800;
+			var y = ((37 - Number(lat)) / 31) * 840;
+			return { x: x, y: y };
+		}
 
-			var leafletJs = document.createElement('script');
-			leafletJs.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-			leafletJs.onload = function() {
-				var appJs = document.createElement('script');
-				appJs.src = <?php echo wp_json_encode( AIS_TIMELOCATION_URL . 'assets/js/ais-timelocation.js?ver=' . AIS_TIMELOCATION_VERSION ); ?>;
-				document.body.appendChild(appJs);
-			};
-			document.body.appendChild(leafletJs);
+		function escHtml(str) {
+			return String(str || '').replace(/[&<>"']/g, function(m) {
+				return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m];
+			});
+		}
+
+		function setSvgViewBox(vb) {
+			mapState.viewBox = vb;
+			if (svgEl) {
+				svgEl.setAttribute('viewBox', vb.map(function(n) { return Math.round(n); }).join(' '));
+			}
+		}
+
+		function getSeqNum(story) {
+			return mapState.sortMode === 'narration' ? (parseInt(story.narration_seq, 10) || 999) : (parseInt(story.action_seq, 10) || 999);
+		}
+
+		function computeFilteredMapStories() {
+			var q = (mapState.query || '').trim().toLowerCase();
+			var list = ALL_STORIES.filter(function(s) {
+				if (mapState.era !== 'all' && s.era_slug !== mapState.era) return false;
+				if (mapState.realm !== 'all' && s.location_type !== mapState.realm) return false;
+				if (q) {
+					var hay = (s.title + ' ' + s.ancient_location + ' ' + s.modern_location + ' ' + s.characters + ' ' + s.parva).toLowerCase();
+					if (hay.indexOf(q) === -1) return false;
+				}
+				return true;
+			});
+			list.sort(function(a, b) {
+				return getSeqNum(a) - getSeqNum(b);
+			});
+			mapState.filtered = list;
+		}
+
+		function computeDeconflictedCoords(stories) {
+			var placed = [];
+			return stories.map(function(s) {
+				var base = projectCoord(s.lat, s.lng);
+				var x = base.x;
+				var y = base.y;
+				var attempt = 0;
+				while (attempt < 14) {
+					var collides = false;
+					for (var i = 0; i < placed.length; i++) {
+						var dx = placed[i].x - x;
+						var dy = placed[i].y - y;
+						if (dx * dx + dy * dy < 324) { // 18px min separation
+							collides = true;
+							break;
+						}
+					}
+					if (!collides) break;
+					attempt++;
+					var angle = attempt * 2.39996; // Golden angle spiral
+					var radius = 11 + Math.floor(attempt / 5) * 9;
+					x = base.x + Math.cos(angle) * radius;
+					y = base.y + Math.sin(angle) * radius;
+				}
+				placed.push({ x: x, y: y });
+				return { story: s, x: x, y: y, baseX: base.x, baseY: base.y };
+			});
+		}
+
+		function renderActiveJourney(story) {
+			if (!journeysLayer) return;
+			journeysLayer.innerHTML = '';
+			if (!story || !story.waypoints || story.waypoints.length < 2) return;
+
+			var pts = story.waypoints.map(function(wp) {
+				var p = projectCoord(wp.lat, wp.lng);
+				return p.x.toFixed(1) + ',' + p.y.toFixed(1);
+			});
+
+			var poly = document.createElementNS(SVG_NS, 'polyline');
+			poly.setAttribute('points', pts.join(' '));
+			poly.setAttribute('class', 'bp-svg-journey-line');
+			journeysLayer.appendChild(poly);
+
+			story.waypoints.forEach(function(wp) {
+				var p = projectCoord(wp.lat, wp.lng);
+				var dot = document.createElementNS(SVG_NS, 'circle');
+				dot.setAttribute('cx', p.x.toFixed(1));
+				dot.setAttribute('cy', p.y.toFixed(1));
+				dot.setAttribute('r', '4');
+				dot.setAttribute('fill', '#f6d889');
+				dot.setAttribute('stroke', '#8f2416');
+				dot.setAttribute('stroke-width', '1.6');
+				journeysLayer.appendChild(dot);
+			});
+		}
+
+		function renderSpotlight(story) {
+			if (!spotlightEl) return;
+			if (!story) {
+				spotlightEl.innerHTML = '<p style="color:#7c6044;font-size:13.5px;margin:0;">No chronicles match your current map filter.</p>';
+				return;
+			}
+			var seqLabel = 'Action #' + story.action_seq + ' · Narration #' + story.narration_seq + ' · ' + story.parva;
+			spotlightEl.innerHTML =
+				'<div class="bp-atlas-spot-meta">' + escHtml(seqLabel) + '</div>' +
+				'<h3 class="bp-atlas-spot-title">' + escHtml(story.title) + '</h3>' +
+				'<div class="bp-atlas-spot-loc">' +
+					'<span><strong>Ancient Site:</strong> ' + escHtml(story.ancient_location) + '</span>' +
+					'<span>&middot;</span>' +
+					'<span><strong>Modern Region:</strong> ' + escHtml(story.modern_location) + '</span>' +
+				'</div>' +
+				'<p class="bp-atlas-spot-summary">' + escHtml(story.sequence_summary) + '</p>' +
+				'<a href="' + escHtml(story.permalink) + '" class="bp-atlas-spot-link">Read Full Chronicle &rarr;</a>';
+		}
+
+		function showTooltip(story, clientX, clientY) {
+			if (!tooltipEl || !stageEl) return;
+			var rect = stageEl.getBoundingClientRect();
+			tooltipEl.innerHTML =
+				'<div class="bp-svg-tooltip-seq">Action #' + story.action_seq + ' &middot; Nar #' + story.narration_seq + '</div>' +
+				'<div class="bp-svg-tooltip-title">' + escHtml(story.title) + '</div>' +
+				'<div class="bp-svg-tooltip-loc">' + escHtml(story.ancient_location) + '</div>';
+			tooltipEl.style.left = Math.max(125, Math.min(rect.width - 125, clientX - rect.left)) + 'px';
+			tooltipEl.style.top = Math.max(76, clientY - rect.top) + 'px';
+			tooltipEl.classList.add('is-visible');
+		}
+
+		function hideTooltip() {
+			if (tooltipEl) tooltipEl.classList.remove('is-visible');
+		}
+
+		function selectMapStory(storyId, scrollRow) {
+			mapState.activeId = storyId;
+			var activeStory = null;
+			for (var i = 0; i < mapState.filtered.length; i++) {
+				if (mapState.filtered[i].id === storyId) {
+					activeStory = mapState.filtered[i];
+					break;
+				}
+			}
+			if (pinsLayer) {
+				pinsLayer.querySelectorAll('.bp-svg-pin').forEach(function(g) {
+					var isAct = parseInt(g.getAttribute('data-story-id'), 10) === storyId;
+					g.classList.toggle('is-active', isAct);
+					if (isAct && g.parentNode) {
+						g.parentNode.appendChild(g); // bring active pin to front
+					}
+				});
+			}
+			if (timelineListEl) {
+				timelineListEl.querySelectorAll('.bp-tl-row').forEach(function(row) {
+					var isAct = parseInt(row.getAttribute('data-story-id'), 10) === storyId;
+					row.classList.toggle('is-active', isAct);
+					row.setAttribute('aria-selected', isAct ? 'true' : 'false');
+					if (isAct && scrollRow) {
+						row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+					}
+				});
+			}
+			renderActiveJourney(activeStory);
+			renderSpotlight(activeStory);
+		}
+
+		function renderSvgAtlas() {
+			computeFilteredMapStories();
+			var items = computeDeconflictedCoords(mapState.filtered);
+
+			if (mapCountEl) {
+				var n = items.length;
+				mapCountEl.textContent = n + (n === 1 ? ' story' : ' stories');
+			}
+
+			// Ensure activeId stays valid
+			var found = items.some(function(it) { return it.story.id === mapState.activeId; });
+			if (!found) {
+				mapState.activeId = items.length ? items[0].story.id : null;
+			}
+
+			// Render SVG Pins
+			if (pinsLayer) {
+				pinsLayer.innerHTML = '';
+				items.forEach(function(it) {
+					var s = it.story;
+					var color = ERA_COLORS[s.era_slug] || '#c89128';
+					var g = document.createElementNS(SVG_NS, 'g');
+					g.setAttribute('class', 'bp-svg-pin' + (s.id === mapState.activeId ? ' is-active' : ''));
+					g.setAttribute('data-story-id', String(s.id));
+					g.setAttribute('tabindex', '0');
+					g.setAttribute('role', 'button');
+					g.setAttribute('aria-label', '#' + getSeqNum(s) + ' ' + s.title + ' — ' + s.ancient_location);
+
+					// Connector hair if radially deconflicted from exact anchor
+					if (Math.abs(it.x - it.baseX) > 2 || Math.abs(it.y - it.baseY) > 2) {
+						var stem = document.createElementNS(SVG_NS, 'line');
+						stem.setAttribute('x1', it.baseX.toFixed(1));
+						stem.setAttribute('y1', it.baseY.toFixed(1));
+						stem.setAttribute('x2', it.x.toFixed(1));
+						stem.setAttribute('y2', it.y.toFixed(1));
+						stem.setAttribute('stroke', color);
+						stem.setAttribute('stroke-width', '0.9');
+						stem.setAttribute('stroke-opacity', '0.5');
+						g.appendChild(stem);
+					}
+
+					var ring = document.createElementNS(SVG_NS, 'circle');
+					ring.setAttribute('class', 'bp-svg-pin-ring');
+					ring.setAttribute('cx', it.x.toFixed(1));
+					ring.setAttribute('cy', it.y.toFixed(1));
+					ring.setAttribute('r', '10');
+					ring.setAttribute('stroke', color);
+					g.appendChild(ring);
+
+					var circle = document.createElementNS(SVG_NS, 'circle');
+					circle.setAttribute('cx', it.x.toFixed(1));
+					circle.setAttribute('cy', it.y.toFixed(1));
+					circle.setAttribute('r', '9.5');
+					circle.setAttribute('fill', color);
+					circle.setAttribute('stroke', '#fffdf8');
+					circle.setAttribute('stroke-width', '1.8');
+					g.appendChild(circle);
+
+					var label = document.createElementNS(SVG_NS, 'text');
+					label.setAttribute('x', it.x.toFixed(1));
+					label.setAttribute('y', (it.y + 3.2).toFixed(1));
+					label.setAttribute('text-anchor', 'middle');
+					label.setAttribute('fill', '#ffffff');
+					label.setAttribute('font-family', 'Plus Jakarta Sans, sans-serif');
+					label.setAttribute('font-size', '8.5');
+					label.setAttribute('font-weight', '700');
+					label.textContent = String(getSeqNum(s));
+					g.appendChild(label);
+
+					g.addEventListener('click', function() {
+						stopMapPlayback();
+						selectMapStory(s.id, true);
+					});
+					g.addEventListener('keydown', function(ev) {
+						if (ev.key === 'Enter' || ev.key === ' ') {
+							ev.preventDefault();
+							stopMapPlayback();
+							selectMapStory(s.id, true);
+						}
+					});
+					g.addEventListener('mouseenter', function(ev) { showTooltip(s, ev.clientX, ev.clientY); });
+					g.addEventListener('mousemove', function(ev) { showTooltip(s, ev.clientX, ev.clientY); });
+					g.addEventListener('mouseleave', hideTooltip);
+
+					pinsLayer.appendChild(g);
+				});
+			}
+
+			// Render Frameless Vertical Timeline Rows
+			if (timelineListEl) {
+				if (!items.length) {
+					timelineListEl.innerHTML = '<p style="color:#7c6044;font-size:13px;padding:18px 4px;">No chronicles match your filters.</p>';
+				} else {
+					timelineListEl.innerHTML = items.map(function(it) {
+						var s = it.story;
+						var color = ERA_COLORS[s.era_slug] || '#c89128';
+						var num = getSeqNum(s);
+						var numStr = num < 10 ? ('0' + num) : String(num);
+						return '<button type="button" role="option" aria-selected="' + (s.id === mapState.activeId ? 'true' : 'false') + '" class="bp-tl-row' + (s.id === mapState.activeId ? ' is-active' : '') + '" data-story-id="' + s.id + '">' +
+							'<span class="bp-tl-num">#' + numStr + '</span>' +
+							'<span>' +
+								'<div class="bp-tl-row-title">' + escHtml(s.title) + '</div>' +
+								'<div class="bp-tl-row-meta">' +
+									'<span class="bp-stat-dot" style="background:' + color + ';"></span>' +
+									'<span>' + escHtml(s.ancient_location) + '</span>' +
+								'</div>' +
+							'</span>' +
+						'</button>';
+					}).join('');
+
+					timelineListEl.querySelectorAll('.bp-tl-row').forEach(function(row) {
+						row.addEventListener('click', function() {
+							stopMapPlayback();
+							selectMapStory(parseInt(row.getAttribute('data-story-id'), 10), false);
+						});
+					});
+				}
+			}
+
+			if (mapState.activeId) {
+				selectMapStory(mapState.activeId, false);
+			} else {
+				renderActiveJourney(null);
+				renderSpotlight(null);
+			}
+		}
+
+		function stepMapStory(delta) {
+			if (!mapState.filtered.length) return;
+			var idx = 0;
+			for (var i = 0; i < mapState.filtered.length; i++) {
+				if (mapState.filtered[i].id === mapState.activeId) { idx = i; break; }
+			}
+			var nextIdx = (idx + delta + mapState.filtered.length) % mapState.filtered.length;
+			selectMapStory(mapState.filtered[nextIdx].id, true);
+		}
+
+		function stopMapPlayback() {
+			if (mapState.playTimer) {
+				clearInterval(mapState.playTimer);
+				mapState.playTimer = null;
+			}
+			if (mapPlayBtn) {
+				mapPlayBtn.classList.remove('is-playing');
+				var sp = mapPlayBtn.querySelector('span');
+				if (sp) sp.textContent = 'Play Sequence';
+			}
+		}
+
+		function initSvgAtlasOnce() {
+			if (mapState.inited) return;
+			mapState.inited = true;
+
+			document.querySelectorAll('[data-bp-map-sort]').forEach(function(btn) {
+				btn.addEventListener('click', function() {
+					mapState.sortMode = btn.getAttribute('data-bp-map-sort') || 'action';
+					document.querySelectorAll('[data-bp-map-sort]').forEach(function(b) {
+						b.classList.toggle('is-active', b === btn);
+					});
+					renderSvgAtlas();
+				});
+			});
+
+			if (mapEraSelect) {
+				mapEraSelect.addEventListener('change', function() {
+					stopMapPlayback();
+					mapState.era = mapEraSelect.value || 'all';
+					renderSvgAtlas();
+				});
+			}
+
+			if (mapRealmSelect) {
+				mapRealmSelect.addEventListener('change', function() {
+					stopMapPlayback();
+					mapState.realm = mapRealmSelect.value || 'all';
+					renderSvgAtlas();
+				});
+			}
+
+			if (mapSearchInput) {
+				mapSearchInput.addEventListener('input', function() {
+					stopMapPlayback();
+					mapState.query = mapSearchInput.value || '';
+					renderSvgAtlas();
+				});
+			}
+
+			if (mapPrevBtn) mapPrevBtn.addEventListener('click', function() { stopMapPlayback(); stepMapStory(-1); });
+			if (mapNextBtn) mapNextBtn.addEventListener('click', function() { stopMapPlayback(); stepMapStory(1); });
+			if (mapPlayBtn) {
+				mapPlayBtn.addEventListener('click', function() {
+					if (mapState.playTimer) {
+						stopMapPlayback();
+					} else {
+						mapPlayBtn.classList.add('is-playing');
+						var sp = mapPlayBtn.querySelector('span');
+						if (sp) sp.textContent = 'Pause';
+						stepMapStory(1);
+						mapState.playTimer = setInterval(function() { stepMapStory(1); }, 2600);
+					}
+				});
+			}
+
+			document.querySelectorAll('[data-bp-map-view]').forEach(function(btn) {
+				btn.addEventListener('click', function() {
+					var v = btn.getAttribute('data-bp-map-view');
+					document.querySelectorAll('[data-bp-map-view]').forEach(function(b) {
+						b.classList.toggle('is-active', b === btn);
+					});
+					if (v === 'full') {
+						setSvgViewBox([0, 0, 800, 840]);
+					} else {
+						setSvgViewBox([40, 20, 620, 500]);
+					}
+				});
+			});
+
+			document.querySelectorAll('[data-bp-map-zoom]').forEach(function(btn) {
+				btn.addEventListener('click', function() {
+					var dir = btn.getAttribute('data-bp-map-zoom');
+					var vb = mapState.viewBox.slice();
+					var factor = dir === 'in' ? 0.8 : 1.25;
+					var newW = Math.max(240, Math.min(800, vb[2] * factor));
+					var newH = Math.max(200, Math.min(840, vb[3] * factor));
+					var cx = vb[0] + vb[2] / 2;
+					var cy = vb[1] + vb[3] / 2;
+					var nx = Math.max(0, Math.min(800 - newW, cx - newW / 2));
+					var ny = Math.max(0, Math.min(840 - newH, cy - newH / 2));
+					setSvgViewBox([nx, ny, newW, newH]);
+				});
+			});
+
+			renderSvgAtlas();
 		}
 
 		function activateTab(tabName) {
@@ -2807,7 +3804,9 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 				btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
 			});
 			if (tabName === 'map') {
-				ensureMapAssetsLoaded();
+				initSvgAtlasOnce();
+			} else {
+				stopMapPlayback();
 			}
 		}
 
@@ -2818,11 +3817,8 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			});
 		});
 
-		// If initial tab is map, load map assets after window load so LCP/CLS are unaffected
 		if (<?php echo wp_json_encode( 'map' === $active_tab ); ?>) {
-			window.addEventListener('load', function() {
-				setTimeout(ensureMapAssetsLoaded, 120);
-			});
+			initSvgAtlasOnce();
 		}
 
 		// Client-side instant sort & era/search filter for the 32 Chronicles
