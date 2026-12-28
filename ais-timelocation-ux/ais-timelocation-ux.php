@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AIS_TIMELOCATION_VERSION', '3.1.1' );
+define( 'AIS_TIMELOCATION_VERSION', '3.2.0' );
 define( 'AIS_GOOGLE_FONTS_URL', 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap' );
 define( 'AIS_TIMELOCATION_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AIS_TIMELOCATION_URL', plugin_dir_url( __FILE__ ) );
@@ -1486,10 +1486,23 @@ function ais_get_lotr_sticky_masthead_html() {
 		.bp-nav-divider { width: 1px; height: 16px; background: rgba(200, 145, 40, 0.24); margin: 0 -4px; flex-shrink: 0; }
 		.bp-nav-link-secondary { color: #a3967f !important; }
 		.bp-nav-link-secondary:hover { color: #f6d889 !important; }
-		@media (max-width: 767px) {
-			.bp-masthead-inner { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 12px; }
-			.bp-module-nav { width: 100%; gap: 18px; padding: 0 2px; }
-			.bp-nav-tab { font-size: 13px; padding: 8px 0; min-height: 38px; }
+		.bp-menu-toggle { display: none; appearance: none; background: transparent; border: none; color: #f6d889; width: 40px; height: 40px; padding: 0; margin: -4px -6px -4px 0; cursor: pointer; align-items: center; justify-content: center; flex-shrink: 0; }
+		.bp-menu-toggle:hover { color: #fffdf8; }
+		.bp-menu-toggle svg { width: 22px; height: 22px; }
+		.bp-menu-toggle .bp-icon-close { display: none; }
+		.bp-menu-toggle.is-open .bp-icon-bars { display: none; }
+		.bp-menu-toggle.is-open .bp-icon-close { display: block; }
+		@media (max-width: 860px) {
+			.bp-masthead-inner { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0; padding: 12px 16px; }
+			.bp-brand-title { font-size: 16.5px; }
+			.bp-menu-toggle { display: inline-flex; }
+			.bp-module-nav { display: none; flex-direction: column; align-items: stretch; flex-basis: 100%; width: 100%; gap: 0; margin-top: 10px; padding: 6px 0 4px; border-top: 1px solid rgba(200, 145, 40, 0.24); overflow-x: visible; }
+			.bp-module-nav.is-open { display: flex; }
+			.bp-nav-tab { width: 100%; justify-content: flex-start; font-size: 14.5px; padding: 13px 6px; min-height: 44px; border-bottom: 1px solid rgba(246, 216, 137, 0.09); }
+			.bp-nav-tab:last-child { border-bottom: none; }
+			.bp-nav-tab::after { display: none; }
+			.bp-nav-tab.is-active { padding-left: 12px; border-left: 2.5px solid #f6d889; }
+			.bp-nav-divider { display: none; }
 		}
 	</style>
 	<header class="bp-masthead" role="banner">
@@ -1497,7 +1510,11 @@ function ais_get_lotr_sticky_masthead_html() {
 			<a href="{$home_url}" class="bp-brand">
 				<span class="bp-brand-text"><span class="bp-brand-title">Ancient Indian Stories</span></span>
 			</a>
-			<nav class="bp-module-nav" aria-label="Bharatavarsha Project Modules">
+			<button type="button" id="bp-menu-toggle" class="bp-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="bp-mobile-nav">
+				<svg class="bp-icon-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+				<svg class="bp-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+			</button>
+			<nav id="bp-mobile-nav" class="bp-module-nav" aria-label="Bharatavarsha Project Modules">
 				<a href="{$home_url}" class="bp-nav-tab{$story_cls}">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
 					<span>Chronicles</span>
@@ -1527,6 +1544,7 @@ function ais_get_lotr_sticky_masthead_html() {
 			</nav>
 		</div>
 	</header>
+	<script>(function(){var b=document.getElementById('bp-menu-toggle'),n=document.getElementById('bp-mobile-nav');if(!b||!n)return;function c(){b.classList.remove('is-open');b.setAttribute('aria-expanded','false');n.classList.remove('is-open');}b.addEventListener('click',function(e){e.stopPropagation();var o=!n.classList.contains('is-open');b.classList.toggle('is-open',o);b.setAttribute('aria-expanded',o?'true':'false');n.classList.toggle('is-open',o);});document.addEventListener('click',function(e){if(n.classList.contains('is-open')&&!n.contains(e.target)&&!b.contains(e.target))c();});document.addEventListener('keydown',function(e){if(e.key==='Escape')c();});})();</script>
 HTML;
 }
 

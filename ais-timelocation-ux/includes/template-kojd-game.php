@@ -1258,23 +1258,70 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 			}
 		}
 
-		@media (max-width: 767px) {
+		.bp-menu-toggle {
+			display: none;
+			appearance: none;
+			background: transparent;
+			border: none;
+			color: #f6d889;
+			width: 40px;
+			height: 40px;
+			padding: 0;
+			margin: -4px -6px -4px 0;
+			cursor: pointer;
+			align-items: center;
+			justify-content: center;
+			flex-shrink: 0;
+			transition: color 0.16s ease;
+		}
+		.bp-menu-toggle:hover { color: #fffdf8; }
+		.bp-menu-toggle svg { width: 22px; height: 22px; }
+		.bp-menu-toggle .bp-icon-close { display: none; }
+		.bp-menu-toggle.is-open .bp-icon-bars { display: none; }
+		.bp-menu-toggle.is-open .bp-icon-close { display: block; }
+
+		@media (max-width: 860px) {
 			.bp-masthead-inner {
+				flex-direction: row;
+				flex-wrap: wrap;
+				align-items: center;
+				justify-content: space-between;
+				gap: 0;
+				padding: 12px 16px;
+			}
+			.bp-brand-title { font-size: 16.5px; }
+			.bp-menu-toggle { display: inline-flex; }
+			.bp-module-nav {
+				display: none;
 				flex-direction: column;
 				align-items: stretch;
-				gap: 8px;
-				padding: 10px 12px;
-			}
-			.bp-module-nav {
+				flex-basis: 100%;
 				width: 100%;
-				gap: 18px;
-				padding: 0 2px;
+				gap: 0;
+				margin-top: 10px;
+				padding: 6px 0 4px;
+				border-top: 1px solid rgba(200, 145, 40, 0.24);
+				overflow-x: visible;
 			}
+			.bp-module-nav.is-open { display: flex; }
 			.bp-nav-tab {
-				font-size: 13px;
-				padding: 8px 0;
-				min-height: 38px;
+				width: 100%;
+				justify-content: flex-start;
+				font-size: 14.5px;
+				padding: 13px 6px;
+				min-height: 44px;
+				border-bottom: 1px solid rgba(246, 216, 137, 0.09);
 			}
+			.bp-nav-tab:last-child { border-bottom: none; }
+			.bp-nav-tab::after { display: none; }
+			.bp-nav-tab.is-active {
+				padding-left: 12px;
+				border-left: 2.5px solid #f6d889;
+			}
+			.bp-nav-divider { display: none; }
+		}
+
+		@media (max-width: 767px) {
 			.kj-hero {
 				padding: 32px 0 30px;
 			}
@@ -1304,7 +1351,12 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 				<span class="bp-brand-title">Ancient Indian Stories</span>
 			</a>
 
-			<nav class="bp-module-nav" aria-label="Bharatavarsha Project Navigation">
+			<button type="button" id="bp-menu-toggle" class="bp-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="bp-mobile-nav">
+				<svg class="bp-icon-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+				<svg class="bp-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+			</button>
+
+			<nav id="bp-mobile-nav" class="bp-module-nav" aria-label="Bharatavarsha Project Navigation">
 				<a href="<?php echo esc_url( $home_url ); ?>" class="bp-nav-tab">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
 					<span>Chronicles</span>
@@ -1814,6 +1866,27 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 				});
 			});
 		});
+		var menuToggleBtn = document.getElementById('bp-menu-toggle');
+		var mobileNavEl = document.getElementById('bp-mobile-nav');
+		if (menuToggleBtn && mobileNavEl) {
+			var closeMenu = function() {
+				menuToggleBtn.classList.remove('is-open');
+				menuToggleBtn.setAttribute('aria-expanded', 'false');
+				mobileNavEl.classList.remove('is-open');
+			};
+			menuToggleBtn.addEventListener('click', function(ev) {
+				ev.stopPropagation();
+				var open = !mobileNavEl.classList.contains('is-open');
+				menuToggleBtn.classList.toggle('is-open', open);
+				menuToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+				mobileNavEl.classList.toggle('is-open', open);
+			});
+			mobileNavEl.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', closeMenu); });
+			document.addEventListener('click', function(ev) {
+				if (mobileNavEl.classList.contains('is-open') && !mobileNavEl.contains(ev.target) && !menuToggleBtn.contains(ev.target)) closeMenu();
+			});
+			document.addEventListener('keydown', function(ev) { if (ev.key === 'Escape') closeMenu(); });
+		}
 	})();
 	</script>
 </body>
