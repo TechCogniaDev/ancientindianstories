@@ -1224,11 +1224,11 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			cursor: pointer;
 		}
 
-		/* Zero-CLS Story Grid (Deterministic 3-Column Desktop, 2-Column Tablet, 1-Column Mobile) */
+		/* Zero-CLS Story Grid (Deterministic 4-Column Desktop, 3-Column Laptop, 2-Column Tablet, 1-Column Mobile) */
 		.bp-stories-grid {
 			display: grid;
-			grid-template-columns: repeat(3, 1fr);
-			gap: 24px;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 20px;
 		}
 
 		.bp-story-card {
@@ -1248,9 +1248,9 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			box-shadow: 0 18px 36px -10px rgba(31, 17, 10, 0.14);
 		}
 
-		.bp-story-card:nth-child(n+4) {
+		.bp-story-card:nth-child(n+5) {
 			content-visibility: auto;
-			contain-intrinsic-size: auto 390px;
+			contain-intrinsic-size: auto 360px;
 		}
 
 		.bp-card-thumb {
@@ -1346,19 +1346,19 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		}
 
 		.bp-card-body {
-			padding: 18px 20px 16px;
+			padding: 15px 16px 14px;
 			display: flex;
 			flex-direction: column;
 			flex: 1;
 		}
 
 		.bp-card-parva {
-			font-size: 10.5px;
+			font-size: 10px;
 			font-weight: 700;
 			color: var(--bp-crimson);
 			text-transform: uppercase;
-			letter-spacing: 0.09em;
-			margin-bottom: 6px;
+			letter-spacing: 0.08em;
+			margin-bottom: 5px;
 			white-space: nowrap;
 			overflow: hidden;
 			text-overflow: ellipsis;
@@ -1366,10 +1366,10 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 
 		.bp-card-title {
 			font-family: var(--bp-font-display);
-			font-size: 17px;
+			font-size: 15.5px;
 			font-weight: 700;
 			line-height: 1.35;
-			margin: 0 0 8px 0;
+			margin: 0 0 7px 0;
 		}
 
 		.bp-card-title a {
@@ -1409,11 +1409,11 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 
 		.bp-card-summary {
 			font-family: var(--bp-font-sans);
-			font-size: 13.5px;
+			font-size: 13px;
 			font-weight: 400;
-			line-height: 1.65;
+			line-height: 1.6;
 			color: #4a3728;
-			margin: 0 0 16px 0;
+			margin: 0 0 14px 0;
 			flex: 1;
 			display: -webkit-box;
 			-webkit-line-clamp: 3;
@@ -1724,6 +1724,12 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		}
 
 		/* RESPONSIVE BREAKPOINTS (ZERO-CLS MOBILE & TABLET) */
+		@media (max-width: 1180px) {
+			.bp-stories-grid {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+			}
+		}
+
 		@media (max-width: 1080px) {
 			.bp-hero-grid {
 				grid-template-columns: 1fr;
@@ -1736,7 +1742,7 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 				padding-top: 24px;
 			}
 			.bp-stories-grid {
-				grid-template-columns: repeat(2, 1fr);
+				grid-template-columns: repeat(2, minmax(0, 1fr));
 			}
 			.bp-matrix-grid {
 				grid-template-columns: repeat(4, 1fr);
