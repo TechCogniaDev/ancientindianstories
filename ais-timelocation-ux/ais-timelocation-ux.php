@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AIS_TIMELOCATION_VERSION', '2.15.0' );
+define( 'AIS_TIMELOCATION_VERSION', '2.16.0' );
 define( 'AIS_GOOGLE_FONTS_URL', 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap' );
 define( 'AIS_TIMELOCATION_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AIS_TIMELOCATION_URL', plugin_dir_url( __FILE__ ) );
@@ -21,6 +21,8 @@ define( 'AIS_EXPLORER_PAGE_TITLE', 'Explore Ancient Indian Stories by Sequence o
 define( 'AIS_KOJD_GAME_PAGE_SLUG', 'kingdoms-of-jambudvipa' );
 define( 'AIS_KOJD_GAME_PAGE_TITLE', 'Kingdoms of Jambudvipa — Free Browser Grand Strategy MMO' );
 define( 'AIS_KOJD_GAME_URL', 'https://kojd.ancientindianstories.com/' );
+define( 'AIS_ABOUT_PAGE_SLUG', 'about' );
+define( 'AIS_ABOUT_PAGE_TITLE', 'About Ancient Indian Stories' );
 define( 'AIS_ORIGINAL_LOGO_REMOTE_URL', 'https://i0.wp.com/ancientindianstories.com/wp-content/uploads/2022/11/cropped-20221119_145455_0000-1.jpg?fit=500%2C345&ssl=1' );
 define( 'AIS_ORIGINAL_LOGO_LOCAL_PATH', '/wp-content/uploads/2022/11/cropped-20221119_145455_0000-1.jpg' );
 
@@ -302,6 +304,79 @@ function ais_is_kojd_game_page() {
 }
 
 /**
+ * 1D. AUTO-CREATE & ROUTE DEDICATED ABOUT PAGE (/about/) — RESOLVES 404
+ */
+function ais_ensure_about_page( $force = false ) {
+	$saved_id = intval( get_option( 'ais_about_page_id', 0 ) );
+	if ( ! $force && $saved_id > 0 ) {
+		$existing_post = get_post( $saved_id );
+		if ( $existing_post && 'publish' === $existing_post->post_status && 'page' === $existing_post->post_type ) {
+			return $saved_id;
+		}
+	}
+
+	$by_path = get_page_by_path( AIS_ABOUT_PAGE_SLUG, OBJECT, 'page' );
+	if ( $by_path ) {
+		if ( 'publish' !== $by_path->post_status ) {
+			wp_update_post( array(
+				'ID'          => intval( $by_path->ID ),
+				'post_status' => 'publish',
+			) );
+		}
+		update_option( 'ais_about_page_id', intval( $by_path->ID ) );
+		return intval( $by_path->ID );
+	}
+
+	$page_id = wp_insert_post( array(
+		'post_title'     => AIS_ABOUT_PAGE_TITLE,
+		'post_name'      => AIS_ABOUT_PAGE_SLUG,
+		'post_content'   => 'About the Ancient Indian Stories initiative, roadmap, patronage options, and contributor nominations.',
+		'post_status'    => 'publish',
+		'post_type'      => 'page',
+		'comment_status' => 'closed',
+		'ping_status'    => 'closed',
+	) );
+
+	if ( ! is_wp_error( $page_id ) && $page_id > 0 ) {
+		update_option( 'ais_about_page_id', intval( $page_id ) );
+		flush_rewrite_rules( false );
+		return intval( $page_id );
+	}
+
+	return 0;
+}
+add_action( 'init', 'ais_ensure_about_page', 5 );
+
+function ais_get_about_page_url() {
+	$page_id = intval( get_option( 'ais_about_page_id', 0 ) );
+	if ( $page_id > 0 ) {
+		$url = get_permalink( $page_id );
+		if ( $url ) {
+			return $url;
+		}
+	}
+	return home_url( '/' . AIS_ABOUT_PAGE_SLUG . '/' );
+}
+
+function ais_is_about_page() {
+	if ( is_admin() || wp_doing_ajax() || wp_is_json_request() ) {
+		return false;
+	}
+	if ( is_page() ) {
+		$page_id = intval( get_option( 'ais_about_page_id', 0 ) );
+		if ( $page_id > 0 && is_page( $page_id ) ) {
+			return true;
+		}
+		if ( is_page( AIS_ABOUT_PAGE_SLUG ) || is_page( AIS_ABOUT_PAGE_TITLE ) ) {
+			return true;
+		}
+	}
+	// Fallback match if /about/ is hit before rewrite flush completes
+	$req_path = isset( $_SERVER['REQUEST_URI'] ) ? trim( (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ), '/' ) : '';
+	return ( AIS_ABOUT_PAGE_SLUG === strtolower( $req_path ) );
+}
+
+/**
  * Determine whether the current request should render the LOTRProject-style Bharatavarsha Portal Template
  */
 function ais_is_lotr_portal_view() {
@@ -312,6 +387,17 @@ function ais_is_lotr_portal_view() {
 }
 
 add_filter( 'template_include', function( $template ) {
+	if ( ais_is_about_page() ) {
+		status_header( 200 );
+		global $wp_query;
+		if ( isset( $wp_query ) ) {
+			$wp_query->is_404 = false;
+		}
+		$about_template = AIS_TIMELOCATION_DIR . 'includes/template-about.php';
+		if ( file_exists( $about_template ) ) {
+			return $about_template;
+		}
+	}
 	if ( ais_is_kojd_game_page() ) {
 		$game_template = AIS_TIMELOCATION_DIR . 'includes/template-kojd-game.php';
 		if ( file_exists( $game_template ) ) {
@@ -332,6 +418,7 @@ register_activation_hook( __FILE__, function() {
 	ais_seed_curated_stories( true );
 	ais_ensure_explorer_page( true );
 	ais_ensure_kojd_game_page( true );
+	ais_ensure_about_page( true );
 } );
 
 /**
@@ -632,7 +719,9 @@ function ais_get_all_timelocation_stories() {
 }
 
 /**
- * REST API Endpoint: /wp-json/ais/v1/stories
+ * REST API Endpoints:
+ * - GET  /wp-json/ais/v1/stories
+ * - POST /wp-json/ais/v1/nominate (Contributor nominations from /about/)
  */
 add_action( 'rest_api_init', function() {
 	register_rest_route( 'ais/v1', '/stories', array(
@@ -641,6 +730,90 @@ add_action( 'rest_api_init', function() {
 			return rest_ensure_response( array(
 				'count'   => count( ais_get_all_timelocation_stories() ),
 				'stories' => ais_get_all_timelocation_stories(),
+			) );
+		},
+		'permission_callback' => '__return_true',
+	) );
+
+	register_rest_route( 'ais/v1', '/nominate', array(
+		'methods'             => 'POST',
+		'callback'            => function( WP_REST_Request $request ) {
+			$params = $request->get_json_params();
+			if ( ! is_array( $params ) ) {
+				$params = $request->get_params();
+			}
+
+			// Honeypot check (silently accept bots without saving/emailing)
+			if ( ! empty( $params['website_hp'] ) ) {
+				return rest_ensure_response( array(
+					'success' => true,
+					'message' => 'Thank you! Your contributor nomination has been received.',
+				) );
+			}
+
+			// Lightweight IP rate limit (max 5 nominations per hour)
+			$ip_raw   = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : 'unknown';
+			$rate_key = 'ais_nom_rate_' . md5( $ip_raw );
+			$hits     = intval( get_transient( $rate_key ) );
+			if ( $hits >= 5 ) {
+				return new WP_REST_Response( array(
+					'success' => false,
+					'message' => 'Too many submissions from your connection. Please try again later or email sales@techcognia.com.',
+				), 429 );
+			}
+
+			$name       = isset( $params['name'] ) ? sanitize_text_field( $params['name'] ) : '';
+			$email      = isset( $params['email'] ) ? sanitize_email( $params['email'] ) : '';
+			$role       = isset( $params['role'] ) ? sanitize_text_field( $params['role'] ) : 'Storytelling & Epic Writing';
+			$topics     = isset( $params['topics'] ) ? sanitize_text_field( $params['topics'] ) : '';
+			$sample_url = isset( $params['sample_url'] ) ? esc_url_raw( $params['sample_url'] ) : '';
+			$pitch      = isset( $params['pitch'] ) ? sanitize_textarea_field( $params['pitch'] ) : '';
+
+			if ( empty( $name ) || empty( $email ) || ! is_email( $email ) || empty( $pitch ) ) {
+				return new WP_REST_Response( array(
+					'success' => false,
+					'message' => 'Please enter your name, a valid email address, and a brief note on what you would like to contribute.',
+				), 400 );
+			}
+
+			$entry = array(
+				'submitted_at' => gmdate( 'Y-m-d H:i:s' ) . ' UTC',
+				'name'         => substr( $name, 0, 120 ),
+				'email'        => substr( $email, 0, 160 ),
+				'role'         => substr( $role, 0, 100 ),
+				'topics'       => substr( $topics, 0, 200 ),
+				'sample_url'   => substr( $sample_url, 0, 300 ),
+				'pitch'        => substr( $pitch, 0, 2000 ),
+			);
+
+			$saved = get_option( 'ais_contributor_nominations', array() );
+			if ( ! is_array( $saved ) ) {
+				$saved = array();
+			}
+			array_unshift( $saved, $entry );
+			if ( count( $saved ) > 500 ) {
+				$saved = array_slice( $saved, 0, 500 );
+			}
+			update_option( 'ais_contributor_nominations', $saved, false );
+			set_transient( $rate_key, $hits + 1, HOUR_IN_SECONDS );
+
+			// Notify site admin & TechCognia editorial inbox
+			$recipients = array_unique( array_filter( array( get_option( 'admin_email' ), 'sales@techcognia.com' ) ) );
+			$subject    = '[Ancient Indian Stories] New Contributor Nomination: ' . $entry['name'] . ' (' . $entry['role'] . ')';
+			$body       = "A new contributor has nominated themselves on ancientindianstories.com/about/\n\n"
+				. "Name: {$entry['name']}\n"
+				. "Email: {$entry['email']}\n"
+				. "Contribution Area: {$entry['role']}\n"
+				. "Epics / Topics: {$entry['topics']}\n"
+				. "Sample / Portfolio URL: {$entry['sample_url']}\n"
+				. "Submitted: {$entry['submitted_at']}\n\n"
+				. "Pitch / Bio:\n{$entry['pitch']}\n";
+			$headers    = array( 'Reply-To: ' . $entry['name'] . ' <' . $entry['email'] . '>' );
+			@wp_mail( $recipients, $subject, $body, $headers );
+
+			return rest_ensure_response( array(
+				'success' => true,
+				'message' => 'Thank you, ' . $entry['name'] . '! Your contributor nomination has been received. We will review it and reach out by email soon.',
 			) );
 		},
 		'permission_callback' => '__return_true',
@@ -725,9 +898,9 @@ add_action( 'wp_enqueue_scripts', function() {
 	remove_action( 'wp_enqueue_scripts', 'writeup_enqueue_google_fonts' );
 	wp_dequeue_style( 'roboto' );
 
-	// On the LOTRProject-style Bharatavarsha Portal (Home + Explorer Page) and Kingdoms of Jambudvipa Game Page,
+	// On the LOTRProject-style Bharatavarsha Portal (Home + Explorer Page), Game Page, and About Page,
 	// dequeue ALL legacy theme & plugin styles/scripts for 0 render-blocking CSS/JS and 0.000 CLS
-	if ( ais_is_lotr_portal_view() || ais_is_kojd_game_page() ) {
+	if ( ais_is_lotr_portal_view() || ais_is_kojd_game_page() || ais_is_about_page() ) {
 		global $wp_styles, $wp_scripts;
 		if ( isset( $wp_styles->queue ) && is_array( $wp_styles->queue ) ) {
 			foreach ( $wp_styles->queue as $st_handle ) {
@@ -1295,7 +1468,7 @@ function ais_get_lotr_sticky_masthead_html() {
  * Server-Side HTML Optimizer (Zero-CLS Header Unification, Server-Side Story Card Chips & WCAG Accessibility Fixes)
  */
 function ais_optimize_frontend_html( $html ) {
-	if ( empty( $html ) || false === strpos( $html, '<body' ) || ais_is_lotr_portal_view() || ais_is_kojd_game_page() ) {
+	if ( empty( $html ) || false === strpos( $html, '<body' ) || ais_is_lotr_portal_view() || ais_is_kojd_game_page() || ais_is_about_page() ) {
 		return $html;
 	}
 
