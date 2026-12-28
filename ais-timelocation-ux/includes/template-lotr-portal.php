@@ -1658,38 +1658,239 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		}
 
 		/* ==========================================================================
-		   PANEL 5: EPIC STATISTICS & ANALYTICS (LOTRPROJECT STATS STYLE)
+		   PANEL 5: EPIC STATISTICS & ANALYTICS (FRAMELESS EDITORIAL DATA JOURNALISM)
 		   ========================================================================== */
-		.bp-stats-grid {
-			display: grid;
-			grid-template-columns: repeat(2, 1fr);
-			gap: 20px;
+		.bp-stats-header {
+			display: flex;
+			align-items: flex-end;
+			justify-content: space-between;
+			gap: 24px 36px;
+			flex-wrap: wrap;
+			padding-bottom: 24px;
+			margin-bottom: 30px;
+			border-bottom: 1px solid rgba(139, 98, 48, 0.22);
 		}
 
-		.bp-stat-box {
-			background: var(--bp-bg-card);
-			border: 1px solid var(--bp-border-light);
-			border-top: 3px solid var(--bp-gold);
-			border-radius: 12px;
-			padding: 20px;
-			box-shadow: 0 4px 16px rgba(31, 17, 10, 0.05);
+		.bp-stats-header-copy {
+			max-width: 560px;
+		}
+
+		.bp-stats-kicker {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			font-size: 11px;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.15em;
+			color: var(--bp-crimson);
+			margin-bottom: 8px;
+		}
+
+		.bp-stats-kicker::before {
+			content: '';
+			width: 22px;
+			height: 1px;
+			background: var(--bp-crimson);
+			opacity: 0.65;
+		}
+
+		.bp-stats-title {
+			font-family: var(--bp-font-display);
+			font-size: clamp(22px, 2.8vw, 31px);
+			font-weight: 800;
+			color: var(--bp-text-dark);
+			margin: 0 0 8px 0;
+			line-height: 1.18;
+		}
+
+		.bp-stats-lead {
+			margin: 0;
+			font-size: 14.5px;
+			color: var(--bp-text-muted);
+			line-height: 1.6;
+		}
+
+		.bp-stats-kpis {
+			display: grid;
+			grid-template-columns: repeat(4, auto);
+			gap: 0;
+			align-items: center;
+		}
+
+		.bp-kpi-item {
+			padding: 2px 22px;
+			border-left: 1px solid rgba(139, 98, 48, 0.22);
+		}
+
+		.bp-kpi-item:first-child {
+			border-left: none;
+			padding-left: 0;
+		}
+
+		.bp-kpi-item:last-child {
+			padding-right: 0;
+		}
+
+		.bp-kpi-val {
+			font-family: var(--bp-font-display);
+			font-size: 28px;
+			font-weight: 800;
+			color: var(--bp-text-dark);
+			line-height: 1.05;
+			font-variant-numeric: tabular-nums;
+		}
+
+		.bp-kpi-lbl {
+			font-size: 11px;
+			font-weight: 600;
+			text-transform: uppercase;
+			letter-spacing: 0.08em;
+			color: #7c6044;
+			margin-top: 4px;
+			white-space: nowrap;
+		}
+
+		.bp-stats-grid {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 36px 44px;
+			align-items: start;
+		}
+
+		.bp-stats-col {
+			display: flex;
+			flex-direction: column;
+			gap: 36px;
+		}
+
+		.bp-stat-section {
+			background: transparent;
+			border: none;
+			padding: 0;
+			box-shadow: none;
+		}
+
+		.bp-stat-section-head {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			padding-bottom: 12px;
+			margin-bottom: 18px;
+			border-bottom: 1px solid rgba(139, 98, 48, 0.2);
+		}
+
+		.bp-stat-section-title {
+			display: inline-flex;
+			align-items: center;
+			gap: 9px;
+			font-family: var(--bp-font-display);
+			font-size: 17px;
+			font-weight: 700;
+			color: var(--bp-text-dark);
+			margin: 0;
+		}
+
+		.bp-stat-section-title svg {
+			width: 17px;
+			height: 17px;
+			color: var(--bp-crimson);
+			flex-shrink: 0;
+		}
+
+		.bp-stat-section-hint {
+			font-size: 11.5px;
+			color: #826649;
+			font-weight: 500;
 		}
 
 		.bp-stat-bar-row {
-			margin-bottom: 12px;
+			margin-bottom: 14px;
+		}
+
+		.bp-stat-bar-row:last-child {
+			margin-bottom: 0;
+		}
+
+		.bp-stat-era-btn {
+			width: 100%;
+			appearance: none;
+			background: transparent;
+			border: none;
+			padding: 8px 10px;
+			margin: 0 -10px 6px;
+			border-radius: 8px;
+			text-align: left;
+			cursor: pointer;
+			display: block;
+			transition: background 0.18s ease;
+		}
+
+		.bp-stat-era-btn:hover {
+			background: rgba(200, 145, 40, 0.09);
+		}
+
+		.bp-stat-era-btn:last-child {
+			margin-bottom: 0;
 		}
 
 		.bp-stat-bar-head {
 			display: flex;
+			align-items: baseline;
 			justify-content: space-between;
-			font-size: 12.5px;
-			font-weight: 700;
-			margin-bottom: 4px;
+			gap: 12px;
+			font-size: 13px;
+			font-weight: 600;
+			color: var(--bp-text-dark);
+			margin-bottom: 6px;
+		}
+
+		.bp-stat-bar-name {
+			display: inline-flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.bp-stat-dot {
+			width: 8px;
+			height: 8px;
+			border-radius: 50%;
+			flex-shrink: 0;
+		}
+
+		.bp-stat-bar-val {
+			font-size: 12px;
+			font-weight: 600;
+			color: #6b523c;
+			white-space: nowrap;
+			font-variant-numeric: tabular-nums;
+			display: inline-flex;
+			align-items: center;
+			gap: 5px;
+		}
+
+		.bp-stat-bar-val strong {
+			color: var(--bp-text-dark);
+		}
+
+		.bp-stat-era-arrow {
+			width: 13px;
+			height: 13px;
+			color: var(--bp-crimson);
+			opacity: 0;
+			transform: translateX(-3px);
+			transition: opacity 0.18s ease, transform 0.18s ease;
+		}
+
+		.bp-stat-era-btn:hover .bp-stat-era-arrow {
+			opacity: 1;
+			transform: translateX(0);
 		}
 
 		.bp-stat-bar-track {
-			height: 10px;
-			background: #efe3cc;
+			height: 7px;
+			background: rgba(139, 98, 48, 0.13);
 			border-radius: 999px;
 			overflow: hidden;
 		}
@@ -1697,6 +1898,205 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		.bp-stat-bar-fill {
 			height: 100%;
 			border-radius: 999px;
+		}
+
+		/* Sacred Geography Donut + Legend */
+		.bp-realm-split {
+			display: flex;
+			align-items: center;
+			gap: 26px;
+			flex-wrap: wrap;
+		}
+
+		.bp-donut-wrap {
+			position: relative;
+			width: 118px;
+			height: 118px;
+			flex-shrink: 0;
+		}
+
+		.bp-donut-svg {
+			width: 118px;
+			height: 118px;
+			transform: rotate(-90deg);
+		}
+
+		.bp-donut-center {
+			position: absolute;
+			inset: 0;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+		}
+
+		.bp-donut-num {
+			font-family: var(--bp-font-display);
+			font-size: 24px;
+			font-weight: 800;
+			color: var(--bp-text-dark);
+			line-height: 1;
+		}
+
+		.bp-donut-sub {
+			font-size: 10px;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.08em;
+			color: #7c6044;
+			margin-top: 3px;
+		}
+
+		.bp-realm-legend {
+			flex: 1 1 240px;
+			display: flex;
+			flex-direction: column;
+			gap: 12px;
+		}
+
+		.bp-realm-row {
+			display: flex;
+			align-items: flex-start;
+			justify-content: space-between;
+			gap: 12px;
+		}
+
+		.bp-realm-label {
+			display: flex;
+			align-items: flex-start;
+			gap: 9px;
+			font-size: 13px;
+			font-weight: 600;
+			color: var(--bp-text-dark);
+			line-height: 1.4;
+		}
+
+		.bp-realm-label .bp-stat-dot {
+			margin-top: 5px;
+		}
+
+		.bp-realm-meta {
+			font-size: 12px;
+			font-weight: 700;
+			color: #6b523c;
+			white-space: nowrap;
+			font-variant-numeric: tabular-nums;
+		}
+
+		.bp-realm-journey-bar {
+			margin-top: 4px;
+			padding-top: 12px;
+			border-top: 1px dashed rgba(139, 98, 48, 0.25);
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			flex-wrap: wrap;
+			font-size: 12.5px;
+			color: var(--bp-text-muted);
+		}
+
+		.bp-realm-map-link {
+			appearance: none;
+			background: transparent;
+			border: none;
+			border-bottom: 1px solid rgba(143, 36, 22, 0.45);
+			color: var(--bp-crimson);
+			font-family: var(--bp-font-sans);
+			font-size: 12.5px;
+			font-weight: 700;
+			padding: 0 0 2px;
+			cursor: pointer;
+			display: inline-flex;
+			align-items: center;
+			gap: 5px;
+		}
+
+		.bp-realm-map-link:hover {
+			border-bottom-color: var(--bp-crimson);
+		}
+
+		/* Key Geographical Hubs — Frameless 5-Column Editorial Index */
+		.bp-hubs-section {
+			margin-top: 44px;
+			padding-top: 28px;
+			border-top: 1px solid rgba(139, 98, 48, 0.22);
+		}
+
+		.bp-hubs-grid {
+			display: grid;
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+			gap: 24px;
+		}
+
+		.bp-hub-item {
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			gap: 10px;
+			padding-left: 16px;
+			border-left: 1px solid rgba(139, 98, 48, 0.22);
+		}
+
+		.bp-hub-item:first-child {
+			padding-left: 0;
+			border-left: none;
+		}
+
+		.bp-hub-num {
+			font-family: var(--bp-font-display);
+			font-size: 11.5px;
+			font-weight: 800;
+			letter-spacing: 0.14em;
+			color: var(--bp-gold);
+			margin-bottom: 4px;
+		}
+
+		.bp-hub-name {
+			font-family: var(--bp-font-display);
+			font-size: 15px;
+			font-weight: 700;
+			color: var(--bp-text-dark);
+			margin: 0 0 2px;
+			line-height: 1.3;
+		}
+
+		.bp-hub-region {
+			font-size: 11.5px;
+			font-weight: 600;
+			color: var(--bp-crimson);
+			margin-bottom: 6px;
+		}
+
+		.bp-hub-desc {
+			font-size: 12.5px;
+			color: #543e2d;
+			margin: 0;
+			line-height: 1.55;
+		}
+
+		.bp-hub-links {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 8px;
+			padding-top: 4px;
+		}
+
+		.bp-hub-seq-link {
+			font-size: 11.5px;
+			font-weight: 700;
+			color: var(--bp-text-dark) !important;
+			text-decoration: none !important;
+			border-bottom: 1px solid rgba(200, 145, 40, 0.55);
+			padding-bottom: 1px;
+			font-variant-numeric: tabular-nums;
+			transition: color 0.16s ease, border-color 0.16s ease;
+		}
+
+		.bp-hub-seq-link:hover {
+			color: var(--bp-crimson) !important;
+			border-bottom-color: var(--bp-crimson);
 		}
 
 		/* Footer */
@@ -1728,6 +2128,9 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			.bp-stories-grid {
 				grid-template-columns: repeat(3, minmax(0, 1fr));
 			}
+			.bp-hubs-grid {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+			}
 		}
 
 		@media (max-width: 1080px) {
@@ -1743,6 +2146,20 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			}
 			.bp-stories-grid {
 				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+			.bp-stats-grid {
+				grid-template-columns: 1fr;
+				gap: 32px;
+			}
+			.bp-hubs-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+			.bp-hub-item,
+			.bp-hub-item:first-child {
+				padding-left: 0;
+				border-left: none;
+				padding-top: 14px;
+				border-top: 1px solid rgba(139, 98, 48, 0.18);
 			}
 			.bp-matrix-grid {
 				grid-template-columns: repeat(4, 1fr);
@@ -1778,8 +2195,18 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			.bp-stories-grid {
 				grid-template-columns: 1fr;
 			}
-			.bp-stats-grid {
+			.bp-stats-grid,
+			.bp-hubs-grid {
 				grid-template-columns: 1fr;
+			}
+			.bp-stats-kpis {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				width: 100%;
+				gap: 14px 0;
+			}
+			.bp-kpi-item:nth-child(odd) {
+				border-left: none;
+				padding-left: 0;
 			}
 			.bp-matrix-grid {
 				grid-template-columns: repeat(2, 1fr);
@@ -2069,104 +2496,228 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		</section>
 
 		<!-- ===================================================================
-		     TAB 4: EPIC STATISTICS & LORE BREAKDOWN (LOTRPROJECT STATS STYLE)
+		     TAB 4: EPIC STATISTICS & LORE BREAKDOWN (FRAMELESS EDITORIAL ANALYTICS)
 		     =================================================================== -->
+		<?php
+		$story_by_action_seq = array();
+		foreach ( $all_stories as $st_item ) {
+			$story_by_action_seq[ intval( $st_item['action_seq'] ) ] = $st_item;
+		}
+		$terrestrial_pct = $total_count > 0 ? round( ( $terrestrial_count / $total_count ) * 100 ) : 0;
+		$celestial_pct   = max( 0, 100 - $terrestrial_pct );
+		$donut_circ      = 2 * M_PI * 46; // r = 46 -> ~289.03
+		$terrestrial_len = round( $donut_circ * ( $terrestrial_pct / 100 ), 2 );
+		$celestial_len   = round( $donut_circ - $terrestrial_len, 2 );
+
+		$geo_hubs = array(
+			array(
+				'num'    => '01',
+				'name'   => 'Naimisharanya Forest',
+				'region' => 'Uttar Pradesh',
+				'desc'   => 'Conclave of Kulapati Shaunaka and Ugrasrava Sauti’s opening frame recitation.',
+				'seqs'   => array( 1, 13, 31, 32 ),
+			),
+			array(
+				'num'    => '02',
+				'name'   => 'Pratishthana / Prayagraj',
+				'region' => 'Ganga–Yamuna Sangam',
+				'desc'   => 'Early capital of the Lunar Emperors Pururavas, Nahusha, Yayati, and Puru.',
+				'seqs'   => array( 10, 11, 12 ),
+			),
+			array(
+				'num'    => '03',
+				'name'   => 'Kanvashrama on the Malini',
+				'region' => 'Uttarakhand',
+				'desc'   => 'Forest hermitage marking the youth of Shakuntala and birth of Emperor Bharata.',
+				'seqs'   => array( 14, 15, 16 ),
+			),
+			array(
+				'num'    => '04',
+				'name'   => 'Hastinapura & Kurukshetra',
+				'region' => 'UP & Haryana',
+				'desc'   => 'Imperial seat of the Kurus, Pandavas, Parikshit, and Emperor Janamejaya.',
+				'seqs'   => array( 17, 19, 20, 23, 25 ),
+			),
+			array(
+				'num'    => '05',
+				'name'   => 'Takshashila',
+				'region' => 'Northwestern Bharatavarsha',
+				'desc'   => 'Arena of Emperor Janamejaya’s Sarpa Satra and Sage Astika’s intervention.',
+				'seqs'   => array( 26, 29, 30 ),
+			),
+		);
+		?>
 		<section id="bp-panel-stats" class="bp-panel <?php echo 'stats' === $active_tab ? 'is-active' : ''; ?>" aria-label="Bharatavarsha Epic Statistics">
-			<div class="bp-tree-intro">
-				<div>
-					<div class="bp-eyebrow">📊 Quantitative Lore &amp; Corpus Breakdown</div>
-					<h2 style="font-family:var(--bp-font-display);font-size:25px;margin:0 0 6px 0;color:#fffdf9;">
-						Statistics of the Bharatavarsha Chronicles
-					</h2>
-					<p style="margin:0;color:#e6d7be;font-size:14.5px;">
-						A data-driven breakdown of the <?php echo intval( $total_count ); ?> chronicles across Cosmic Eras, Sacred Geography, Adi Parva Sub-Parvas, and Royal Dynasties.
+			<div class="bp-stats-header">
+				<div class="bp-stats-header-copy">
+					<div class="bp-stats-kicker">Quantitative Lore &amp; Corpus Breakdown</div>
+					<h2 class="bp-stats-title">Statistics of the Bharatavarsha Chronicles</h2>
+					<p class="bp-stats-lead">
+						A structured breakdown of all <?php echo intval( $total_count ); ?> chronicles across Cosmic Eras, Mahabharata Sub-Parvas, Sacred Geography, and key epic centres.
 					</p>
+				</div>
+
+				<div class="bp-stats-kpis" aria-label="Corpus Summary Metrics">
+					<div class="bp-kpi-item">
+						<div class="bp-kpi-val"><?php echo intval( $total_count ); ?></div>
+						<div class="bp-kpi-lbl">Chronicles</div>
+					</div>
+					<div class="bp-kpi-item">
+						<div class="bp-kpi-val"><?php echo intval( count( $era_meta ) ); ?></div>
+						<div class="bp-kpi-lbl">Cosmic Eras</div>
+					</div>
+					<div class="bp-kpi-item">
+						<div class="bp-kpi-val"><?php echo intval( count( $parva_counts ) ); ?></div>
+						<div class="bp-kpi-lbl">Sub-Parvas</div>
+					</div>
+					<div class="bp-kpi-item">
+						<div class="bp-kpi-val"><?php echo intval( $journey_count ); ?></div>
+						<div class="bp-kpi-lbl">Quest Arcs</div>
+					</div>
 				</div>
 			</div>
 
 			<div class="bp-stats-grid">
-				<div class="bp-stat-box">
-					<h3 style="font-family:var(--bp-font-display);margin:0 0 14px 0;font-size:18px;">
-						⏳ Distribution Across the 5 Narrative Eras
-					</h3>
-					<?php foreach ( $era_meta as $e_info ) :
-						$pct = $total_count > 0 ? round( ( $e_info['count'] / $total_count ) * 100 ) : 0;
-					?>
-						<div class="bp-stat-bar-row">
-							<div class="bp-stat-bar-head">
-								<span><?php echo esc_html( $e_info['full'] ); ?></span>
-								<span><?php echo intval( $e_info['count'] ); ?> stories (<?php echo intval( $pct ); ?>%)</span>
+				<!-- LEFT COLUMN: 5 NARRATIVE ERAS + SACRED GEOGRAPHY DONUT -->
+				<div class="bp-stats-col">
+					<div class="bp-stat-section">
+						<div class="bp-stat-section-head">
+							<h3 class="bp-stat-section-title">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+								<span>Distribution Across the 5 Narrative Eras</span>
+							</h3>
+							<span class="bp-stat-section-hint">Click to filter</span>
+						</div>
+
+						<?php foreach ( $era_meta as $e_slug => $e_info ) :
+							$pct       = $total_count > 0 ? round( ( $e_info['count'] / $total_count ) * 100 ) : 0;
+							$cnt_label = 1 === intval( $e_info['count'] ) ? 'story' : 'stories';
+						?>
+							<button type="button" class="bp-stat-era-btn" data-bp-jump-era="<?php echo esc_attr( $e_slug ); ?>">
+								<div class="bp-stat-bar-head">
+									<span class="bp-stat-bar-name">
+										<span class="bp-stat-dot" style="background:<?php echo esc_attr( $e_info['color'] ); ?>;"></span>
+										<span><?php echo esc_html( $e_info['full'] ); ?></span>
+									</span>
+									<span class="bp-stat-bar-val">
+										<strong><?php echo intval( $e_info['count'] ); ?></strong> <?php echo esc_html( $cnt_label ); ?> &middot; <?php echo intval( $pct ); ?>%
+										<svg class="bp-stat-era-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+									</span>
+								</div>
+								<div class="bp-stat-bar-track">
+									<div class="bp-stat-bar-fill" style="width:<?php echo intval( $pct ); ?>%;background:<?php echo esc_attr( $e_info['color'] ); ?>;"></div>
+								</div>
+							</button>
+						<?php endforeach; ?>
+					</div>
+
+					<div class="bp-stat-section">
+						<div class="bp-stat-section-head">
+							<h3 class="bp-stat-section-title">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+								<span>Sacred Geography &amp; Realm Classification</span>
+							</h3>
+						</div>
+
+						<div class="bp-realm-split">
+							<div class="bp-donut-wrap" aria-hidden="true">
+								<svg class="bp-donut-svg" viewBox="0 0 118 118">
+									<circle cx="59" cy="59" r="46" fill="none" stroke="rgba(139, 98, 48, 0.14)" stroke-width="12" />
+									<circle cx="59" cy="59" r="46" fill="none" stroke="#c89128" stroke-width="12" stroke-dasharray="<?php echo esc_attr( $terrestrial_len . ' ' . $donut_circ ); ?>" stroke-linecap="butt" />
+									<circle cx="59" cy="59" r="46" fill="none" stroke="#8f2416" stroke-width="12" stroke-dasharray="<?php echo esc_attr( $celestial_len . ' ' . $donut_circ ); ?>" stroke-dashoffset="<?php echo esc_attr( -$terrestrial_len ); ?>" stroke-linecap="butt" />
+								</svg>
+								<div class="bp-donut-center">
+									<span class="bp-donut-num"><?php echo intval( $terrestrial_pct ); ?>%</span>
+									<span class="bp-donut-sub">Terrestrial</span>
+								</div>
 							</div>
-							<div class="bp-stat-bar-track">
-								<div class="bp-stat-bar-fill" style="width:<?php echo intval( $pct ); ?>%;background:<?php echo esc_attr( $e_info['color'] ); ?>;"></div>
+
+							<div class="bp-realm-legend">
+								<div class="bp-realm-row">
+									<span class="bp-realm-label">
+										<span class="bp-stat-dot" style="background:var(--bp-gold);"></span>
+										<span>Terrestrial Kingdoms, River Tirthas &amp; Forest Ashramas</span>
+									</span>
+									<span class="bp-realm-meta"><?php echo intval( $terrestrial_count ); ?> (<?php echo intval( $terrestrial_pct ); ?>%)</span>
+								</div>
+								<div class="bp-realm-row">
+									<span class="bp-realm-label">
+										<span class="bp-stat-dot" style="background:var(--bp-crimson);"></span>
+										<span>Celestial Realms, Cosmic Ocean &amp; Nagaloka Portals</span>
+									</span>
+									<span class="bp-realm-meta"><?php echo intval( $celestial_count ); ?> (<?php echo intval( $celestial_pct ); ?>%)</span>
+								</div>
+								<div class="bp-realm-journey-bar">
+									<span><strong><?php echo intval( $journey_count ); ?></strong> multi-waypoint pilgrimage &amp; quest journeys mapped</span>
+									<button type="button" class="bp-realm-map-link" data-bp-jump-tab="map">
+										Explore on Map &rarr;
+									</button>
+								</div>
 							</div>
 						</div>
+					</div>
+				</div>
+
+				<!-- RIGHT COLUMN: MAHABHARATA SUB-PARVA BREAKDOWN -->
+				<div class="bp-stats-col">
+					<div class="bp-stat-section">
+						<div class="bp-stat-section-head">
+							<h3 class="bp-stat-section-title">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+								<span>Distribution by Mahabharata Sub-Parva</span>
+							</h3>
+							<span class="bp-stat-section-hint"><?php echo intval( count( $parva_counts ) ); ?> sections</span>
+						</div>
+
+						<?php foreach ( $parva_counts as $p_name => $p_cnt ) :
+							$pct       = $total_count > 0 ? round( ( $p_cnt / $total_count ) * 100 ) : 0;
+							$cnt_label = 1 === intval( $p_cnt ) ? 'story' : 'stories';
+						?>
+							<div class="bp-stat-bar-row">
+								<div class="bp-stat-bar-head">
+									<span><?php echo esc_html( $p_name ); ?></span>
+									<span class="bp-stat-bar-val"><strong><?php echo intval( $p_cnt ); ?></strong> <?php echo esc_html( $cnt_label ); ?> &middot; <?php echo intval( $pct ); ?>%</span>
+								</div>
+								<div class="bp-stat-bar-track">
+									<div class="bp-stat-bar-fill" style="width:<?php echo intval( $pct ); ?>%;background:var(--bp-teal);"></div>
+								</div>
+							</div>
+						<?php endforeach; ?>
+					</div>
+				</div>
+			</div>
+
+			<!-- FULL-WIDTH EDITORIAL INDEX: KEY GEOGRAPHICAL HUBS -->
+			<div class="bp-hubs-section">
+				<div class="bp-stat-section-head">
+					<h3 class="bp-stat-section-title">
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+						<span>Key Geographical Hubs of Bharatavarsha</span>
+					</h3>
+					<span class="bp-stat-section-hint">Click any chronicle # to read</span>
+				</div>
+
+				<div class="bp-hubs-grid">
+					<?php foreach ( $geo_hubs as $hub ) : ?>
+						<article class="bp-hub-item">
+							<div>
+								<div class="bp-hub-num"><?php echo esc_html( $hub['num'] ); ?></div>
+								<h4 class="bp-hub-name"><?php echo esc_html( $hub['name'] ); ?></h4>
+								<div class="bp-hub-region"><?php echo esc_html( $hub['region'] ); ?></div>
+								<p class="bp-hub-desc"><?php echo esc_html( $hub['desc'] ); ?></p>
+							</div>
+							<div class="bp-hub-links">
+								<?php foreach ( $hub['seqs'] as $seq_num ) :
+									if ( isset( $story_by_action_seq[ $seq_num ] ) ) :
+										$hub_st = $story_by_action_seq[ $seq_num ];
+								?>
+									<a href="<?php echo esc_url( $hub_st['permalink'] ); ?>" class="bp-hub-seq-link" title="<?php echo esc_attr( $hub_st['title'] ); ?>">
+										#<?php echo intval( $seq_num ); ?>
+									</a>
+								<?php endif; endforeach; ?>
+							</div>
+						</article>
 					<?php endforeach; ?>
-				</div>
-
-				<div class="bp-stat-box">
-					<h3 style="font-family:var(--bp-font-display);margin:0 0 14px 0;font-size:18px;">
-						📜 Distribution by Mahabharata Sub-Parva
-					</h3>
-					<?php foreach ( $parva_counts as $p_name => $p_cnt ) :
-						$pct = $total_count > 0 ? round( ( $p_cnt / $total_count ) * 100 ) : 0;
-					?>
-						<div class="bp-stat-bar-row">
-							<div class="bp-stat-bar-head">
-								<span><?php echo esc_html( $p_name ); ?></span>
-								<span><?php echo intval( $p_cnt ); ?> stories (<?php echo intval( $pct ); ?>%)</span>
-							</div>
-							<div class="bp-stat-bar-track">
-								<div class="bp-stat-bar-fill" style="width:<?php echo intval( $pct ); ?>%;background:var(--bp-teal);"></div>
-							</div>
-						</div>
-					<?php endforeach; ?>
-				</div>
-
-				<div class="bp-stat-box">
-					<h3 style="font-family:var(--bp-font-display);margin:0 0 14px 0;font-size:18px;">
-						🗺️ Sacred Geography &amp; Realm Classification
-					</h3>
-					<div class="bp-stat-bar-row">
-						<div class="bp-stat-bar-head">
-							<span>🏛️ Terrestrial Kingdoms, River Tirthas &amp; Forest Ashramas</span>
-							<span><?php echo intval( $terrestrial_count ); ?> stories (<?php echo intval( round( ( $terrestrial_count / max( 1, $total_count ) ) * 100 ) ); ?>%)</span>
-						</div>
-						<div class="bp-stat-bar-track">
-							<div class="bp-stat-bar-fill" style="width:<?php echo intval( round( ( $terrestrial_count / max( 1, $total_count ) ) * 100 ) ); ?>%;background:var(--bp-gold);"></div>
-						</div>
-					</div>
-					<div class="bp-stat-bar-row">
-						<div class="bp-stat-bar-head">
-							<span>✨ Celestial Realms, Cosmic Ocean &amp; Nagaloka Portals</span>
-							<span><?php echo intval( $celestial_count ); ?> stories (<?php echo intval( round( ( $celestial_count / max( 1, $total_count ) ) * 100 ) ); ?>%)</span>
-						</div>
-						<div class="bp-stat-bar-track">
-							<div class="bp-stat-bar-fill" style="width:<?php echo intval( round( ( $celestial_count / max( 1, $total_count ) ) * 100 ) ); ?>%;background:var(--bp-crimson);"></div>
-						</div>
-					</div>
-					<div class="bp-stat-bar-row">
-						<div class="bp-stat-bar-head">
-							<span>🧭 Multi-Stop Pilgrimage &amp; Quest Journeys Mapped</span>
-							<span><?php echo intval( $journey_count ); ?> multi-waypoint arcs</span>
-						</div>
-						<div class="bp-stat-bar-track">
-							<div class="bp-stat-bar-fill" style="width:<?php echo intval( round( ( $journey_count / max( 1, $total_count ) ) * 100 ) ); ?>%;background:var(--bp-teal);"></div>
-						</div>
-					</div>
-				</div>
-
-				<div class="bp-stat-box">
-					<h3 style="font-family:var(--bp-font-display);margin:0 0 14px 0;font-size:18px;">
-						👑 Key Geographical Hubs of Bharatavarsha
-					</h3>
-					<ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.7;color:var(--bp-text-dark);">
-						<li><strong>Naimisharanya Forest (Uttar Pradesh):</strong> Conclave of Kulapati Shaunaka &amp; Ugrasrava Sauti’s recitation frame (#1, #13, #31, #32).</li>
-						<li><strong>Pratishthana / Prayagraj (Ganga-Yamuna Sangam):</strong> Capital of the early Lunar Emperors Pururavas, Nahusha, Yayati &amp; Puru (#10, #11, #12).</li>
-						<li><strong>Kanvashrama on the Malini River (Uttarakhand):</strong> Birthplace &amp; youth of Shakuntala and Emperor Bharata (#14, #15, #16).</li>
-						<li><strong>Hastinapura &amp; Kurukshetra (UP &amp; Haryana):</strong> Imperial seat of the Kurus, Pandavas, Parikshit &amp; Janamejaya (#17, #19, #20, #23, #25).</li>
-						<li><strong>Takshashila (Northwestern Bharatavarsha):</strong> Arena of Emperor Janamejaya’s Sarpa Satra &amp; Astika’s intervention (#26, #29, #30).</li>
-					</ul>
 				</div>
 			</div>
 		</section>
@@ -2335,6 +2886,31 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		if (searchInput) {
 			searchInput.addEventListener('input', applyArchiveFilters);
 		}
+
+		// Interactive Statistics shortcuts: click any Era row to filter Chronicles, or jump to Map
+		document.querySelectorAll('[data-bp-jump-era]').forEach(function(btn) {
+			btn.addEventListener('click', function() {
+				var era = btn.getAttribute('data-bp-jump-era') || 'all';
+				activeEra = era;
+				if (eraSelect) eraSelect.value = era;
+				if (searchInput) searchInput.value = '';
+				applyArchiveFilters();
+				activateTab('chronicles');
+				var mainEl = document.getElementById('bp-main-content');
+				if (mainEl) mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			});
+		});
+
+		document.querySelectorAll('[data-bp-jump-tab]').forEach(function(btn) {
+			btn.addEventListener('click', function() {
+				var target = btn.getAttribute('data-bp-jump-tab');
+				if (target) {
+					activateTab(target);
+					var mainEl = document.getElementById('bp-main-content');
+					if (mainEl) mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+				}
+			});
+		});
 	})();
 	</script>
 </body>
