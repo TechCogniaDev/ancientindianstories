@@ -1190,23 +1190,25 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 						</ul>
 
 						<div style="display:flex;align-items:center;flex-wrap:wrap;gap:18px 24px;">
-							<a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer" class="ab-cta-pill">
+							<button type="button" class="ab-cta-pill" style="border:none;cursor:pointer;" data-ais-donate-open data-ais-donate-amount="5">
 								<span class="ab-cta-orb" aria-hidden="true">
 									<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
 								</span>
-								<span class="ab-cta-label">Donate via Royal Patronage</span>
-							</a>
+								<span class="ab-cta-label">Donate Now via Razorpay</span>
+							</button>
 							<a href="<?php echo esc_url( $game_page . '#passes' ); ?>" class="ab-link-underline">
 								Or Support via Game Passes &rarr;
 							</a>
 						</div>
 						<p class="ab-donate-sec-note">
-							Click <strong>Donate (♥)</strong> inside <a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer" style="color:#f6d889;">kojd.ancientindianstories.com</a> for instant Razorpay checkout, or contact <a href="mailto:sales@techcognia.com?subject=Ancient%20Indian%20Stories%20Patronage" style="color:#f6d889;">sales@techcognia.com</a> for institutional or direct patronage.
+							Donate securely right here in USD via <strong>Razorpay</strong> (instant HMAC-SHA256 verified receipt), or contact <a href="mailto:sales@techcognia.com?subject=Ancient%20Indian%20Stories%20Patronage" style="color:#f6d889;">sales@techcognia.com</a> for institutional patronage.
 						</p>
 					</div>
 
 					<div class="ab-donate-tiers">
-						<?php foreach ( $donation_tiers as $tier ) : ?>
+						<?php foreach ( $donation_tiers as $tier ) :
+							$tier_val = ( 'Custom' === $tier['amount'] ) ? 'custom' : ltrim( $tier['amount'], '$' );
+							?>
 							<div class="ab-tier-row">
 								<div class="ab-tier-head">
 									<span class="ab-tier-amt"><?php echo esc_html( $tier['amount'] ); ?></span>
@@ -1216,6 +1218,9 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 								</div>
 								<div class="ab-tier-name"><?php echo esc_html( $tier['label'] ); ?></div>
 								<p class="ab-tier-desc"><?php echo esc_html( $tier['desc'] ); ?></p>
+								<button type="button" data-ais-donate-open data-ais-donate-amount="<?php echo esc_attr( $tier_val ); ?>" style="margin-top:10px;appearance:none;background:transparent;border:none;border-bottom:1px solid rgba(246,216,137,0.4);padding:2px 0;color:#f6d889;font-family:var(--bp-font-sans);font-size:12.5px;font-weight:700;cursor:pointer;">
+									<?php echo 'Custom' === $tier['amount'] ? 'Choose Custom Amount &rarr;' : ( 'Donate ' . esc_html( $tier['amount'] ) . ' USD &rarr;' ); ?>
+								</button>
 							</div>
 						<?php endforeach; ?>
 					</div>
@@ -1434,5 +1439,10 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 		}
 	})();
 	</script>
+	<?php
+	if ( function_exists( 'ais_render_razorpay_donate_modal' ) ) {
+		ais_render_razorpay_donate_modal( 'about' );
+	}
+	?>
 </body>
 </html>

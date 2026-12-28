@@ -1324,6 +1324,33 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 			border-bottom: 1px solid var(--bp-hairline);
 			border-right: 1px solid var(--bp-hairline);
 			position: relative;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			gap: 14px;
+		}
+
+		.kj-donate-select-btn {
+			align-self: flex-start;
+			appearance: none;
+			background: transparent;
+			border: none;
+			border-bottom: 1px solid rgba(246, 216, 137, 0.38);
+			padding: 2px 0;
+			color: var(--bp-gold-light);
+			font-family: var(--bp-font-sans);
+			font-size: 12.5px;
+			font-weight: 700;
+			cursor: pointer;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			transition: color 0.16s ease, border-color 0.16s ease;
+		}
+
+		.kj-donate-select-btn:hover {
+			color: #ffffff;
+			border-bottom-color: #ffffff;
 		}
 
 		.kj-donate-item:nth-child(2n) {
@@ -2043,32 +2070,40 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 							</li>
 						</ul>
 
-						<a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer" class="kj-pill-launch">
+						<button type="button" class="kj-pill-launch" style="border:none;cursor:pointer;" data-ais-donate-open data-ais-donate-amount="5">
 							<span class="kj-pill-orb" aria-hidden="true">
-								<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+								<svg viewBox="0 0 24 24" fill="currentColor" style="margin-left:0;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
 							</span>
 							<span class="kj-pill-text">
-								<span class="kj-pill-primary">Launch Game</span>
+								<span class="kj-pill-primary">Donate Now</span>
 								<span class="kj-pill-sep" aria-hidden="true"></span>
-								<span class="kj-pill-sub">Donate Inside Game</span>
+								<span class="kj-pill-sub">Direct Razorpay Checkout</span>
 							</span>
-						</a>
+						</button>
 						<p class="kj-donate-tip">
-							Inside the game, click the <strong>Donate</strong> button in the header to choose a tier or custom amount.
+							Donate securely right here in USD via <strong>Razorpay</strong>—instant HMAC-SHA256 verified receipt, no game login required.
 						</p>
 					</div>
 
 					<div class="kj-donate-tiers">
-						<?php foreach ( $donation_tiers as $tier ) : ?>
+						<?php foreach ( $donation_tiers as $tier ) :
+							$tier_val = ( 'Custom' === $tier['amount'] ) ? 'custom' : ltrim( $tier['amount'], '$' );
+							?>
 							<article class="kj-donate-item">
-								<div class="kj-donate-amt-row">
-									<div class="kj-donate-amt"><?php echo esc_html( $tier['amount'] ); ?></div>
-									<?php if ( $tier['badge'] ) : ?>
-										<span class="kj-donate-tag"><?php echo esc_html( $tier['badge'] ); ?></span>
-									<?php endif; ?>
+								<div>
+									<div class="kj-donate-amt-row">
+										<div class="kj-donate-amt"><?php echo esc_html( $tier['amount'] ); ?></div>
+										<?php if ( $tier['badge'] ) : ?>
+											<span class="kj-donate-tag"><?php echo esc_html( $tier['badge'] ); ?></span>
+										<?php endif; ?>
+									</div>
+									<div class="kj-donate-lbl"><?php echo esc_html( $tier['label'] ); ?></div>
+									<p class="kj-donate-desc"><?php echo esc_html( $tier['desc'] ); ?></p>
 								</div>
-								<div class="kj-donate-lbl"><?php echo esc_html( $tier['label'] ); ?></div>
-								<p class="kj-donate-desc"><?php echo esc_html( $tier['desc'] ); ?></p>
+								<button type="button" class="kj-donate-select-btn" data-ais-donate-open data-ais-donate-amount="<?php echo esc_attr( $tier_val ); ?>">
+									<span><?php echo 'Custom' === $tier['amount'] ? 'Choose Custom Amount' : ( 'Donate ' . esc_html( $tier['amount'] ) . ' USD' ); ?></span>
+									<span aria-hidden="true">&rarr;</span>
+								</button>
 							</article>
 						<?php endforeach; ?>
 					</div>
@@ -2180,5 +2215,10 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 		}
 	})();
 	</script>
+	<?php
+	if ( function_exists( 'ais_render_razorpay_donate_modal' ) ) {
+		ais_render_razorpay_donate_modal( 'kingdoms-of-jambudvipa' );
+	}
+	?>
 </body>
 </html>
