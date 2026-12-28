@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AIS_TIMELOCATION_VERSION', '2.6.0' );
+define( 'AIS_TIMELOCATION_VERSION', '2.7.0' );
 define( 'AIS_GOOGLE_FONTS_URL', 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap' );
 define( 'AIS_TIMELOCATION_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AIS_TIMELOCATION_URL', plugin_dir_url( __FILE__ ) );
@@ -1002,9 +1002,12 @@ add_action( 'wp_body_open', 'ais_render_reading_progress_bar', 5 );
  * Render the LOTRProject-style Sticky Masthead HTML for Single Story Posts & Archive Pages
  */
 function ais_get_lotr_sticky_masthead_html() {
-	$home_url  = home_url( '/' );
-	$atlas_url = ais_get_explorer_page_url();
-	$logo_url  = ais_get_official_logo_url();
+	$home_url    = home_url( '/' );
+	$atlas_url   = ais_get_explorer_page_url();
+	$logo_url    = ais_get_official_logo_url();
+	$total_count = count( ais_get_all_timelocation_stories() );
+	$is_about    = is_page( 'about' );
+	$is_story    = is_singular( 'post' );
 	ob_start();
 	?>
 	<style id="ais-lotr-single-masthead-css">
@@ -1070,33 +1073,88 @@ function ais_get_lotr_sticky_masthead_html() {
 			display: block;
 		}
 		.bp-module-nav {
-			display: flex;
+			display: inline-flex;
 			align-items: center;
-			gap: 6px;
+			gap: 4px;
+			padding: 4px;
+			background: rgba(255, 255, 255, 0.04);
+			border: 1px solid rgba(200, 145, 40, 0.24);
+			border-radius: 12px;
 			overflow-x: auto;
 			scrollbar-width: none;
-			padding: 2px 0;
+			-webkit-overflow-scrolling: touch;
+			max-width: 100%;
 		}
 		.bp-module-nav::-webkit-scrollbar { display: none; }
 		.bp-nav-tab {
-			background: rgba(255, 255, 255, 0.06);
-			border: 1px solid rgba(200, 145, 40, 0.35);
-			color: #f2e6d0 !important;
-			font-size: 12.5px;
-			font-weight: 700;
-			padding: 8px 13px;
+			background: transparent;
+			border: 1px solid transparent;
+			color: #dfd2bc !important;
+			font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+			font-size: 13px;
+			font-weight: 600;
+			letter-spacing: 0.015em;
+			padding: 8px 14px;
 			border-radius: 8px;
 			text-decoration: none !important;
 			white-space: nowrap;
 			display: inline-flex;
 			align-items: center;
-			gap: 6px;
-			min-height: 38px;
+			gap: 7px;
+			min-height: 36px;
+			transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+		}
+		.bp-nav-icon {
+			width: 15px;
+			height: 15px;
+			flex-shrink: 0;
+			opacity: 0.72;
+			transition: opacity 0.18s ease;
 		}
 		.bp-nav-tab:hover {
-			background: rgba(200, 145, 40, 0.22);
-			border-color: #f6d889;
-			color: #ffffff !important;
+			background: rgba(246, 216, 137, 0.1);
+			color: #fffaf0 !important;
+		}
+		.bp-nav-tab:hover .bp-nav-icon { opacity: 1; }
+		.bp-nav-tab:focus-visible {
+			outline: 2px solid #f6d889;
+			outline-offset: 2px;
+		}
+		.bp-nav-tab.is-active {
+			background: linear-gradient(135deg, #f5d377 0%, #c89128 100%);
+			border-color: rgba(255, 244, 214, 0.35);
+			color: #140b07 !important;
+			font-weight: 700;
+			box-shadow: inset 0 1px 0 rgba(255, 250, 232, 0.52), 0 4px 14px rgba(200, 145, 40, 0.3);
+		}
+		.bp-nav-tab.is-active .bp-nav-icon { opacity: 1; }
+		.bp-nav-badge {
+			font-size: 11px;
+			line-height: 1;
+			padding: 3px 7px;
+			border-radius: 999px;
+			background: rgba(200, 145, 40, 0.18);
+			color: #f6d889;
+			font-weight: 700;
+			font-variant-numeric: tabular-nums;
+		}
+		.bp-nav-tab.is-active .bp-nav-badge {
+			background: rgba(20, 11, 7, 0.16);
+			color: #140b07;
+		}
+		.bp-nav-divider {
+			width: 1px;
+			height: 20px;
+			background: rgba(200, 145, 40, 0.24);
+			margin: 0 2px;
+			flex-shrink: 0;
+		}
+		.bp-nav-link-secondary {
+			color: #bfb097 !important;
+			font-weight: 500;
+		}
+		.bp-nav-link-secondary:hover {
+			color: #f6d889 !important;
 		}
 		@media (max-width: 767px) {
 			.bp-masthead-inner {
@@ -1110,6 +1168,8 @@ function ais_get_lotr_sticky_masthead_html() {
 				height: 46px;
 			}
 			.bp-brand-sub { display: none; }
+			.bp-module-nav { width: 100%; padding: 3px; }
+			.bp-nav-tab { font-size: 12.5px; padding: 8px 12px; min-height: 38px; }
 		}
 	</style>
 	<header class="bp-masthead" role="banner">
@@ -1129,11 +1189,28 @@ function ais_get_lotr_sticky_masthead_html() {
 				</span>
 			</a>
 			<nav class="bp-module-nav" aria-label="Bharatavarsha Project Modules">
-				<a href="<?php echo esc_url( $home_url ); ?>" class="bp-nav-tab">📜 Chronicles</a>
-				<a href="<?php echo esc_url( add_query_arg( 'tab', 'tree', $home_url ) ); ?>" class="bp-nav-tab">🌳 Family Tree</a>
-				<a href="<?php echo esc_url( $atlas_url ); ?>" class="bp-nav-tab">🗺️ Map &amp; Timeline</a>
-				<a href="<?php echo esc_url( add_query_arg( 'tab', 'stats', $home_url ) ); ?>" class="bp-nav-tab">📊 Statistics</a>
-				<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>" class="bp-nav-tab">About</a>
+				<a href="<?php echo esc_url( $home_url ); ?>" class="bp-nav-tab <?php echo $is_story ? 'is-active' : ''; ?>">
+					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+					<span>Chronicles</span>
+					<span class="bp-nav-badge"><?php echo intval( $total_count ); ?></span>
+				</a>
+				<a href="<?php echo esc_url( add_query_arg( 'tab', 'tree', $home_url ) ); ?>" class="bp-nav-tab">
+					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="2" y="17" width="6" height="4" rx="1"/><rect x="16" y="17" width="6" height="4" rx="1"/><path d="M12 7v5"/><path d="M5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/></svg>
+					<span>Family Tree</span>
+				</a>
+				<a href="<?php echo esc_url( $atlas_url ); ?>" class="bp-nav-tab">
+					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+					<span>Map &amp; Timeline</span>
+				</a>
+				<a href="<?php echo esc_url( add_query_arg( 'tab', 'stats', $home_url ) ); ?>" class="bp-nav-tab">
+					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+					<span>Statistics</span>
+				</a>
+				<span class="bp-nav-divider" aria-hidden="true"></span>
+				<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>" class="bp-nav-tab bp-nav-link-secondary <?php echo $is_about ? 'is-active' : ''; ?>">
+					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+					<span>About</span>
+				</a>
 			</nav>
 		</div>
 	</header>

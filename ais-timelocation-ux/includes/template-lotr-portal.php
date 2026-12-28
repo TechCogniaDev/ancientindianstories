@@ -573,14 +573,20 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 			display: block;
 		}
 
-		/* LOTRProject-Style Primary Module Switcher Tabs */
+		/* Refined Segmented Glass Navigation Rail */
 		.bp-module-nav {
-			display: flex;
+			display: inline-flex;
 			align-items: center;
-			gap: 6px;
+			gap: 4px;
+			padding: 4px;
+			background: rgba(255, 255, 255, 0.04);
+			border: 1px solid rgba(200, 145, 40, 0.24);
+			border-radius: 12px;
 			overflow-x: auto;
 			scrollbar-width: none;
-			padding: 2px 0;
+			-webkit-overflow-scrolling: touch;
+			scroll-snap-type: x proximity;
+			max-width: 100%;
 		}
 
 		.bp-module-nav::-webkit-scrollbar {
@@ -589,43 +595,92 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 
 		.bp-nav-tab {
 			appearance: none;
-			background: rgba(255, 255, 255, 0.05);
-			border: 1px solid rgba(200, 145, 40, 0.32);
-			color: #f2e6d0 !important;
+			background: transparent;
+			border: 1px solid transparent;
+			color: #dfd2bc !important;
 			font-family: var(--bp-font-sans);
-			font-size: 12.5px;
-			font-weight: 700;
-			padding: 8px 13px;
+			font-size: 13px;
+			font-weight: 600;
+			letter-spacing: 0.015em;
+			padding: 8px 14px;
 			border-radius: 8px;
 			cursor: pointer;
 			text-decoration: none !important;
 			white-space: nowrap;
 			display: inline-flex;
 			align-items: center;
-			gap: 6px;
-			min-height: 38px;
-			transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+			gap: 7px;
+			min-height: 36px;
+			scroll-snap-align: start;
+			transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+		}
+
+		.bp-nav-icon {
+			width: 15px;
+			height: 15px;
+			flex-shrink: 0;
+			opacity: 0.72;
+			transition: opacity 0.18s ease, transform 0.18s ease;
 		}
 
 		.bp-nav-tab:hover {
-			background: rgba(200, 145, 40, 0.2);
-			border-color: var(--bp-gold-light);
-			color: #ffffff !important;
+			background: rgba(246, 216, 137, 0.1);
+			color: #fffaf0 !important;
+		}
+
+		.bp-nav-tab:hover .bp-nav-icon {
+			opacity: 1;
+		}
+
+		.bp-nav-tab:focus-visible {
+			outline: 2px solid var(--bp-gold-light);
+			outline-offset: 2px;
 		}
 
 		.bp-nav-tab.is-active {
-			background: linear-gradient(135deg, #f0c965 0%, #c89128 100%);
-			border-color: #fff5d6;
+			background: linear-gradient(135deg, #f5d377 0%, #c89128 100%);
+			border-color: rgba(255, 244, 214, 0.35);
 			color: #140b07 !important;
-			box-shadow: 0 3px 12px rgba(200, 145, 40, 0.35);
+			font-weight: 700;
+			box-shadow: inset 0 1px 0 rgba(255, 250, 232, 0.52), 0 4px 14px rgba(200, 145, 40, 0.3);
+		}
+
+		.bp-nav-tab.is-active .bp-nav-icon {
+			opacity: 1;
 		}
 
 		.bp-nav-badge {
-			font-size: 10.5px;
-			padding: 1px 6px;
+			font-size: 11px;
+			line-height: 1;
+			padding: 3px 7px;
 			border-radius: 999px;
-			background: rgba(20, 11, 7, 0.25);
+			background: rgba(200, 145, 40, 0.18);
+			color: var(--bp-gold-light);
 			font-weight: 700;
+			font-variant-numeric: tabular-nums;
+			transition: background 0.18s ease, color 0.18s ease;
+		}
+
+		.bp-nav-tab.is-active .bp-nav-badge {
+			background: rgba(20, 11, 7, 0.16);
+			color: #140b07;
+		}
+
+		.bp-nav-divider {
+			width: 1px;
+			height: 20px;
+			background: rgba(200, 145, 40, 0.24);
+			margin: 0 2px;
+			flex-shrink: 0;
+		}
+
+		.bp-nav-link-secondary {
+			color: #bfb097 !important;
+			font-weight: 500;
+		}
+
+		.bp-nav-link-secondary:hover {
+			color: var(--bp-gold-light) !important;
 		}
 
 		/* 2. LOTRPROJECT OVERVIEW BANNER & QUICK-STAT PILLS */
@@ -1450,6 +1505,15 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 			.bp-brand-sub {
 				display: none;
 			}
+			.bp-module-nav {
+				width: 100%;
+				padding: 3px;
+			}
+			.bp-nav-tab {
+				font-size: 12.5px;
+				padding: 8px 12px;
+				min-height: 38px;
+			}
 			.bp-pillar-cards {
 				grid-template-columns: repeat(2, 1fr);
 			}
@@ -1492,21 +1556,28 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 				</span>
 			</a>
 
-			<nav class="bp-module-nav" aria-label="Bharatavarsha Project Modules">
-				<button type="button" class="bp-nav-tab <?php echo 'chronicles' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="chronicles">
-					📜 Chronicles <span class="bp-nav-badge"><?php echo intval( $total_count ); ?></span>
+			<nav class="bp-module-nav" role="tablist" aria-label="Bharatavarsha Project Modules">
+				<button type="button" role="tab" aria-selected="<?php echo 'chronicles' === $active_tab ? 'true' : 'false'; ?>" class="bp-nav-tab <?php echo 'chronicles' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="chronicles">
+					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+					<span>Chronicles</span>
+					<span class="bp-nav-badge"><?php echo intval( $total_count ); ?></span>
 				</button>
-				<button type="button" class="bp-nav-tab <?php echo 'tree' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="tree">
-					🌳 Family Tree
+				<button type="button" role="tab" aria-selected="<?php echo 'tree' === $active_tab ? 'true' : 'false'; ?>" class="bp-nav-tab <?php echo 'tree' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="tree">
+					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="2" y="17" width="6" height="4" rx="1"/><rect x="16" y="17" width="6" height="4" rx="1"/><path d="M12 7v5"/><path d="M5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/></svg>
+					<span>Family Tree</span>
 				</button>
-				<button type="button" class="bp-nav-tab <?php echo 'map' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="map">
-					🗺️ Map &amp; Timeline
+				<button type="button" role="tab" aria-selected="<?php echo 'map' === $active_tab ? 'true' : 'false'; ?>" class="bp-nav-tab <?php echo 'map' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="map">
+					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+					<span>Map &amp; Timeline</span>
 				</button>
-				<button type="button" class="bp-nav-tab <?php echo 'stats' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="stats">
-					📊 Statistics
+				<button type="button" role="tab" aria-selected="<?php echo 'stats' === $active_tab ? 'true' : 'false'; ?>" class="bp-nav-tab <?php echo 'stats' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="stats">
+					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+					<span>Statistics</span>
 				</button>
-				<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>" class="bp-nav-tab">
-					About
+				<span class="bp-nav-divider" aria-hidden="true"></span>
+				<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>" class="bp-nav-tab bp-nav-link-secondary">
+					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+					<span>About</span>
 				</a>
 			</nav>
 		</div>
@@ -1898,7 +1969,9 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 				}
 			});
 			tabButtons.forEach(function(btn) {
-				btn.classList.toggle('is-active', btn.getAttribute('data-bp-tab') === tabName);
+				var isCurrent = btn.getAttribute('data-bp-tab') === tabName;
+				btn.classList.toggle('is-active', isCurrent);
+				btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
 			});
 			if (tabName === 'map') {
 				ensureMapAssetsLoaded();
