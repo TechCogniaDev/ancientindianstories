@@ -424,7 +424,7 @@ foreach ( $all_stories as $st ) {
 		'@type'    => 'ListItem',
 		'position' => $item_pos++,
 		'name'     => $st['title'],
-		'url'      => $st['url'],
+		'url'      => $st['permalink'],
 	);
 }
 
@@ -3546,7 +3546,7 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 										<?php if ( ! empty( $nd['story_ids'] ) ) : ?>
 											<?php foreach ( $nd['story_ids'] as $sid ) : ?>
 												<?php if ( isset( $story_by_id[ $sid ] ) ) : ?>
-													<a href="<?php echo esc_url( $story_by_id[ $sid ]['url'] ); ?>"><?php echo esc_html( $story_by_id[ $sid ]['title'] ); ?></a>
+													<a href="<?php echo esc_url( $story_by_id[ $sid ]['permalink'] ); ?>"><?php echo esc_html( $story_by_id[ $sid ]['title'] ); ?></a>
 												<?php endif; ?>
 											<?php endforeach; ?>
 										<?php endif; ?>

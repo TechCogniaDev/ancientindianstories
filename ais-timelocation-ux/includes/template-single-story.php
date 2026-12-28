@@ -52,7 +52,7 @@ if ( ! $curated ) {
 	if ( $wp_prev instanceof WP_Post ) {
 		$prev_story = array(
 			'title'            => html_entity_decode( get_the_title( $wp_prev->ID ), ENT_QUOTES, 'UTF-8' ),
-			'url'              => get_permalink( $wp_prev->ID ),
+			'permalink'        => get_permalink( $wp_prev->ID ),
 			'action_seq'       => '',
 			'ancient_location' => get_the_date( 'M j, Y', $wp_prev->ID ),
 		);
@@ -61,7 +61,7 @@ if ( ! $curated ) {
 	if ( $wp_next instanceof WP_Post ) {
 		$next_story = array(
 			'title'            => html_entity_decode( get_the_title( $wp_next->ID ), ENT_QUOTES, 'UTF-8' ),
-			'url'              => get_permalink( $wp_next->ID ),
+			'permalink'        => get_permalink( $wp_next->ID ),
 			'action_seq'       => '',
 			'ancient_location' => get_the_date( 'M j, Y', $wp_next->ID ),
 		);
@@ -1518,8 +1518,8 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 					<div class="st-ctx-label">Chronological Sequence</div>
 					<div class="st-ctx-value">Episode #<?php echo intval( $curated['action_seq'] ); ?> of <?php echo intval( $total_count ); ?></div>
 					<div class="st-ctx-sub">Textual Frame Order: #<?php echo intval( $curated['narration_seq'] ); ?></div>
-					<?php if ( $next_story ) : ?>
-						<a href="<?php echo esc_url( $next_story['url'] ); ?>" class="st-ctx-link">Next Chronicle (#<?php echo intval( $next_story['action_seq'] ); ?>) &rarr;</a>
+					<?php if ( $next_story && ! empty( $next_story['permalink'] ) ) : ?>
+						<a href="<?php echo esc_url( $next_story['permalink'] ); ?>" class="st-ctx-link">Next Chronicle (#<?php echo intval( $next_story['action_seq'] ); ?>) &rarr;</a>
 					<?php else : ?>
 						<a href="<?php echo esc_url( $home_url ); ?>" class="st-ctx-link">Return to All Chronicles &rarr;</a>
 					<?php endif; ?>
@@ -1549,8 +1549,8 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 				<?php if ( $prev_story || $next_story ) : ?>
 					<nav class="st-seq-nav" aria-label="Chronological Story Navigation">
 						<div>
-							<?php if ( $prev_story ) : ?>
-								<a href="<?php echo esc_url( $prev_story['url'] ); ?>" class="st-seq-link">
+							<?php if ( $prev_story && ! empty( $prev_story['permalink'] ) ) : ?>
+								<a href="<?php echo esc_url( $prev_story['permalink'] ); ?>" class="st-seq-link">
 									<div class="st-seq-dir">&larr; Previous Chronicle<?php echo ! empty( $prev_story['action_seq'] ) ? ' · #' . intval( $prev_story['action_seq'] ) : ''; ?></div>
 									<div class="st-seq-name"><?php echo esc_html( $prev_story['title'] ); ?></div>
 									<?php if ( ! empty( $prev_story['ancient_location'] ) ) : ?>
@@ -1560,8 +1560,8 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 							<?php endif; ?>
 						</div>
 						<div>
-							<?php if ( $next_story ) : ?>
-								<a href="<?php echo esc_url( $next_story['url'] ); ?>" class="st-seq-link st-seq-link--next">
+							<?php if ( $next_story && ! empty( $next_story['permalink'] ) ) : ?>
+								<a href="<?php echo esc_url( $next_story['permalink'] ); ?>" class="st-seq-link st-seq-link--next">
 									<div class="st-seq-dir">Next Chronicle<?php echo ! empty( $next_story['action_seq'] ) ? ' · #' . intval( $next_story['action_seq'] ) : ''; ?> &rarr;</div>
 									<div class="st-seq-name"><?php echo esc_html( $next_story['title'] ); ?></div>
 									<?php if ( ! empty( $next_story['ancient_location'] ) ) : ?>
@@ -1625,7 +1625,7 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 
 					<div class="st-related-grid">
 						<?php foreach ( $related_stories as $rel ) : ?>
-							<a href="<?php echo esc_url( $rel['url'] ); ?>" class="st-rel-card">
+							<a href="<?php echo esc_url( $rel['permalink'] ); ?>" class="st-rel-card">
 								<div class="st-rel-img-wrap">
 									<?php if ( ! empty( $rel['thumbnail'] ) ) : ?>
 										<img
