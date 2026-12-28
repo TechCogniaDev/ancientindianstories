@@ -1,7 +1,7 @@
 <?php
 /**
  * Ancient Indian Stories — Kingdoms of Jambudvipa (KOJD) Game Marketing & Info Page
- * Dedicated high-conversion landing page for https://kojd.ancientindianstories.com/
+ * Dedicated high-conversion frameless editorial landing page for https://kojd.ancientindianstories.com/
  * Features: Overview & Launch Game CTA, 4 Historical Eras, Core Features, Gameplay Guide,
  * Multi-Server Imperial Passes & Account Gold Vault, and Royal Patronage Donate Options.
  */
@@ -33,106 +33,110 @@ $kojd_assets = array(
 
 $historical_eras = array(
 	array(
-		'era'      => 'Mahabharata Era · Epic Antiquity',
-		'name'     => 'Age of Itihasa',
-		'img'      => $kojd_assets['era_itihasa'],
-		'desc'     => 'Lead legendary kingdoms of Kurukshetra and Bharatavarsha with Ratha chariots, war elephants, and epic heroes in an age of oaths, rivalries, and dharmic conquest.',
+		'era'  => 'Mahabharata Era · Epic Antiquity',
+		'name' => 'Age of Itihasa',
+		'img'  => $kojd_assets['era_itihasa'],
+		'desc' => 'Lead legendary kingdoms of Kurukshetra and Bharatavarsha with Ratha chariots, war elephants, and epic heroes in an age of oaths, rivalries, and dharmic conquest.',
 	),
 	array(
-		'era'      => 'Maurya Era · Classical Empire',
-		'name'     => 'Age of Chakravartins',
-		'img'      => $kojd_assets['era_maurya'],
-		'desc'     => 'Forge a continental empire inspired by Chandragupta Maurya and Kautilya’s Arthashastra — balancing statecraft, covert intelligence, and disciplined legions.',
+		'era'  => 'Maurya Era · Classical Empire',
+		'name' => 'Age of Chakravartins',
+		'img'  => $kojd_assets['era_maurya'],
+		'desc' => 'Forge a continental empire inspired by Chandragupta Maurya and Kautilya’s Arthashastra — balancing statecraft, covert intelligence, and disciplined legions.',
 	),
 	array(
-		'era'      => 'Gupta Golden Age · Classical Splendor',
-		'name'     => 'Suvarna Yuga',
-		'img'      => $kojd_assets['era_gupta'],
-		'desc'     => 'Expand across fertile plains and maritime trade routes from the Ganges to Suvarnabhumi while advancing weapons research, festivals, and architectural wonders.',
+		'era'  => 'Gupta Golden Age · Classical Splendor',
+		'name' => 'Suvarna Yuga',
+		'img'  => $kojd_assets['era_gupta'],
+		'desc' => 'Expand across fertile plains and maritime trade routes from the Ganges to Suvarnabhumi while advancing weapons research, festivals, and architectural wonders.',
 	),
 	array(
-		'era'      => 'Mughal & Deccan Era · Gunpowder & Citadels',
-		'name'     => 'Age of Citadels & Fire',
-		'img'      => $kojd_assets['era_mughal'],
-		'desc'     => 'Besiege fortified hill citadels and coastal sultanates with armored cavalry, matchlock regiments, and allied naval armadas across South and Southeast Asia.',
+		'era'  => 'Mughal & Deccan Era · Gunpowder & Citadels',
+		'name' => 'Age of Citadels & Fire',
+		'img'  => $kojd_assets['era_mughal'],
+		'desc' => 'Besiege fortified hill citadels and coastal sultanates with armored cavalry, matchlock regiments, and allied naval armadas across South and Southeast Asia.',
 	),
 );
 
 $imperial_passes = array(
 	array(
-		'name'       => '7-Day Samrat Pass',
-		'price'      => '$10',
-		'duration'   => '7 Days',
-		'gold'       => '75,000 Vault Gold',
-		'gold_note'  => 'Credited upfront to your Account Gold Vault',
-		'boost'      => '+5% Production Boost',
-		'badge'      => '',
-		'highlight'  => false,
-		'desc'       => '75,000 Vault Gold upfront plus a +5% resource production boost across every active server you rule.',
+		'name'      => '7-Day Samrat Pass',
+		'price'     => '$10',
+		'duration'  => '7 Days',
+		'gold'      => '75,000 Vault Gold',
+		'gold_note' => 'Credited upfront to Account Gold Vault',
+		'boost'     => '+5% Production Boost',
+		'badge'     => 'Starter Pass',
+		'highlight' => false,
+		'desc'      => '75,000 Vault Gold upfront plus a +5% resource production boost across every active server you rule.',
 	),
 	array(
-		'name'       => '15-Day Maharaja Pass',
-		'price'      => '$20',
-		'duration'   => '15 Days',
-		'gold'       => '200,000 Vault Gold',
-		'gold_note'  => 'Credited upfront to your Account Gold Vault',
-		'boost'      => '+7% Production Boost',
-		'badge'      => 'Popular',
-		'highlight'  => true,
-		'desc'       => '200,000 Vault Gold upfront plus a +7% production boost across all active servers for half a campaign.',
+		'name'      => '15-Day Maharaja Pass',
+		'price'     => '$20',
+		'duration'  => '15 Days',
+		'gold'      => '200,000 Vault Gold',
+		'gold_note' => 'Credited upfront to Account Gold Vault',
+		'boost'     => '+7% Production Boost',
+		'badge'     => 'Popular',
+		'highlight' => true,
+		'desc'      => '200,000 Vault Gold upfront plus a +7% production boost across all active servers for half a campaign.',
 	),
 	array(
-		'name'       => '30-Day Chakravartin Pass',
-		'price'      => '$40',
-		'duration'   => '30 Days',
-		'gold'       => '450,000 Total Gold',
-		'gold_note'  => '15,000 Vault Gold delivered every day',
-		'boost'      => '+10% Production Boost',
-		'badge'      => '15k / Day',
-		'highlight'  => false,
-		'desc'       => 'Steady daily imperial revenue of 15,000 Gold per day (450k total) paired with a +10% multi-server production boost.',
+		'name'      => '30-Day Chakravartin Pass',
+		'price'     => '$40',
+		'duration'  => '30 Days',
+		'gold'      => '450,000 Total Gold',
+		'gold_note' => '15,000 Vault Gold delivered daily',
+		'boost'     => '+10% Production Boost',
+		'badge'     => '15k / Day',
+		'highlight' => false,
+		'desc'      => 'Steady daily imperial revenue of 15,000 Gold per day (450k total) paired with a +10% multi-server production boost.',
 	),
 	array(
-		'name'       => '90-Day Digvijaya Pass',
-		'price'      => '$80',
-		'duration'   => '90 Days',
-		'gold'       => '1,800,000 Total Gold',
-		'gold_note'  => '20,000 Vault Gold delivered every day',
-		'boost'      => '+15% Production Boost',
-		'badge'      => 'Best Value',
-		'highlight'  => true,
-		'desc'       => '20,000 Gold every single day (1.8M total across 90 days) plus the maximum +15% production boost across all servers.',
+		'name'      => '90-Day Digvijaya Pass',
+		'price'     => '$80',
+		'duration'  => '90 Days',
+		'gold'      => '1,800,000 Total Gold',
+		'gold_note' => '20,000 Vault Gold delivered daily',
+		'boost'     => '+15% Production Boost',
+		'badge'     => 'Best Value',
+		'highlight' => true,
+		'desc'      => '20,000 Gold every single day (1.8M total across 90 days) plus the maximum +15% production boost across all servers.',
 	),
 );
 
 $gold_packs = array(
 	array(
-		'name'   => 'Sovereign Pouch',
-		'price'  => '$5',
-		'gold'   => '30,000 Gold',
-		'badge'  => '',
-		'desc'   => 'Quick treasury boost for immediate troop recruitment, urgent hospital upgrades, or Shreni Haat market buys.',
+		'name'      => 'Sovereign Pouch',
+		'price'     => '$5',
+		'gold'      => '30,000 Gold',
+		'badge'     => 'Quick Boost',
+		'highlight' => false,
+		'desc'      => 'Quick treasury boost for immediate troop recruitment, urgent hospital upgrades, or Shreni Haat market buys.',
 	),
 	array(
-		'name'   => 'Royal Coffer',
-		'price'  => '$10',
-		'gold'   => '75,000 Gold',
-		'badge'  => 'Popular',
-		'desc'   => 'Fund a major campaign push, border fortifications, or 24-hour espionage operations across rival courts.',
+		'name'      => 'Royal Coffer',
+		'price'     => '$10',
+		'gold'      => '75,000 Gold',
+		'badge'     => 'Popular',
+		'highlight' => true,
+		'desc'      => 'Fund a major campaign push, border fortifications, or 24-hour espionage operations across rival courts.',
 	),
 	array(
-		'name'   => 'Imperial Treasury',
-		'price'  => '$25',
-		'gold'   => '225,000 Gold',
-		'badge'  => '+20% Value',
-		'desc'   => 'Substantial multi-server war chest delivering +20% bonus gold per dollar directly into your Account Gold Vault.',
+		'name'      => 'Imperial Treasury',
+		'price'     => '$25',
+		'gold'      => '225,000 Gold',
+		'badge'     => '+20% Value',
+		'highlight' => false,
+		'desc'      => 'Substantial multi-server war chest delivering +20% bonus gold per dollar directly into your Account Gold Vault.',
 	),
 	array(
-		'name'   => 'Chakravartin Hoard',
-		'price'  => '$50',
-		'gold'   => '550,000 Gold',
-		'badge'  => 'Best Value',
-		'desc'   => 'Massive empire-spanning reserve ready to allocate on demand into any active Era server you command.',
+		'name'      => 'Chakravartin Hoard',
+		'price'     => '$50',
+		'gold'      => '550,000 Gold',
+		'badge'     => 'Best Value',
+		'highlight' => true,
+		'desc'      => 'Massive empire-spanning reserve ready to allocate on demand into any active Era server you command.',
 	),
 );
 
@@ -194,11 +198,11 @@ $kojd_graph = array(
 		'applicationCategory' => 'Game',
 		'operatingSystem'     => 'Web Browser',
 		'offers'              => array(
-			'@type'        => 'Offer',
-			'price'        => '0',
-			'priceCurrency'=> 'USD',
-			'availability' => 'https://schema.org/InStock',
-			'url'          => $game_url,
+			'@type'         => 'Offer',
+			'price'         => '0',
+			'priceCurrency' => 'USD',
+			'availability'  => 'https://schema.org/InStock',
+			'url'           => $game_url,
 		),
 		'publisher'           => array( '@id' => $home_url . '#organization' ),
 	),
@@ -254,20 +258,18 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 		}
 
 		:root {
-			--bp-bg-obsidian: #090d16;
-			--bp-bg-surface: #101625;
-			--bp-bg-card: #141c2e;
-			--bp-bg-parchment: #faf4e8;
+			--bp-bg-obsidian: #070a12;
+			--bp-bg-surface: #0b101d;
 			--bp-gold: #c89128;
 			--bp-gold-bright: #eab84b;
 			--bp-gold-light: #f6d889;
 			--bp-crimson: #8f2416;
 			--bp-emerald: #10b981;
-			--bp-rose: #f43f5e;
-			--bp-text-light: #fef3c7;
+			--bp-text-light: #fffdf5;
 			--bp-text-body: #d6d3cd;
-			--bp-text-muted: #9aa5b8;
-			--bp-border-subtle: rgba(200, 145, 40, 0.22);
+			--bp-text-muted: #98a2b3;
+			--bp-hairline: rgba(246, 216, 137, 0.14);
+			--bp-hairline-strong: rgba(246, 216, 137, 0.28);
 			--bp-font-display: 'Cinzel', 'Cinzel Fallback', Georgia, serif;
 			--bp-font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
 		}
@@ -286,7 +288,7 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 			background-color: var(--bp-bg-obsidian) !important;
 			color: var(--bp-text-body) !important;
 			font-family: var(--bp-font-sans) !important;
-			line-height: 1.6;
+			line-height: 1.65;
 			-webkit-font-smoothing: antialiased;
 			overflow-x: hidden;
 		}
@@ -464,57 +466,143 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 			color: var(--bp-gold-light) !important;
 		}
 
-		/* SHARED LAYOUT */
+		/* SHARED LAYOUT & SCULPTED LAUNCH PILL (MATCHES HOMEPAGE HERO) */
 		.kj-container {
-			max-width: 1240px;
+			max-width: 1280px;
 			margin: 0 auto;
-			padding: 0 20px;
+			padding: 0 24px;
 		}
 
-		/* 2. CINEMATIC HERO SECTION */
+		.kj-pill-launch {
+			display: inline-flex;
+			align-items: center;
+			gap: 12px;
+			padding: 7px 22px 7px 8px;
+			border-radius: 999px;
+			background: linear-gradient(135deg, #fbe097 0%, #e4b243 48%, #c48a1e 100%);
+			color: #140b05 !important;
+			text-decoration: none !important;
+			box-shadow:
+				inset 0 1px 0 rgba(255, 253, 240, 0.72),
+				0 10px 28px -6px rgba(234, 184, 75, 0.44),
+				0 0 0 1px rgba(246, 216, 137, 0.35);
+			transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, filter 0.2s ease;
+		}
+
+		.kj-pill-launch:hover {
+			transform: translateY(-2px);
+			filter: brightness(1.05);
+			box-shadow:
+				inset 0 1px 0 rgba(255, 253, 240, 0.85),
+				0 16px 36px -6px rgba(234, 184, 75, 0.56),
+				0 0 0 1px rgba(255, 240, 188, 0.55);
+		}
+
+		.kj-pill-orb {
+			width: 34px;
+			height: 34px;
+			border-radius: 50%;
+			background: #140b05;
+			color: #f6d889;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			flex-shrink: 0;
+			box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+			transition: transform 0.2s ease;
+		}
+
+		.kj-pill-launch:hover .kj-pill-orb {
+			transform: scale(1.06);
+		}
+
+		.kj-pill-orb svg {
+			width: 13px;
+			height: 13px;
+			margin-left: 2px;
+		}
+
+		.kj-pill-text {
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			line-height: 1;
+		}
+
+		.kj-pill-primary {
+			font-family: var(--bp-font-display);
+			font-size: 13.5px;
+			font-weight: 800;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+		}
+
+		.kj-pill-sep {
+			width: 1px;
+			height: 14px;
+			background: rgba(20, 11, 5, 0.28);
+		}
+
+		.kj-pill-sub {
+			font-family: var(--bp-font-sans);
+			font-size: 12px;
+			font-weight: 700;
+			letter-spacing: 0.01em;
+			color: #36200b;
+		}
+
+		.kj-link-underline {
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			color: #e6d7bd !important;
+			font-size: 13.5px;
+			font-weight: 600;
+			text-decoration: none !important;
+			padding: 4px 0;
+			border-bottom: 1px solid rgba(246, 216, 137, 0.36);
+			transition: color 0.18s ease, border-color 0.18s ease;
+		}
+
+		.kj-link-underline:hover {
+			color: var(--bp-gold-light) !important;
+			border-bottom-color: var(--bp-gold-light);
+		}
+
+		.kj-link-underline svg {
+			width: 14px;
+			height: 14px;
+			transition: transform 0.18s ease;
+		}
+
+		.kj-link-underline:hover svg {
+			transform: translateX(3px);
+		}
+
+		/* 2. FRAMELESS CINEMATIC HERO SECTION */
 		.kj-hero {
 			position: relative;
 			background:
-				radial-gradient(ellipse 80% 60% at 50% 0%, rgba(200, 145, 40, 0.16) 0%, transparent 65%),
-				linear-gradient(180deg, #000000 0%, #090d16 100%);
-			border-bottom: 1px solid rgba(200, 145, 40, 0.28);
-			padding: 46px 0 42px;
+				radial-gradient(ellipse 68% 65% at 72% 45%, rgba(200, 145, 40, 0.15) 0%, transparent 68%),
+				linear-gradient(180deg, #000000 0%, #070a12 100%);
+			border-bottom: 1px solid var(--bp-hairline);
+			padding: 56px 0 48px;
 		}
 
 		.kj-hero-grid {
 			display: grid;
-			grid-template-columns: 1.15fr 0.95fr;
-			gap: 36px;
+			grid-template-columns: 1.08fr 1fr;
+			gap: 52px;
 			align-items: center;
-		}
-
-		.kj-hero-kicker {
-			display: inline-flex;
-			align-items: center;
-			gap: 8px;
-			font-size: 11.5px;
-			font-weight: 700;
-			text-transform: uppercase;
-			letter-spacing: 0.14em;
-			color: var(--bp-gold-light);
-			margin-bottom: 14px;
-		}
-
-		.kj-hero-kicker-dot {
-			width: 7px;
-			height: 7px;
-			border-radius: 50%;
-			background: var(--bp-emerald);
-			box-shadow: 0 0 10px rgba(16, 185, 129, 0.75);
 		}
 
 		.kj-hero-title {
-			font-size: clamp(28px, 4vw, 46px);
+			font-size: clamp(32px, 4.4vw, 52px);
 			font-weight: 800;
-			line-height: 1.14;
-			letter-spacing: 0.02em;
+			line-height: 1.08;
+			letter-spacing: 0.025em;
 			color: #fffdf5;
-			margin: 0 0 14px;
+			margin: 0 0 18px;
 		}
 
 		.kj-hero-title span {
@@ -522,96 +610,75 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 		}
 
 		.kj-hero-lead {
-			font-size: clamp(15px, 1.5vw, 17px);
-			color: #d7d2c8;
-			margin: 0 0 24px;
-			max-width: 600px;
-			line-height: 1.65;
+			font-size: clamp(15px, 1.45vw, 17px);
+			color: #cbc4b8;
+			margin: 0 0 30px;
+			max-width: 580px;
+			line-height: 1.72;
+		}
+
+		.kj-hero-lead strong {
+			color: #fffdf5;
+			font-weight: 600;
 		}
 
 		.kj-cta-row {
 			display: flex;
 			align-items: center;
 			flex-wrap: wrap;
-			gap: 14px;
-			margin-bottom: 28px;
-		}
-
-		.kj-btn-launch {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			gap: 10px;
-			padding: 14px 28px;
-			border-radius: 10px;
-			background: linear-gradient(135deg, #f5d377 0%, #c89128 100%);
-			color: #120904 !important;
-			font-family: var(--bp-font-display);
-			font-size: 15px;
-			font-weight: 800;
-			letter-spacing: 0.05em;
-			text-transform: uppercase;
-			text-decoration: none !important;
-			box-shadow: inset 0 1px 0 rgba(255, 252, 235, 0.55), 0 10px 28px rgba(200, 145, 40, 0.34);
-			transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
-		}
-
-		.kj-btn-launch:hover {
-			transform: translateY(-2px);
-			filter: brightness(1.06);
-			box-shadow: inset 0 1px 0 rgba(255, 252, 235, 0.65), 0 14px 34px rgba(200, 145, 40, 0.45);
-		}
-
-		.kj-btn-secondary {
-			display: inline-flex;
-			align-items: center;
-			gap: 8px;
-			padding: 13px 20px;
-			border-radius: 10px;
-			background: rgba(255, 255, 255, 0.04);
-			border: 1px solid rgba(246, 216, 137, 0.3);
-			color: var(--bp-gold-light) !important;
-			font-size: 13.5px;
-			font-weight: 600;
-			text-decoration: none !important;
-			transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-		}
-
-		.kj-btn-secondary:hover {
-			background: rgba(246, 216, 137, 0.1);
-			border-color: var(--bp-gold-light);
-			color: #ffffff !important;
+			gap: 18px 26px;
+			margin-bottom: 34px;
 		}
 
 		.kj-hero-stats {
 			display: grid;
 			grid-template-columns: repeat(4, minmax(0, 1fr));
-			gap: 14px;
-			padding-top: 20px;
-			border-top: 1px solid rgba(200, 145, 40, 0.2);
+			gap: 0;
+			padding-top: 22px;
+			border-top: 1px solid var(--bp-hairline);
+		}
+
+		.kj-hero-stat-item {
+			padding: 2px 18px;
+			border-left: 1px solid var(--bp-hairline);
+		}
+
+		.kj-hero-stat-item:first-child {
+			border-left: none;
+			padding-left: 0;
+		}
+
+		.kj-hero-stat-item:last-child {
+			padding-right: 0;
 		}
 
 		.kj-stat-val {
 			font-family: var(--bp-font-display);
-			font-size: 20px;
+			font-size: 21px;
 			font-weight: 800;
 			color: var(--bp-gold-light);
 			line-height: 1.15;
+			font-variant-numeric: tabular-nums;
 		}
 
 		.kj-stat-lbl {
 			font-size: 11.5px;
 			color: var(--bp-text-muted);
-			margin-top: 3px;
+			margin-top: 4px;
+			line-height: 1.3;
 		}
 
+		/* Borderless Cinematic Game Showcase */
 		.kj-hero-visual {
 			position: relative;
-			border-radius: 16px;
+		}
+
+		.kj-hero-art-frame {
+			position: relative;
+			border-radius: 14px;
 			overflow: hidden;
-			border: 1px solid rgba(200, 145, 40, 0.4);
-			box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72);
-			background: #0d1322;
+			box-shadow: 0 28px 64px -12px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(246, 216, 137, 0.2);
+			background: #0a0f1c;
 		}
 
 		.kj-hero-cover {
@@ -622,68 +689,45 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 			display: block;
 		}
 
-		.kj-hero-visual-bar {
+		.kj-hero-caption {
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
-			gap: 14px;
-			padding: 14px 18px;
-			background: linear-gradient(90deg, rgba(16, 22, 37, 0.96) 0%, rgba(26, 19, 12, 0.96) 100%);
-			border-top: 1px solid rgba(200, 145, 40, 0.25);
-		}
-
-		.kj-emblem-wrap {
-			display: flex;
-			align-items: center;
 			gap: 12px;
-			min-width: 0;
+			flex-wrap: wrap;
+			padding-top: 12px;
+			font-size: 12px;
+			color: #9ba5b7;
 		}
 
-		.kj-emblem-img {
-			width: 42px;
-			height: 42px;
-			border-radius: 10px;
+		.kj-hero-caption-brand {
+			display: inline-flex;
+			align-items: center;
+			gap: 9px;
+			color: #dfd4be;
+			font-weight: 600;
+		}
+
+		.kj-hero-caption-brand img {
+			width: 24px;
+			height: 24px;
+			border-radius: 6px;
 			object-fit: contain;
-			flex-shrink: 0;
 		}
 
-		.kj-emblem-title {
-			font-family: var(--bp-font-display);
-			font-size: 14px;
-			font-weight: 700;
-			color: var(--bp-gold-light);
-			line-height: 1.2;
-		}
-
-		.kj-emblem-sub {
-			font-size: 11.5px;
-			color: var(--bp-text-muted);
-		}
-
-		.kj-browser-tag {
-			font-size: 11px;
-			font-weight: 700;
-			color: #a7f3d0;
-			background: rgba(16, 185, 129, 0.14);
-			border: 1px solid rgba(16, 185, 129, 0.32);
-			padding: 4px 10px;
-			border-radius: 999px;
-			white-space: nowrap;
-		}
-
-		/* 3. SUB-NAVIGATION ANCHOR BAR (FRAMELESS) */
+		/* 3. FRAMELESS IN-PAGE JUMP NAVIGATION */
 		.kj-subnav {
-			background: rgba(12, 17, 29, 0.92);
-			border-bottom: 1px solid rgba(200, 145, 40, 0.16);
+			background: rgba(7, 10, 18, 0.92);
+			border-bottom: 1px solid var(--bp-hairline);
 		}
 
 		.kj-subnav-inner {
 			display: flex;
 			align-items: center;
-			gap: 26px;
+			gap: 32px;
 			overflow-x: auto;
 			scrollbar-width: none;
-			padding: 12px 0;
+			padding: 0;
 		}
 
 		.kj-subnav-inner::-webkit-scrollbar {
@@ -691,83 +735,111 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 		}
 
 		.kj-subnav a {
-			color: #bfb5a3 !important;
+			position: relative;
+			color: #a9b2c3 !important;
 			text-decoration: none !important;
 			font-size: 13px;
 			font-weight: 600;
 			white-space: nowrap;
+			padding: 15px 0;
 			transition: color 0.18s ease;
+		}
+
+		.kj-subnav a::after {
+			content: '';
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			height: 2px;
+			background: var(--bp-gold-light);
+			transform: scaleX(0);
+			transition: transform 0.2s ease;
 		}
 
 		.kj-subnav a:hover {
 			color: var(--bp-gold-light) !important;
 		}
 
+		.kj-subnav a:hover::after {
+			transform: scaleX(1);
+		}
+
 		/* SECTION COMMONS */
 		.kj-section {
-			padding: 64px 0;
-			border-bottom: 1px solid rgba(200, 145, 40, 0.12);
+			padding: 76px 0;
+			border-bottom: 1px solid var(--bp-hairline);
 		}
 
 		.kj-section--alt {
-			background: linear-gradient(180deg, #0c1220 0%, #090d16 100%);
+			background: linear-gradient(180deg, #0b101d 0%, #070a12 100%);
 		}
 
 		.kj-section-head {
-			max-width: 760px;
-			margin-bottom: 34px;
+			max-width: 740px;
+			margin-bottom: 44px;
 		}
 
 		.kj-eyebrow {
-			font-size: 11.5px;
+			display: inline-flex;
+			align-items: center;
+			gap: 10px;
+			font-size: 11px;
 			font-weight: 700;
 			text-transform: uppercase;
-			letter-spacing: 0.14em;
+			letter-spacing: 0.16em;
 			color: var(--bp-gold-bright);
-			margin-bottom: 8px;
+			margin-bottom: 10px;
+		}
+
+		.kj-eyebrow::before {
+			content: '';
+			width: 24px;
+			height: 1px;
+			background: var(--bp-gold-bright);
+			opacity: 0.7;
 		}
 
 		.kj-section-title {
-			font-size: clamp(24px, 3vw, 34px);
+			font-size: clamp(25px, 3.1vw, 36px);
 			font-weight: 700;
 			color: #fffdf5;
-			margin: 0 0 10px;
-			line-height: 1.2;
+			margin: 0 0 12px;
+			line-height: 1.18;
 		}
 
 		.kj-section-sub {
-			font-size: 15px;
+			font-size: 15.5px;
 			color: var(--bp-text-muted);
 			margin: 0;
-			line-height: 1.65;
+			line-height: 1.7;
 		}
 
-		/* 4. HISTORICAL ERAS GRID */
+		.kj-section-sub strong {
+			color: #ece6db;
+			font-weight: 600;
+		}
+
+		/* 4. FRAMELESS HISTORICAL ERAS GALLERY */
 		.kj-eras-grid {
 			display: grid;
 			grid-template-columns: repeat(4, minmax(0, 1fr));
-			gap: 20px;
+			gap: 28px;
 		}
 
-		.kj-era-card {
-			background: var(--bp-bg-card);
-			border: 1px solid var(--bp-border-subtle);
-			border-radius: 14px;
-			overflow: hidden;
+		.kj-era-item {
 			display: flex;
 			flex-direction: column;
-			transition: transform 0.2s ease, border-color 0.2s ease;
-		}
-
-		.kj-era-card:hover {
-			transform: translateY(-3px);
-			border-color: rgba(246, 216, 137, 0.55);
 		}
 
 		.kj-era-img-wrap {
+			position: relative;
 			aspect-ratio: 16 / 10;
-			background: #0a0f1c;
+			border-radius: 10px;
 			overflow: hidden;
+			background: #0d1322;
+			margin-bottom: 16px;
+			box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(246, 216, 137, 0.14);
 		}
 
 		.kj-era-img-wrap img {
@@ -775,118 +847,146 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 			height: 100%;
 			object-fit: cover;
 			display: block;
+			transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
 		}
 
-		.kj-era-body {
-			padding: 18px;
-			display: flex;
-			flex-direction: column;
-			flex: 1;
+		.kj-era-item:hover .kj-era-img-wrap img {
+			transform: scale(1.05);
 		}
 
 		.kj-era-tag {
-			font-size: 11px;
+			font-size: 10.5px;
 			font-weight: 700;
 			text-transform: uppercase;
-			letter-spacing: 0.08em;
+			letter-spacing: 0.1em;
 			color: var(--bp-gold-bright);
 			margin-bottom: 6px;
 		}
 
 		.kj-era-name {
-			font-size: 18px;
+			font-size: 19px;
 			font-weight: 700;
 			color: #fffdf5;
 			margin: 0 0 8px;
+			line-height: 1.25;
+			transition: color 0.18s ease;
+		}
+
+		.kj-era-item:hover .kj-era-name {
+			color: var(--bp-gold-light);
 		}
 
 		.kj-era-desc {
 			font-size: 13.5px;
-			color: #bfc7d5;
-			margin: 0;
-			line-height: 1.6;
-		}
-
-		/* 5. CORE FEATURES GRID */
-		.kj-features-grid {
-			display: grid;
-			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: 20px;
-		}
-
-		.kj-feature-card {
-			background: rgba(20, 28, 46, 0.72);
-			border: 1px solid rgba(200, 145, 40, 0.18);
-			border-radius: 14px;
-			padding: 24px;
-			transition: border-color 0.2s ease, background 0.2s ease;
-		}
-
-		.kj-feature-card:hover {
-			border-color: rgba(246, 216, 137, 0.45);
-			background: rgba(24, 34, 56, 0.9);
-		}
-
-		.kj-feature-icon {
-			width: 40px;
-			height: 40px;
-			border-radius: 10px;
-			background: rgba(200, 145, 40, 0.12);
-			border: 1px solid rgba(200, 145, 40, 0.28);
-			color: var(--bp-gold-light);
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			margin-bottom: 14px;
-		}
-
-		.kj-feature-icon svg {
-			width: 20px;
-			height: 20px;
-		}
-
-		.kj-feature-title {
-			font-size: 17px;
-			font-weight: 700;
-			color: #fffdf5;
-			margin: 0 0 8px;
-		}
-
-		.kj-feature-desc {
-			font-size: 13.5px;
-			color: #bfc7d5;
+			color: #aeb8c9;
 			margin: 0;
 			line-height: 1.65;
 		}
 
-		/* 6. GAMEPLAY STEPS & FAQ */
-		.kj-steps-grid {
+		/* 5. FRAMELESS ARCHITECTURAL FEATURES GRID (HAIRLINE DIVIDED — ZERO BOXES) */
+		.kj-features-grid {
 			display: grid;
-			grid-template-columns: repeat(5, minmax(0, 1fr));
-			gap: 16px;
-			margin-bottom: 36px;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			border-top: 1px solid var(--bp-hairline);
 		}
 
-		.kj-step-card {
-			background: rgba(16, 22, 37, 0.85);
-			border: 1px solid rgba(200, 145, 40, 0.2);
-			border-top: 2px solid var(--bp-gold);
-			border-radius: 12px;
-			padding: 20px 16px;
+		.kj-feature-item {
+			padding: 32px 30px 32px 0;
+			border-bottom: 1px solid var(--bp-hairline);
+			border-right: 1px solid var(--bp-hairline);
+		}
+
+		.kj-feature-item:nth-child(3n) {
+			border-right: none;
+			padding-right: 0;
+		}
+
+		.kj-feature-item:nth-child(3n + 2),
+		.kj-feature-item:nth-child(3n) {
+			padding-left: 30px;
+		}
+
+		.kj-feature-item:nth-last-child(-n + 3) {
+			border-bottom: none;
+			padding-bottom: 8px;
+		}
+
+		.kj-feature-icon {
+			color: var(--bp-gold-light);
+			display: inline-flex;
+			align-items: center;
+			margin-bottom: 14px;
+			opacity: 0.92;
+		}
+
+		.kj-feature-icon svg {
+			width: 24px;
+			height: 24px;
+		}
+
+		.kj-feature-title {
+			font-size: 17.5px;
+			font-weight: 700;
+			color: #fffdf5;
+			margin: 0 0 9px;
+			line-height: 1.28;
+		}
+
+		.kj-feature-desc {
+			font-size: 13.8px;
+			color: #aeb8c9;
+			margin: 0;
+			line-height: 1.68;
+		}
+
+		/* 6. HORIZONTAL CONNECTED 5-STEP TIMELINE + HAIRLINE MECHANICS STRIP */
+		.kj-steps-track {
+			position: relative;
+			display: grid;
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+			gap: 28px;
+			margin-bottom: 54px;
+		}
+
+		.kj-steps-track::before {
+			content: '';
+			position: absolute;
+			top: 13px;
+			left: 6px;
+			right: 6px;
+			height: 1px;
+			background: linear-gradient(90deg, rgba(246, 216, 137, 0.55) 0%, rgba(246, 216, 137, 0.16) 100%);
+			pointer-events: none;
+		}
+
+		.kj-step-item {
+			position: relative;
+			padding-top: 34px;
+		}
+
+		.kj-step-dot {
+			position: absolute;
+			top: 8px;
+			left: 0;
+			width: 11px;
+			height: 11px;
+			border-radius: 50%;
+			background: var(--bp-gold-light);
+			box-shadow: 0 0 0 4px var(--bp-bg-obsidian), 0 0 12px rgba(246, 216, 137, 0.55);
 		}
 
 		.kj-step-num {
 			font-family: var(--bp-font-display);
-			font-size: 12px;
+			font-size: 11px;
 			font-weight: 800;
-			letter-spacing: 0.12em;
-			color: var(--bp-gold-light);
+			letter-spacing: 0.14em;
+			color: var(--bp-gold-bright);
 			text-transform: uppercase;
-			margin-bottom: 8px;
+			margin-bottom: 6px;
 		}
 
 		.kj-step-title {
-			font-size: 15.5px;
+			font-size: 16px;
 			font-weight: 700;
 			color: #fffdf5;
 			margin: 0 0 8px;
@@ -894,45 +994,56 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 		}
 
 		.kj-step-desc {
-			font-size: 13px;
-			color: #b7c0d0;
+			font-size: 13.2px;
+			color: #a9b3c5;
 			margin: 0;
-			line-height: 1.6;
+			line-height: 1.62;
 		}
 
 		.kj-gameplay-notes {
 			display: grid;
 			grid-template-columns: repeat(3, minmax(0, 1fr));
-			gap: 18px;
+			gap: 0;
+			padding-top: 34px;
+			border-top: 1px solid var(--bp-hairline);
 		}
 
-		.kj-note-card {
-			background: rgba(200, 145, 40, 0.05);
-			border: 1px solid rgba(200, 145, 40, 0.2);
-			border-radius: 12px;
-			padding: 20px;
+		.kj-note-col {
+			padding: 0 28px;
+			border-left: 1px solid var(--bp-hairline);
 		}
 
-		.kj-note-card h3 {
-			font-size: 15.5px;
+		.kj-note-col:first-child {
+			padding-left: 0;
+			border-left: none;
+		}
+
+		.kj-note-col:last-child {
+			padding-right: 0;
+		}
+
+		.kj-note-col h3 {
+			font-size: 16px;
+			font-weight: 700;
 			color: var(--bp-gold-light);
-			margin: 0 0 8px;
+			margin: 0 0 9px;
+			line-height: 1.3;
 		}
 
-		.kj-note-card p {
+		.kj-note-col p {
 			font-size: 13.5px;
-			color: #c7ceda;
+			color: #b7c0d0;
 			margin: 0;
-			line-height: 1.6;
+			line-height: 1.66;
 		}
 
-		/* 7. PASSES & GOLD VAULT */
+		/* 7. FRAMELESS ROYAL TREASURY PRICING COLUMNS (ZERO CLUNKY CARDS) */
 		.kj-pricing-tabs {
 			display: flex;
 			align-items: center;
-			gap: 28px;
-			border-bottom: 1px solid rgba(200, 145, 40, 0.2);
-			margin-bottom: 28px;
+			gap: 32px;
+			border-bottom: 1px solid var(--bp-hairline);
+			margin-bottom: 0;
 		}
 
 		.kj-pricing-tab {
@@ -940,11 +1051,11 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 			appearance: none;
 			background: transparent;
 			border: none;
-			color: #a6b0c3;
+			color: #9ba5b7;
 			font-family: var(--bp-font-sans);
 			font-size: 14.5px;
 			font-weight: 600;
-			padding: 12px 2px;
+			padding: 14px 2px;
 			cursor: pointer;
 			transition: color 0.18s ease;
 		}
@@ -959,6 +1070,10 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 			background: var(--bp-gold-light);
 			transform: scaleX(0);
 			transition: transform 0.2s ease;
+		}
+
+		.kj-pricing-tab:hover {
+			color: #ece6db;
 		}
 
 		.kj-pricing-tab.is-active {
@@ -980,64 +1095,84 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 		.kj-pricing-grid {
 			display: grid;
 			grid-template-columns: repeat(4, minmax(0, 1fr));
-			gap: 18px;
+			border-bottom: 1px solid var(--bp-hairline);
 		}
 
-		.kj-tier-card {
+		.kj-tier-col {
 			position: relative;
-			background: var(--bp-bg-card);
-			border: 1px solid rgba(200, 145, 40, 0.24);
-			border-radius: 14px;
-			padding: 24px 20px;
+			padding: 32px 24px 30px;
+			border-left: 1px solid var(--bp-hairline);
 			display: flex;
 			flex-direction: column;
 			justify-content: space-between;
-			transition: transform 0.2s ease, border-color 0.2s ease;
+			transition: background 0.22s ease;
 		}
 
-		.kj-tier-card:hover {
-			transform: translateY(-3px);
-			border-color: rgba(246, 216, 137, 0.58);
+		.kj-tier-col:first-child {
+			border-left: none;
+			padding-left: 4px;
 		}
 
-		.kj-tier-card--featured {
-			border-color: rgba(246, 216, 137, 0.55);
-			background: linear-gradient(180deg, rgba(200, 145, 40, 0.12) 0%, #141c2e 45%);
+		.kj-tier-col:last-child {
+			padding-right: 4px;
 		}
 
-		.kj-tier-badge {
-			align-self: flex-start;
+		.kj-tier-col:hover {
+			background: rgba(246, 216, 137, 0.03);
+		}
+
+		.kj-tier-col--featured {
+			background: linear-gradient(180deg, rgba(234, 184, 75, 0.09) 0%, rgba(234, 184, 75, 0.01) 65%, transparent 100%);
+		}
+
+		.kj-tier-col--featured::before {
+			content: '';
+			position: absolute;
+			top: -1px;
+			left: 0;
+			right: 0;
+			height: 2px;
+			background: linear-gradient(90deg, rgba(200, 145, 40, 0.35), #f6d889, rgba(200, 145, 40, 0.35));
+		}
+
+		.kj-tier-tag {
 			font-size: 10.5px;
 			font-weight: 700;
 			text-transform: uppercase;
-			letter-spacing: 0.08em;
-			color: #140b07;
-			background: var(--bp-gold-light);
-			padding: 3px 9px;
-			border-radius: 999px;
-			margin-bottom: 10px;
+			letter-spacing: 0.14em;
+			color: #8f9bb0;
+			margin-bottom: 8px;
+			min-height: 16px;
+		}
+
+		.kj-tier-col--featured .kj-tier-tag {
+			color: var(--bp-gold-light);
 		}
 
 		.kj-tier-name {
-			font-size: 17px;
+			font-size: 17.5px;
 			font-weight: 700;
 			color: #fffdf5;
-			margin: 0 0 6px;
+			margin: 0 0 10px;
+			line-height: 1.25;
 		}
 
 		.kj-tier-price-row {
 			display: flex;
 			align-items: baseline;
-			gap: 6px;
-			margin: 8px 0 14px;
+			gap: 8px;
+			margin: 6px 0 20px;
+			padding-bottom: 18px;
+			border-bottom: 1px solid var(--bp-hairline);
 		}
 
 		.kj-tier-price {
 			font-family: var(--bp-font-display);
-			font-size: 30px;
+			font-size: 34px;
 			font-weight: 800;
 			color: var(--bp-gold-light);
 			line-height: 1;
+			font-variant-numeric: tabular-nums;
 		}
 
 		.kj-tier-currency {
@@ -1048,167 +1183,231 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 
 		.kj-tier-perks {
 			list-style: none;
-			margin: 0 0 16px;
+			margin: 0 0 18px;
 			padding: 0;
 			display: flex;
 			flex-direction: column;
-			gap: 8px;
+			gap: 10px;
 		}
 
 		.kj-tier-perks li {
 			font-size: 13px;
-			color: #e4e8f0;
+			color: #e2e7f0;
 			display: flex;
 			align-items: flex-start;
-			gap: 8px;
+			gap: 9px;
+			line-height: 1.48;
 		}
 
-		.kj-check {
-			color: var(--bp-emerald);
-			font-weight: 700;
+		.kj-check-icon {
+			width: 15px;
+			height: 15px;
+			color: var(--bp-gold-bright);
 			flex-shrink: 0;
+			margin-top: 2px;
 		}
 
 		.kj-tier-desc {
 			font-size: 12.5px;
-			color: var(--bp-text-muted);
-			margin: 0 0 18px;
-			line-height: 1.55;
+			color: #939fb2;
+			margin: 0 0 24px;
+			line-height: 1.6;
 		}
 
-		.kj-tier-btn {
+		.kj-tier-cta {
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
-			gap: 6px;
+			gap: 8px;
 			width: 100%;
-			padding: 10px 14px;
-			border-radius: 8px;
-			border: 1px solid rgba(246, 216, 137, 0.35);
-			background: rgba(200, 145, 40, 0.1);
+			padding: 11px 16px;
+			border-radius: 999px;
+			border: 1px solid rgba(246, 216, 137, 0.34);
+			background: transparent;
 			color: var(--bp-gold-light) !important;
-			font-size: 13px;
+			font-size: 12.5px;
 			font-weight: 700;
+			letter-spacing: 0.02em;
 			text-decoration: none !important;
-			transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+			transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
 		}
 
-		.kj-tier-btn:hover {
+		.kj-tier-cta:hover {
 			background: linear-gradient(135deg, #f5d377 0%, #c89128 100%);
 			border-color: transparent;
-			color: #140b07 !important;
+			color: #140b05 !important;
+			transform: translateY(-1px);
+		}
+
+		.kj-tier-col--featured .kj-tier-cta {
+			background: rgba(246, 216, 137, 0.14);
+			border-color: rgba(246, 216, 137, 0.55);
 		}
 
 		.kj-store-foot {
-			margin-top: 24px;
-			padding: 16px 20px;
-			border-radius: 12px;
-			background: rgba(16, 22, 37, 0.85);
-			border: 1px solid rgba(200, 145, 40, 0.2);
+			padding-top: 22px;
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
-			gap: 16px;
+			gap: 14px 28px;
 			flex-wrap: wrap;
 			font-size: 13px;
-			color: #c5ccd9;
+			color: #b7c0d0;
 		}
 
-		/* 8. DONATE / ROYAL PATRONAGE */
+		.kj-store-foot a {
+			color: var(--bp-gold-light) !important;
+			text-decoration: none;
+			border-bottom: 1px solid rgba(246, 216, 137, 0.4);
+		}
+
+		.kj-store-foot-meta {
+			color: #8c96a8;
+			font-size: 12px;
+		}
+
+		/* 8. FRAMELESS DONATE / ROYAL PATRONAGE (MATCHING /ABOUT/ ELEGANCE) */
 		.kj-donate-shell {
 			display: grid;
-			grid-template-columns: 1fr 1.25fr;
-			gap: 32px;
+			grid-template-columns: 1fr 1.18fr;
+			gap: 56px;
 			align-items: start;
-		}
-
-		.kj-donate-info {
-			background: linear-gradient(160deg, rgba(244, 63, 94, 0.08) 0%, rgba(200, 145, 40, 0.08) 55%, rgba(16, 22, 37, 0.92) 100%);
-			border: 1px solid rgba(244, 63, 94, 0.28);
-			border-radius: 16px;
-			padding: 28px;
 		}
 
 		.kj-donate-list {
 			list-style: none;
 			padding: 0;
-			margin: 18px 0 24px;
+			margin: 26px 0 30px;
 			display: flex;
 			flex-direction: column;
-			gap: 10px;
-			font-size: 13.5px;
-			color: #dbe1ec;
+			gap: 0;
+			border-top: 1px solid var(--bp-hairline);
 		}
 
 		.kj-donate-list li {
 			display: flex;
 			align-items: flex-start;
-			gap: 10px;
+			gap: 12px;
+			padding: 14px 0;
+			border-bottom: 1px solid var(--bp-hairline);
+			font-size: 13.8px;
+			color: #d6dce6;
+			line-height: 1.58;
+		}
+
+		.kj-donate-list strong {
+			color: #fffdf5;
+		}
+
+		.kj-donate-heart {
+			width: 16px;
+			height: 16px;
+			color: var(--bp-gold-bright);
+			flex-shrink: 0;
+			margin-top: 3px;
+		}
+
+		.kj-donate-tip {
+			font-size: 12.5px;
+			color: #939fb2;
+			margin: 14px 0 0;
 		}
 
 		.kj-donate-tiers {
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 16px;
+			border-top: 1px solid var(--bp-hairline);
 		}
 
-		.kj-donate-card {
-			background: var(--bp-bg-card);
-			border: 1px solid rgba(200, 145, 40, 0.22);
-			border-radius: 14px;
-			padding: 20px;
+		.kj-donate-item {
+			padding: 26px 26px 26px 0;
+			border-bottom: 1px solid var(--bp-hairline);
+			border-right: 1px solid var(--bp-hairline);
+			position: relative;
+		}
+
+		.kj-donate-item:nth-child(2n) {
+			border-right: none;
+			padding-left: 26px;
+			padding-right: 0;
+		}
+
+		.kj-donate-item:nth-last-child(-n + 2) {
+			border-bottom: none;
+		}
+
+		.kj-donate-amt-row {
 			display: flex;
-			flex-direction: column;
-			justify-content: space-between;
-		}
-
-		.kj-donate-card--popular {
-			border-color: rgba(244, 63, 94, 0.45);
-			background: linear-gradient(180deg, rgba(244, 63, 94, 0.08) 0%, #141c2e 55%);
+			align-items: baseline;
+			gap: 10px;
+			margin-bottom: 6px;
 		}
 
 		.kj-donate-amt {
 			font-family: var(--bp-font-display);
-			font-size: 26px;
+			font-size: 30px;
 			font-weight: 800;
 			color: var(--bp-gold-light);
-			line-height: 1.1;
+			line-height: 1.05;
+			font-variant-numeric: tabular-nums;
+		}
+
+		.kj-donate-tag {
+			font-size: 10px;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.13em;
+			color: var(--bp-gold-bright);
 		}
 
 		.kj-donate-lbl {
-			font-size: 13.5px;
+			font-size: 14.5px;
 			font-weight: 700;
 			color: #fffdf5;
-			margin: 6px 0;
+			margin-bottom: 6px;
 		}
 
 		.kj-donate-desc {
-			font-size: 12.5px;
-			color: var(--bp-text-muted);
+			font-size: 13px;
+			color: #9ba5b7;
 			margin: 0;
-			line-height: 1.55;
+			line-height: 1.62;
 		}
 
 		/* 9. FINAL CTA BANNER */
 		.kj-final-cta {
-			padding: 64px 0;
+			padding: 76px 0;
 			background:
-				radial-gradient(ellipse 70% 80% at 50% 50%, rgba(200, 145, 40, 0.16) 0%, transparent 70%),
-				#070a12;
+				radial-gradient(ellipse 65% 85% at 50% 50%, rgba(200, 145, 40, 0.14) 0%, transparent 72%),
+				#05070d;
 			text-align: center;
 		}
 
+		.kj-final-cta .kj-eyebrow {
+			justify-content: center;
+		}
+
+		.kj-final-cta .kj-eyebrow::after {
+			content: '';
+			width: 24px;
+			height: 1px;
+			background: var(--bp-gold-bright);
+			opacity: 0.7;
+		}
+
 		.kj-final-cta h2 {
-			font-size: clamp(26px, 3.4vw, 38px);
+			font-size: clamp(28px, 3.6vw, 42px);
 			color: #fffdf5;
-			margin: 0 0 12px;
+			margin: 0 0 14px;
+			line-height: 1.15;
 		}
 
 		.kj-final-cta p {
 			font-size: 15.5px;
-			color: #c5ccd9;
-			max-width: 640px;
-			margin: 0 auto 26px;
+			color: #b7c0d0;
+			max-width: 600px;
+			margin: 0 auto 30px;
+			line-height: 1.68;
 		}
 
 		/* FOOTER */
@@ -1243,21 +1442,7 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 			text-decoration: none;
 		}
 
-		/* RESPONSIVE */
-		@media (max-width: 1080px) {
-			.kj-hero-grid,
-			.kj-donate-shell {
-				grid-template-columns: 1fr;
-			}
-			.kj-eras-grid,
-			.kj-pricing-grid {
-				grid-template-columns: repeat(2, minmax(0, 1fr));
-			}
-			.kj-steps-grid {
-				grid-template-columns: repeat(2, minmax(0, 1fr));
-			}
-		}
-
+		/* MOBILE HAMBURGER */
 		.bp-menu-toggle {
 			display: none;
 			appearance: none;
@@ -1279,6 +1464,51 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 		.bp-menu-toggle .bp-icon-close { display: none; }
 		.bp-menu-toggle.is-open .bp-icon-bars { display: none; }
 		.bp-menu-toggle.is-open .bp-icon-close { display: block; }
+
+		/* RESPONSIVE */
+		@media (max-width: 1080px) {
+			.kj-hero-grid,
+			.kj-donate-shell {
+				grid-template-columns: 1fr;
+				gap: 36px;
+			}
+			.kj-eras-grid,
+			.kj-pricing-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+			.kj-tier-col {
+				border-bottom: 1px solid var(--bp-hairline);
+				padding: 28px 20px;
+			}
+			.kj-tier-col:nth-child(odd) {
+				border-left: none;
+				padding-left: 0;
+			}
+			.kj-tier-col:nth-child(even) {
+				padding-right: 0;
+			}
+			.kj-steps-track {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+			.kj-steps-track::before {
+				display: none;
+			}
+			.kj-features-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+			.kj-feature-item,
+			.kj-feature-item:nth-child(3n),
+			.kj-feature-item:nth-child(3n + 2) {
+				padding: 26px 24px 26px 0;
+				border-right: 1px solid var(--bp-hairline);
+				border-bottom: 1px solid var(--bp-hairline);
+			}
+			.kj-feature-item:nth-child(2n) {
+				border-right: none;
+				padding-left: 24px;
+				padding-right: 0;
+			}
+		}
 
 		@media (max-width: 860px) {
 			.bp-masthead-inner {
@@ -1322,22 +1552,61 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 		}
 
 		@media (max-width: 767px) {
+			.kj-container {
+				padding: 0 18px;
+			}
 			.kj-hero {
-				padding: 32px 0 30px;
+				padding: 36px 0 34px;
 			}
 			.kj-hero-stats {
 				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 16px 0;
+			}
+			.kj-hero-stat-item:nth-child(odd) {
+				border-left: none;
+				padding-left: 0;
 			}
 			.kj-eras-grid,
 			.kj-features-grid,
-			.kj-steps-grid,
+			.kj-steps-track,
 			.kj-gameplay-notes,
 			.kj-pricing-grid,
 			.kj-donate-tiers {
 				grid-template-columns: 1fr;
 			}
+			.kj-feature-item,
+			.kj-feature-item:nth-child(2n),
+			.kj-feature-item:nth-child(3n),
+			.kj-feature-item:nth-child(3n + 2) {
+				padding: 22px 0;
+				border-right: none;
+				border-bottom: 1px solid var(--bp-hairline);
+			}
+			.kj-note-col,
+			.kj-note-col:first-child {
+				padding: 18px 0;
+				border-left: none;
+				border-top: 1px solid var(--bp-hairline);
+			}
+			.kj-note-col:first-child {
+				border-top: none;
+				padding-top: 0;
+			}
+			.kj-tier-col,
+			.kj-tier-col:first-child,
+			.kj-tier-col:last-child {
+				border-left: none;
+				padding: 24px 0;
+				border-bottom: 1px solid var(--bp-hairline);
+			}
+			.kj-donate-item,
+			.kj-donate-item:nth-child(2n) {
+				padding: 20px 0;
+				border-right: none;
+				border-bottom: 1px solid var(--bp-hairline);
+			}
 			.kj-section {
-				padding: 44px 0;
+				padding: 52px 0;
 			}
 		}
 	</style>
@@ -1387,15 +1656,11 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 		</div>
 	</header>
 
-	<!-- 2. HERO BANNER WITH LAUNCH GAME CTA -->
+	<!-- 2. FRAMELESS CINEMATIC HERO BANNER -->
 	<section class="kj-hero" aria-label="Kingdoms of Jambudvipa Overview">
 		<div class="kj-container">
 			<div class="kj-hero-grid">
 				<div>
-					<div class="kj-hero-kicker">
-						<span class="kj-hero-kicker-dot" aria-hidden="true"></span>
-						Official Browser Grand Strategy MMO · Free to Play
-					</div>
 					<h1 class="kj-hero-title">
 						Kingdoms of <span>Jambudvipa</span>
 					</h1>
@@ -1404,32 +1669,38 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 					</p>
 
 					<div class="kj-cta-row">
-						<a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer" class="kj-btn-launch">
-							<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-							Launch Game — Play Free
+						<a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer" class="kj-pill-launch">
+							<span class="kj-pill-orb" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+							</span>
+							<span class="kj-pill-text">
+								<span class="kj-pill-primary">Launch Game</span>
+								<span class="kj-pill-sep" aria-hidden="true"></span>
+								<span class="kj-pill-sub">Free to Play</span>
+							</span>
 						</a>
-						<a href="#passes" class="kj-btn-secondary">
-							Imperial Passes &amp; Gold
+						<a href="#passes" class="kj-link-underline">
+							<span>Passes &amp; Gold</span>
 						</a>
-						<a href="#donate" class="kj-btn-secondary">
-							Donate &amp; Support
+						<a href="#donate" class="kj-link-underline">
+							<span>Donate</span>
 						</a>
 					</div>
 
-					<div class="kj-hero-stats">
-						<div>
+					<div class="kj-hero-stats" aria-label="Game highlights">
+						<div class="kj-hero-stat-item">
 							<div class="kj-stat-val">78</div>
 							<div class="kj-stat-lbl">Historic Provinces</div>
 						</div>
-						<div>
+						<div class="kj-hero-stat-item">
 							<div class="kj-stat-val">4 Eras</div>
 							<div class="kj-stat-lbl">Mahabharata to Mughal</div>
 						</div>
-						<div>
+						<div class="kj-hero-stat-item">
 							<div class="kj-stat-val">60 Days</div>
 							<div class="kj-stat-lbl">1x Classic &amp; 4x Blitz</div>
 						</div>
-						<div>
+						<div class="kj-hero-stat-item">
 							<div class="kj-stat-val">Free</div>
 							<div class="kj-stat-lbl">Zero Downloads Needed</div>
 						</div>
@@ -1437,33 +1708,24 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 				</div>
 
 				<div class="kj-hero-visual">
-					<img
-						src="<?php echo esc_url( $kojd_assets['cover'] ); ?>"
-						width="1200"
-						height="630"
-						alt="Kingdoms of Jambudvipa — Historical Grand Strategy MMO Banner"
-						class="kj-hero-cover"
-						loading="eager"
-						fetchpriority="high"
-						decoding="async"
-					>
-					<div class="kj-hero-visual-bar">
-						<div class="kj-emblem-wrap">
-							<img
-								src="<?php echo esc_url( $kojd_assets['emblem'] ); ?>"
-								width="42"
-								height="42"
-								alt="Kingdoms of Jambudvipa Crest"
-								class="kj-emblem-img"
-								loading="eager"
-								decoding="async"
-							>
-							<div>
-								<div class="kj-emblem-title">Samrajya · kojd.ancientindianstories.com</div>
-								<div class="kj-emblem-sub">Sign in with Email, Google, or Mobile SMS</div>
-							</div>
-						</div>
-						<span class="kj-browser-tag">Desktop Browser</span>
+					<div class="kj-hero-art-frame">
+						<img
+							src="<?php echo esc_url( $kojd_assets['cover'] ); ?>"
+							width="1200"
+							height="630"
+							alt="Kingdoms of Jambudvipa — Historical Grand Strategy MMO"
+							class="kj-hero-cover"
+							loading="eager"
+							fetchpriority="high"
+							decoding="async"
+						>
+					</div>
+					<div class="kj-hero-caption">
+						<span class="kj-hero-caption-brand">
+							<img src="<?php echo esc_url( $kojd_assets['emblem'] ); ?>" width="24" height="24" alt="" loading="eager" decoding="async">
+							<span>kojd.ancientindianstories.com</span>
+						</span>
+						<span>Sign in with Email, Google, or Mobile SMS</span>
 					</div>
 				</div>
 			</div>
@@ -1477,8 +1739,8 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 				<a href="#eras">4 Historical Eras</a>
 				<a href="#features">Core Features</a>
 				<a href="#gameplay">Gameplay &amp; How to Win</a>
-				<a href="#passes">Buy Passes &amp; Gold Vault</a>
-				<a href="#donate">Donate (Royal Patronage)</a>
+				<a href="#passes">Imperial Passes &amp; Gold Vault</a>
+				<a href="#donate">Royal Patronage (Donate)</a>
 			</div>
 		</div>
 	</nav>
@@ -1498,7 +1760,7 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 
 				<div class="kj-eras-grid">
 					<?php foreach ( $historical_eras as $era ) : ?>
-						<article class="kj-era-card">
+						<article class="kj-era-item">
 							<div class="kj-era-img-wrap">
 								<img
 									src="<?php echo esc_url( $era['img'] ); ?>"
@@ -1509,18 +1771,16 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 									decoding="async"
 								>
 							</div>
-							<div class="kj-era-body">
-								<div class="kj-era-tag"><?php echo esc_html( $era['era'] ); ?></div>
-								<h3 class="kj-era-name"><?php echo esc_html( $era['name'] ); ?></h3>
-								<p class="kj-era-desc"><?php echo esc_html( $era['desc'] ); ?></p>
-							</div>
+							<div class="kj-era-tag"><?php echo esc_html( $era['era'] ); ?></div>
+							<h3 class="kj-era-name"><?php echo esc_html( $era['name'] ); ?></h3>
+							<p class="kj-era-desc"><?php echo esc_html( $era['desc'] ); ?></p>
 						</article>
 					<?php endforeach; ?>
 				</div>
 			</div>
 		</section>
 
-		<!-- 5. CORE GRAND STRATEGY FEATURES -->
+		<!-- 5. CORE GRAND STRATEGY FEATURES (FRAMELESS ARCHITECTURAL GRID) -->
 		<section id="features" class="kj-section kj-section--alt">
 			<div class="kj-container">
 				<div class="kj-section-head">
@@ -1532,9 +1792,9 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 				</div>
 
 				<div class="kj-features-grid">
-					<article class="kj-feature-card">
+					<article class="kj-feature-item">
 						<div class="kj-feature-icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
 						</div>
 						<h3 class="kj-feature-title">78 Interconnected Provinces</h3>
 						<p class="kj-feature-desc">
@@ -1542,9 +1802,9 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 						</p>
 					</article>
 
-					<article class="kj-feature-card">
+					<article class="kj-feature-item">
 						<div class="kj-feature-icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
 						</div>
 						<h3 class="kj-feature-title">Pacts &amp; Mega-Alliances</h3>
 						<p class="kj-feature-desc">
@@ -1552,9 +1812,9 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 						</p>
 					</article>
 
-					<article class="kj-feature-card">
+					<article class="kj-feature-item">
 						<div class="kj-feature-icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
 						</div>
 						<h3 class="kj-feature-title">Espionage &amp; Counter-Intel</h3>
 						<p class="kj-feature-desc">
@@ -1562,9 +1822,9 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 						</p>
 					</article>
 
-					<article class="kj-feature-card">
+					<article class="kj-feature-item">
 						<div class="kj-feature-icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
 						</div>
 						<h3 class="kj-feature-title">Troop Health, Hospitals &amp; Navies</h3>
 						<p class="kj-feature-desc">
@@ -1572,9 +1832,9 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 						</p>
 					</article>
 
-					<article class="kj-feature-card">
+					<article class="kj-feature-item">
 						<div class="kj-feature-icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
 						</div>
 						<h3 class="kj-feature-title">Shreni Haat Live Market</h3>
 						<p class="kj-feature-desc">
@@ -1582,9 +1842,9 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 						</p>
 					</article>
 
-					<article class="kj-feature-card">
+					<article class="kj-feature-item">
 						<div class="kj-feature-icon" aria-hidden="true">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg>
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg>
 						</div>
 						<h3 class="kj-feature-title">Utsav Morale &amp; Legendary Heroes</h3>
 						<p class="kj-feature-desc">
@@ -1595,7 +1855,7 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 			</div>
 		</section>
 
-		<!-- 6. GAMEPLAY LOOP & HOW TO WIN -->
+		<!-- 6. GAMEPLAY LOOP & HOW TO WIN (CONNECTED TIMELINE + EDITORIAL EXPLAINER) -->
 		<section id="gameplay" class="kj-section">
 			<div class="kj-container">
 				<div class="kj-section-head">
@@ -1606,28 +1866,33 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 					</p>
 				</div>
 
-				<div class="kj-steps-grid">
-					<div class="kj-step-card">
+				<div class="kj-steps-track">
+					<div class="kj-step-item">
+						<span class="kj-step-dot" aria-hidden="true"></span>
 						<div class="kj-step-num">Step 01</div>
 						<h3 class="kj-step-title">Enter Free in Browser</h3>
 						<p class="kj-step-desc">Launch directly at kojd.ancientindianstories.com and sign in with Email, Google, or Mobile SMS—no app store download required.</p>
 					</div>
-					<div class="kj-step-card">
+					<div class="kj-step-item">
+						<span class="kj-step-dot" aria-hidden="true"></span>
 						<div class="kj-step-num">Step 02</div>
 						<h3 class="kj-step-title">Claim Your Throne</h3>
 						<p class="kj-step-desc">Select a historic Power Kingdom, take command of a regional District, or establish your own Custom Frontier Realm on any open server.</p>
 					</div>
-					<div class="kj-step-card">
+					<div class="kj-step-item">
+						<span class="kj-step-dot" aria-hidden="true"></span>
 						<div class="kj-step-num">Step 03</div>
 						<h3 class="kj-step-title">Grow Economy &amp; Utsav</h3>
 						<p class="kj-step-desc">Upgrade Granaries, Lumber Mills, Foundries, Markets, Hospitals, and Temples while maintaining high Utsav morale through justice and festivals.</p>
 					</div>
-					<div class="kj-step-card">
+					<div class="kj-step-item">
+						<span class="kj-step-dot" aria-hidden="true"></span>
 						<div class="kj-step-num">Step 04</div>
 						<h3 class="kj-step-title">Outmaneuver Rivals</h3>
 						<p class="kj-step-desc">Attach Legendary Heroes to combined-arms armies and fleets, run 24-hour spy intelligence, and coordinate allied pushes with your Mega-Alliance.</p>
 					</div>
-					<div class="kj-step-card">
+					<div class="kj-step-item">
+						<span class="kj-step-dot" aria-hidden="true"></span>
 						<div class="kj-step-num">Step 05</div>
 						<h3 class="kj-step-title">Ascend to Chakravartin</h3>
 						<p class="kj-step-desc">Win immediately by uniting all 78 provinces, or hold the largest territorial share at Day 60 to earn permanent medals and Hall of Fame honours.</p>
@@ -1635,15 +1900,15 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 				</div>
 
 				<div class="kj-gameplay-notes">
-					<div class="kj-note-card">
+					<div class="kj-note-col">
 						<h3>What is Utsav (Kingdom Morale)?</h3>
 						<p>Utsav begins at 75% and rises as you build Hospitals, Temples, Nyaya Sabhas, Pleasure Gardens, upgrade Town Halls, recruit Heroes, host festivals, and keep treasuries stocked. Over-extending into too many wars, ignoring wounded soldiers, or suffering enemy sabotage reduces Utsav.</p>
 					</div>
-					<div class="kj-note-card">
-						<h3>How Do Hospitals &amp; Wounded Troops Work?</h3>
+					<div class="kj-note-col">
+						<h3>Hospitals &amp; Wounded Troops</h3>
 						<p>Battles yield both fatalities and injured regiments. Garrisoning wounded forces in any province with a Hospital restores their combat strength each in-game day based on your Hospital level—rewarding disciplined logistics.</p>
 					</div>
-					<div class="kj-note-card">
+					<div class="kj-note-col">
 						<h3>1x Classic vs. 4x Blitz Servers</h3>
 						<p>Prefer thoughtful daily statecraft or rapid weekend conquest? Play 1x Classic for measured 60-day geopolitical arcs, or join 4x Blitz servers for accelerated movement, construction, and battle resolution.</p>
 					</div>
@@ -1651,7 +1916,7 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 			</div>
 		</section>
 
-		<!-- 7. BUY IMPERIAL PASSES & ACCOUNT GOLD VAULT -->
+		<!-- 7. BUY IMPERIAL PASSES & ACCOUNT GOLD VAULT (FRAMELESS ARCHITECTURAL PRICING) -->
 		<section id="passes" class="kj-section kj-section--alt">
 			<div class="kj-container">
 				<div class="kj-section-head">
@@ -1675,25 +1940,33 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 				<div id="kj-store-passes" class="kj-pricing-panel is-active">
 					<div class="kj-pricing-grid">
 						<?php foreach ( $imperial_passes as $pass ) : ?>
-							<article class="kj-tier-card <?php echo $pass['highlight'] ? 'kj-tier-card--featured' : ''; ?>">
+							<article class="kj-tier-col <?php echo $pass['highlight'] ? 'kj-tier-col--featured' : ''; ?>">
 								<div>
-									<?php if ( $pass['badge'] ) : ?>
-										<div class="kj-tier-badge"><?php echo esc_html( $pass['badge'] ); ?></div>
-									<?php endif; ?>
+									<div class="kj-tier-tag"><?php echo esc_html( $pass['badge'] ); ?></div>
 									<h3 class="kj-tier-name"><?php echo esc_html( $pass['name'] ); ?></h3>
 									<div class="kj-tier-price-row">
 										<span class="kj-tier-price"><?php echo esc_html( $pass['price'] ); ?></span>
-										<span class="kj-tier-currency">USD · <?php echo esc_html( $pass['duration'] ); ?></span>
+										<span class="kj-tier-currency">USD &middot; <?php echo esc_html( $pass['duration'] ); ?></span>
 									</div>
 									<ul class="kj-tier-perks">
-										<li><span class="kj-check" aria-hidden="true">✓</span><span><strong><?php echo esc_html( $pass['gold'] ); ?></strong> (<?php echo esc_html( $pass['gold_note'] ); ?>)</span></li>
-										<li><span class="kj-check" aria-hidden="true">✓</span><span><strong><?php echo esc_html( $pass['boost'] ); ?></strong> across all active servers</span></li>
-										<li><span class="kj-check" aria-hidden="true">✓</span><span>Allocate Vault Gold into any kingdom you rule</span></li>
+										<li>
+											<svg class="kj-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+											<span><strong><?php echo esc_html( $pass['gold'] ); ?></strong> &mdash; <?php echo esc_html( $pass['gold_note'] ); ?></span>
+										</li>
+										<li>
+											<svg class="kj-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+											<span><strong><?php echo esc_html( $pass['boost'] ); ?></strong> across all active servers</span>
+										</li>
+										<li>
+											<svg class="kj-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+											<span>Allocate Vault Gold into any kingdom you rule</span>
+										</li>
 									</ul>
 									<p class="kj-tier-desc"><?php echo esc_html( $pass['desc'] ); ?></p>
 								</div>
-								<a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer" class="kj-tier-btn">
-									Launch Game to Buy Pass &rarr;
+								<a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer" class="kj-tier-cta">
+									<span>Launch Game to Buy Pass</span>
+									<span aria-hidden="true">&rarr;</span>
 								</a>
 							</article>
 						<?php endforeach; ?>
@@ -1704,24 +1977,29 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 				<div id="kj-store-gold" class="kj-pricing-panel">
 					<div class="kj-pricing-grid">
 						<?php foreach ( $gold_packs as $pack ) : ?>
-							<article class="kj-tier-card <?php echo ! empty( $pack['badge'] ) ? 'kj-tier-card--featured' : ''; ?>">
+							<article class="kj-tier-col <?php echo ! empty( $pack['highlight'] ) ? 'kj-tier-col--featured' : ''; ?>">
 								<div>
-									<?php if ( $pack['badge'] ) : ?>
-										<div class="kj-tier-badge"><?php echo esc_html( $pack['badge'] ); ?></div>
-									<?php endif; ?>
+									<div class="kj-tier-tag"><?php echo esc_html( $pack['badge'] ); ?></div>
 									<h3 class="kj-tier-name"><?php echo esc_html( $pack['name'] ); ?></h3>
 									<div class="kj-tier-price-row">
 										<span class="kj-tier-price"><?php echo esc_html( $pack['price'] ); ?></span>
-										<span class="kj-tier-currency">USD · One-Time</span>
+										<span class="kj-tier-currency">USD &middot; One-Time</span>
 									</div>
 									<ul class="kj-tier-perks">
-										<li><span class="kj-check" aria-hidden="true">✓</span><span><strong><?php echo esc_html( $pack['gold'] ); ?></strong> added instantly to Account Vault</span></li>
-										<li><span class="kj-check" aria-hidden="true">✓</span><span>Flexible allocation to any active Era server</span></li>
+										<li>
+											<svg class="kj-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+											<span><strong><?php echo esc_html( $pack['gold'] ); ?></strong> added instantly to Account Vault</span>
+										</li>
+										<li>
+											<svg class="kj-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+											<span>Flexible allocation to any active Era server</span>
+										</li>
 									</ul>
 									<p class="kj-tier-desc"><?php echo esc_html( $pack['desc'] ); ?></p>
 								</div>
-								<a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer" class="kj-tier-btn">
-									Launch Game to Buy Gold &rarr;
+								<a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer" class="kj-tier-cta">
+									<span>Launch Game to Buy Gold</span>
+									<span aria-hidden="true">&rarr;</span>
 								</a>
 							</article>
 						<?php endforeach; ?>
@@ -1730,62 +2008,67 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 
 				<div class="kj-store-foot">
 					<div>
-						<strong>How to Purchase:</strong> Sign in at <a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer" style="color:#f6d889;">kojd.ancientindianstories.com</a> and click <strong>Passes &amp; Gold</strong> in the top game bar to open the Royal Treasury Store.
+						<strong>How to Purchase:</strong> Sign in at <a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer">kojd.ancientindianstories.com</a> and click <strong>Passes &amp; Gold</strong> in the top game bar to open the Royal Treasury Store.
 					</div>
-					<div style="color:#9aa5b8;font-size:12px;">
-						Secured by <strong>Razorpay</strong> · TechCognia (OPC) Private Limited (sales@techcognia.com) · Server-verified HMAC-SHA256 settlement
+					<div class="kj-store-foot-meta">
+						Secured by <strong>Razorpay</strong> &middot; TechCognia (OPC) Private Limited &middot; Server-verified HMAC-SHA256 settlement
 					</div>
 				</div>
 			</div>
 		</section>
 
-		<!-- 8. DONATE OPTIONS (ROYAL PATRONAGE) -->
+		<!-- 8. DONATE OPTIONS (ROYAL PATRONAGE — FRAMELESS EDITORIAL) -->
 		<section id="donate" class="kj-section">
 			<div class="kj-container">
 				<div class="kj-donate-shell">
-					<div class="kj-donate-info">
-						<div class="kj-eyebrow" style="color:#fda4af;">Royal Patronage · Community Support</div>
-						<h2 class="kj-section-title" style="font-size:clamp(22px,2.6vw,30px);">Support Kingdoms of Jambudvipa</h2>
-						<p class="kj-section-sub" style="color:#d6dce6;">
+					<div>
+						<div class="kj-eyebrow">Royal Patronage · Community Support</div>
+						<h2 class="kj-section-title">Support Kingdoms of Jambudvipa</h2>
+						<p class="kj-section-sub">
 							Voluntary patronage keeps our persistent multiplayer servers fast, funds new historical eras, and supports independent game &amp; lore development while keeping the game free for all players.
 						</p>
 
 						<ul class="kj-donate-list">
 							<li>
-								<span class="kj-check" aria-hidden="true">♥</span>
+								<svg class="kj-donate-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
 								<span><strong>24/7 Server Infrastructure:</strong> Sustains real-time 1x Classic and 4x Blitz multiplayer campaigns worldwide.</span>
 							</li>
 							<li>
-								<span class="kj-check" aria-hidden="true">♥</span>
+								<svg class="kj-donate-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
 								<span><strong>New Historical Eras &amp; Artwork:</strong> Funds original era art, historically researched factions, and legendary heroes.</span>
 							</li>
 							<li>
-								<span class="kj-check" aria-hidden="true">♥</span>
+								<svg class="kj-donate-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
 								<span><strong>Verified Razorpay Checkout:</strong> Secure USD processing via TechCognia (OPC) Private Limited with instant verification and contribution history inside your account.</span>
 							</li>
 						</ul>
 
-						<a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer" class="kj-btn-launch" style="width:100%;">
-							Launch Game to Donate &rarr;
+						<a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer" class="kj-pill-launch">
+							<span class="kj-pill-orb" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+							</span>
+							<span class="kj-pill-text">
+								<span class="kj-pill-primary">Launch Game</span>
+								<span class="kj-pill-sep" aria-hidden="true"></span>
+								<span class="kj-pill-sub">Donate Inside Game</span>
+							</span>
 						</a>
-						<p style="font-size:12px;color:#9aa5b8;margin:12px 0 0;text-align:center;">
-							Inside the game, click the <strong>Donate (♥)</strong> button in the header to choose a tier or custom amount.
+						<p class="kj-donate-tip">
+							Inside the game, click the <strong>Donate</strong> button in the header to choose a tier or custom amount.
 						</p>
 					</div>
 
 					<div class="kj-donate-tiers">
 						<?php foreach ( $donation_tiers as $tier ) : ?>
-							<article class="kj-donate-card <?php echo 'Popular' === $tier['badge'] ? 'kj-donate-card--popular' : ''; ?>">
-								<div>
-									<?php if ( $tier['badge'] ) : ?>
-										<div class="kj-tier-badge" style="<?php echo 'Popular' === $tier['badge'] ? 'background:#fda4af;color:#1f0910;' : ''; ?>">
-											<?php echo esc_html( $tier['badge'] ); ?>
-										</div>
-									<?php endif; ?>
+							<article class="kj-donate-item">
+								<div class="kj-donate-amt-row">
 									<div class="kj-donate-amt"><?php echo esc_html( $tier['amount'] ); ?></div>
-									<div class="kj-donate-lbl"><?php echo esc_html( $tier['label'] ); ?></div>
-									<p class="kj-donate-desc"><?php echo esc_html( $tier['desc'] ); ?></p>
+									<?php if ( $tier['badge'] ) : ?>
+										<span class="kj-donate-tag"><?php echo esc_html( $tier['badge'] ); ?></span>
+									<?php endif; ?>
 								</div>
+								<div class="kj-donate-lbl"><?php echo esc_html( $tier['label'] ); ?></div>
+								<p class="kj-donate-desc"><?php echo esc_html( $tier['desc'] ); ?></p>
 							</article>
 						<?php endforeach; ?>
 					</div>
@@ -1802,12 +2085,19 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 					Step directly from the sacred epics of <em>Ancient Indian Stories</em> into live grand strategy. Enter your first 60-day campaign free in seconds.
 				</p>
 				<div class="kj-cta-row" style="justify-content:center;margin-bottom:0;">
-					<a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer" class="kj-btn-launch">
-						<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-						Launch Kingdoms of Jambudvipa
+					<a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer" class="kj-pill-launch">
+						<span class="kj-pill-orb" aria-hidden="true">
+							<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+						</span>
+						<span class="kj-pill-text">
+							<span class="kj-pill-primary">Launch Game</span>
+							<span class="kj-pill-sep" aria-hidden="true"></span>
+							<span class="kj-pill-sub">Free to Play</span>
+						</span>
 					</a>
-					<a href="<?php echo esc_url( $home_url ); ?>" class="kj-btn-secondary">
-						Explore Epic Chronicles &rarr;
+					<a href="<?php echo esc_url( $home_url ); ?>" class="kj-link-underline">
+						<span>Explore Epic Chronicles</span>
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
 					</a>
 				</div>
 			</div>
@@ -1866,6 +2156,7 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 				});
 			});
 		});
+
 		var menuToggleBtn = document.getElementById('bp-menu-toggle');
 		var mobileNavEl = document.getElementById('bp-mobile-nav');
 		if (menuToggleBtn && mobileNavEl) {
