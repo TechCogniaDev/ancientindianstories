@@ -404,6 +404,9 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 	<meta name="description" content="Explore Ancient Indian Epics from the Mahabharata, Ramayana, Vedas, and Puranas by Genealogy (Vamshavali), Sacred Geography Map of Bharatavarsha, and Chronological Sequence of Action.">
 	<link rel="canonical" href="<?php echo esc_url( $is_atlas_page ? $atlas_url : $home_url ); ?>">
 	<link rel="icon" type="image/jpeg" href="<?php echo esc_url( $logo_url ); ?>">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="<?php echo esc_url( defined( 'AIS_GOOGLE_FONTS_URL' ) ? AIS_GOOGLE_FONTS_URL : 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap' ); ?>" rel="stylesheet">
 	<?php if ( $hero_img_src && 'chronicles' === $active_tab ) : ?>
 		<link rel="preload" as="image" href="<?php echo esc_url( $hero_img_src ); ?>"<?php echo $hero_srcset ? ' imagesrcset="' . esc_attr( $hero_srcset ) . '" imagesizes="' . esc_attr( $hero_sizes ) . '"' : ''; ?> fetchpriority="high">
 	<?php endif; ?>
@@ -412,6 +415,25 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 		   THE BHARATAVARSHA PROJECT (INSPIRED BY LOTRPROJECT.COM)
 		   Zero-CLS, Mobile-First Cartographic & Genealogical Design System
 		   ========================================================================== */
+		/* Metric-matched fallback faces to minimize layout shift while web fonts load */
+		@font-face {
+			font-family: 'Cinzel Fallback';
+			src: local('Georgia'), local('Times New Roman');
+			size-adjust: 108%;
+			ascent-override: 95%;
+			descent-override: 26%;
+			line-gap-override: 0%;
+		}
+
+		@font-face {
+			font-family: 'Plus Jakarta Sans Fallback';
+			src: local('Segoe UI'), local('Arial'), local('Helvetica Neue');
+			size-adjust: 103%;
+			ascent-override: 96%;
+			descent-override: 25%;
+			line-gap-override: 0%;
+		}
+
 		:root {
 			--bp-bg-obsidian: #140b07;
 			--bp-bg-mahogany: #22120b;
@@ -431,9 +453,14 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 			--bp-text-light: #fbf5e9;
 			--bp-border-light: #dcc69e;
 			--bp-border-gold: rgba(200, 145, 40, 0.48);
-			--bp-font-display: Georgia, 'Times New Roman', Times, serif;
-			--bp-font-serif: Georgia, 'Times New Roman', Times, serif;
-			--bp-font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+			/* Aligned with kojd.ancientindianstories.com: Cinzel (600, 700, 800) & Plus Jakarta Sans (400, 500, 600, 700) */
+			--bp-font-display: 'Cinzel', 'Cinzel Fallback', Georgia, serif;
+			--bp-font-serif: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
+			--bp-font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', system-ui, -apple-system, sans-serif;
+		}
+
+		h1, h2, h3, .font-regal {
+			font-family: var(--bp-font-display);
 		}
 
 		*, *::before, *::after {
@@ -531,7 +558,7 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 		.bp-brand-title {
 			font-family: var(--bp-font-display);
 			font-size: clamp(15px, 2.2vw, 20px);
-			font-weight: 700;
+			font-weight: 800;
 			letter-spacing: 0.06em;
 			text-transform: uppercase;
 			color: var(--bp-gold-light);
@@ -598,7 +625,7 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 			padding: 1px 6px;
 			border-radius: 999px;
 			background: rgba(20, 11, 7, 0.25);
-			font-weight: 800;
+			font-weight: 700;
 		}
 
 		/* 2. LOTRPROJECT OVERVIEW BANNER & QUICK-STAT PILLS */
@@ -640,8 +667,9 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 		.bp-hero-title {
 			font-family: var(--bp-font-display);
 			font-size: clamp(22px, 3vw, 34px);
-			font-weight: 700;
+			font-weight: 800;
 			line-height: 1.2;
+			letter-spacing: 0.015em;
 			color: #fffdf9;
 			margin: 0 0 8px 0;
 		}
@@ -651,9 +679,10 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 		}
 
 		.bp-hero-desc {
-			font-family: var(--bp-font-serif);
-			font-size: clamp(14.5px, 1.6vw, 17px);
-			line-height: 1.55;
+			font-family: var(--bp-font-sans);
+			font-size: clamp(14px, 1.5vw, 16px);
+			font-weight: 400;
+			line-height: 1.6;
 			color: #e6d7be;
 			margin: 0 0 14px 0;
 			max-width: 720px;
@@ -751,7 +780,7 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 			color: var(--bp-gold-light);
 			border: 1px solid var(--bp-gold);
 			font-size: 11px;
-			font-weight: 800;
+			font-weight: 700;
 			padding: 3px 8px;
 			border-radius: 6px;
 		}
@@ -803,7 +832,7 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 			background: linear-gradient(135deg, #f0c965 0%, #c89128 100%);
 			color: #140b07 !important;
 			font-size: 11.5px;
-			font-weight: 800;
+			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: 0.05em;
 			padding: 7px 13px;
@@ -854,7 +883,7 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 
 		.bp-toolbar-label {
 			font-size: 12px;
-			font-weight: 800;
+			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: 0.06em;
 			color: var(--bp-text-dark);
@@ -1047,7 +1076,7 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 			color: var(--bp-gold-light);
 			border: 1px solid var(--bp-gold);
 			font-size: 11px;
-			font-weight: 800;
+			font-weight: 700;
 			padding: 3px 9px;
 			border-radius: 6px;
 		}
@@ -1083,9 +1112,9 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 
 		.bp-card-title {
 			font-family: var(--bp-font-display);
-			font-size: 19px;
+			font-size: 17.5px;
 			font-weight: 700;
-			line-height: 1.3;
+			line-height: 1.32;
 			margin: 0 0 8px 0;
 		}
 
@@ -1112,9 +1141,10 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 		}
 
 		.bp-card-summary {
-			font-family: var(--bp-font-serif);
-			font-size: 14.5px;
-			line-height: 1.55;
+			font-family: var(--bp-font-sans);
+			font-size: 13.5px;
+			font-weight: 400;
+			line-height: 1.6;
 			color: #3b2618;
 			margin: 0 0 12px 0;
 			flex: 1;
@@ -1141,7 +1171,7 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 
 		.bp-card-read {
 			color: var(--bp-crimson) !important;
-			font-weight: 800;
+			font-weight: 700;
 			text-decoration: none !important;
 			white-space: nowrap;
 		}
@@ -1206,7 +1236,7 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 
 		.bp-gen-label {
 			font-size: 11px;
-			font-weight: 800;
+			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: 0.08em;
 			color: var(--bp-crimson);
@@ -1234,7 +1264,7 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 
 		.bp-node-house {
 			font-size: 10.5px;
-			font-weight: 800;
+			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: 0.06em;
 			color: var(--bp-teal);

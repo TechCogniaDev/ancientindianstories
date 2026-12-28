@@ -12,7 +12,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AIS_TIMELOCATION_VERSION', '2.5.0' );
+define( 'AIS_TIMELOCATION_VERSION', '2.6.0' );
+define( 'AIS_GOOGLE_FONTS_URL', 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap' );
 define( 'AIS_TIMELOCATION_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AIS_TIMELOCATION_URL', plugin_dir_url( __FILE__ ) );
 define( 'AIS_EXPLORER_PAGE_SLUG', 'explore-ancient-indian-stories-by-sequence-of-action-sacred-geography' );
@@ -678,10 +679,10 @@ add_action( 'wp_enqueue_scripts', function() {
 	wp_dequeue_style( 'posts-data-table' );
 	wp_dequeue_script( 'posts-data-table' );
 
-	// Use display=optional for Google Fonts so late webfont arrival on mobile 4G never causes a font-swap layout shift (0 CLS)
+	// Align typography with kojd.ancientindianstories.com: Cinzel (600, 700, 800) + Plus Jakarta Sans (400, 500, 600, 700)
 	wp_enqueue_style(
 		'ais-ancient-google-fonts',
-		'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@500;600;700&display=optional',
+		AIS_GOOGLE_FONTS_URL,
 		array(),
 		null
 	);
@@ -1018,7 +1019,7 @@ function ais_get_lotr_sticky_masthead_html() {
 			top: 0;
 			z-index: 9999;
 			box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
-			font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+			font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 		}
 		.bp-masthead-inner {
 			max-width: 1360px;
@@ -1053,7 +1054,7 @@ function ais_get_lotr_sticky_masthead_html() {
 		}
 		.bp-brand-text { display: flex; flex-direction: column; }
 		.bp-brand-title {
-			font-family: Georgia, 'Times New Roman', Times, serif;
+			font-family: 'Cinzel', Georgia, serif;
 			font-size: clamp(15px, 2.2vw, 20px);
 			font-weight: 700;
 			letter-spacing: 0.06em;

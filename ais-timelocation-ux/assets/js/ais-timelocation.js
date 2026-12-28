@@ -362,11 +362,11 @@
 
 					const seqNum = getSeqValue(s);
 					const popupHtml =
-						'<div style="min-width:220px;max-width:270px;font-family:sans-serif;">' +
+						'<div style="min-width:220px;max-width:270px;font-family:\'Plus Jakarta Sans\',system-ui,-apple-system,sans-serif;">' +
 							'<div style="font-size:11px;font-weight:700;color:#b45309;text-transform:uppercase;margin-bottom:3px;">' +
 								(sequenceMode === 'narration' ? 'Narration Step #' : 'Action Step #') + seqNum + ' &bull; ' + escapeHtml(s.parva) +
 							'</div>' +
-							'<div style="font-size:15px;font-weight:700;color:#1f1a17;margin-bottom:5px;line-height:1.3;">' +
+							'<div style="font-family:\'Cinzel\',Georgia,serif;font-size:14.5px;font-weight:700;color:#1f1a17;margin-bottom:5px;line-height:1.3;">' +
 								escapeHtml(s.title) +
 							'</div>' +
 							'<div style="font-size:12px;color:#5e544a;margin-bottom:6px;">' +

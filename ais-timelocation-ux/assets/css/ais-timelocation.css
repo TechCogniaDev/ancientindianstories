@@ -1,7 +1,7 @@
 /**
  * Ancient Indian Stories — Sacred Bhojpatra, Kumkum Vermilion & Temple Gold Design System
  * Heritage Palette: Sunlit Bhojpatra Ivory, Sacred Saffron Gold, Kumkum Vermilion, Peacock Teal & Carved Rosewood
- * Heritage Typography: Cinzel (Epigraphic Display), Cormorant Garamond (Literary Headlines), Lora (Story Prose), Plus Jakarta Sans (UI)
+ * Unified Typography (Aligned with kojd.ancientindianstories.com): Cinzel (600, 700, 800) + Plus Jakarta Sans (400, 500, 600, 700)
  */
 
 :root {
@@ -42,13 +42,17 @@
 	--ais-shadow-md: 0 12px 32px rgba(27, 15, 10, 0.13);
 	--ais-shadow-lg: 0 22px 54px rgba(18, 10, 6, 0.44);
 
-	/* Heritage Typography System */
-	--tc-font-heading: 'Cormorant Garamond', Georgia, serif;
+	/* Unified Typography System (Aligned with kojd.ancientindianstories.com) */
+	--tc-font-heading: 'Cinzel', Georgia, serif;
 	--ais-font-royal: 'Cinzel', Georgia, serif;
 	--ais-font-display: 'Cinzel', Georgia, serif;
-	--ais-font-serif: 'Cormorant Garamond', Georgia, serif;
-	--ais-font-body: 'Lora', Georgia, serif;
-	--ais-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+	--ais-font-serif: 'Cinzel', Georgia, serif;
+	--ais-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+	--ais-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+.font-regal {
+	font-family: var(--ais-font-display) !important;
 }
 
 /* ==========================================================================
