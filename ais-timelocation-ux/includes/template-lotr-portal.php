@@ -695,12 +695,14 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 			color: var(--bp-gold-light) !important;
 		}
 
-		/* 2. LOTRPROJECT OVERVIEW BANNER & QUICK-STAT PILLS */
+		/* 2. FRAMELESS EDITORIAL HERO BANNER (ZERO BOXES) */
 		.bp-hero-banner {
-			background: #000000 !important;
-			border-bottom: 2px solid var(--bp-gold);
+			background:
+				radial-gradient(ellipse 52% 85% at 74% 50%, rgba(200, 145, 40, 0.1) 0%, transparent 70%),
+				#000000 !important;
+			border-bottom: 1px solid rgba(200, 145, 40, 0.32);
 			color: var(--bp-text-light);
-			padding: 22px 16px;
+			padding: 36px 20px 38px;
 		}
 
 		.bp-container {
@@ -710,35 +712,43 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 
 		.bp-hero-grid {
 			display: grid;
-			grid-template-columns: 1.35fr 1fr;
-			gap: 20px;
+			grid-template-columns: 1.18fr 1fr;
+			gap: 36px;
 			align-items: center;
 		}
 
 		.bp-eyebrow {
 			display: inline-flex;
 			align-items: center;
-			gap: 6px;
+			gap: 10px;
 			font-size: 11px;
 			font-weight: 700;
 			text-transform: uppercase;
-			letter-spacing: 0.12em;
-			color: var(--bp-gold-light);
-			background: rgba(200, 145, 40, 0.15);
-			border: 1px solid rgba(246, 216, 137, 0.35);
-			padding: 4px 11px;
-			border-radius: 999px;
-			margin-bottom: 8px;
+			letter-spacing: 0.16em;
+			color: var(--bp-gold-bright);
+			background: transparent;
+			border: none;
+			padding: 0;
+			border-radius: 0;
+			margin-bottom: 12px;
+		}
+
+		.bp-eyebrow::before {
+			content: '';
+			width: 24px;
+			height: 1px;
+			background: linear-gradient(90deg, transparent 0%, var(--bp-gold-light) 100%);
+			flex-shrink: 0;
 		}
 
 		.bp-hero-title {
 			font-family: var(--bp-font-display);
-			font-size: clamp(22px, 3vw, 34px);
+			font-size: clamp(24px, 3.1vw, 37px);
 			font-weight: 800;
-			line-height: 1.2;
+			line-height: 1.18;
 			letter-spacing: 0.015em;
-			color: #fffdf9;
-			margin: 0 0 8px 0;
+			color: #fffdf8;
+			margin: 0 0 12px 0;
 		}
 
 		.bp-hero-title span {
@@ -747,89 +757,66 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 
 		.bp-hero-desc {
 			font-family: var(--bp-font-sans);
-			font-size: clamp(14px, 1.5vw, 16px);
+			font-size: clamp(14px, 1.45vw, 15.5px);
 			font-weight: 400;
-			line-height: 1.6;
-			color: #e6d7be;
-			margin: 0 0 14px 0;
-			max-width: 720px;
+			line-height: 1.68;
+			color: #cfc3af;
+			margin: 0 0 18px 0;
+			max-width: 640px;
 		}
 
-		/* 4 Interactive Module Cards in Banner (LOTRProject Pillars) */
-		.bp-pillar-cards {
-			display: grid;
-			grid-template-columns: repeat(4, 1fr);
-			gap: 10px;
+		.bp-hero-desc em {
+			color: #f2e4ca;
+			padding-right: 0.1em;
 		}
 
-		.bp-pillar-btn {
-			appearance: none;
-			text-align: left;
-			background: #0d0805;
-			border: 1px solid rgba(200, 145, 40, 0.42);
-			border-radius: 10px;
-			padding: 10px 12px;
-			color: var(--bp-text-light);
-			cursor: pointer;
-			transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
-			display: flex;
-			flex-direction: column;
-			justify-content: space-between;
-			min-height: 78px;
-		}
-
-		.bp-pillar-btn:hover,
-		.bp-pillar-btn.is-active {
-			background: rgba(200, 145, 40, 0.22);
-			border-color: var(--bp-gold-light);
-		}
-
-		.bp-pillar-top {
+		.bp-hero-meta-strip {
 			display: flex;
 			align-items: center;
-			justify-content: space-between;
-			font-size: 11px;
-			font-weight: 700;
+			flex-wrap: wrap;
+			gap: 10px 16px;
+			font-size: 12px;
+			font-weight: 500;
+			color: #9e9079;
+			letter-spacing: 0.02em;
+		}
+
+		.bp-hero-meta-strip strong {
 			color: var(--bp-gold-light);
-			text-transform: uppercase;
-			letter-spacing: 0.06em;
-			margin-bottom: 4px;
+			font-weight: 600;
 		}
 
-		.bp-pillar-name {
-			font-family: var(--bp-font-display);
-			font-size: 14px;
-			font-weight: 700;
-			color: #ffffff;
-			line-height: 1.25;
+		.bp-hero-meta-dot {
+			width: 3px;
+			height: 3px;
+			border-radius: 50%;
+			background: rgba(200, 145, 40, 0.5);
+			flex-shrink: 0;
 		}
 
-		.bp-pillar-meta {
-			font-size: 11px;
-			color: #d4c2a4;
-			margin-top: 3px;
-		}
-
-		/* Spotlight Hero Story Card (Right Column of Banner — LCP Element with Fixed Aspect Ratio) */
+		/* Frameless Spotlight Feature (Right Column — LCP Element with Fixed Aspect Ratio) */
 		.bp-spotlight-card {
-			background: #0d0805;
-			border: 2px solid var(--bp-gold);
-			border-radius: 14px;
-			overflow: hidden;
+			background: transparent;
+			border: none;
+			border-left: 1px solid rgba(200, 145, 40, 0.22);
+			border-radius: 0;
+			padding-left: 34px;
 			display: grid;
-			grid-template-columns: 210px 1fr;
-			box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
-			min-height: 185px;
+			grid-template-columns: 224px 1fr;
+			gap: 22px;
+			align-items: center;
+			box-shadow: none;
 		}
 
 		.bp-spotlight-media {
 			position: relative;
 			width: 100%;
-			height: 100%;
-			min-height: 165px;
-			aspect-ratio: 520 / 245;
-			background: #24130c;
+			aspect-ratio: 16 / 10;
+			border-radius: 10px;
+			background: #140b07;
 			overflow: hidden;
+			display: block;
+			box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(200, 145, 40, 0.18);
 		}
 
 		.bp-spotlight-media img {
@@ -837,48 +824,41 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 			height: 100%;
 			object-fit: cover;
 			display: block;
+			transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 		}
 
-		.bp-spotlight-seq-tag {
-			position: absolute;
-			top: 8px;
-			left: 8px;
-			background: rgba(20, 11, 7, 0.9);
-			color: var(--bp-gold-light);
-			border: 1px solid var(--bp-gold);
-			font-size: 11px;
-			font-weight: 700;
-			padding: 3px 8px;
-			border-radius: 6px;
+		.bp-spotlight-media:hover img {
+			transform: scale(1.04);
 		}
 
 		.bp-spotlight-body {
-			padding: 14px 16px;
+			padding: 0;
 			display: flex;
 			flex-direction: column;
-			justify-content: space-between;
+			justify-content: center;
+			gap: 8px;
 		}
 
 		.bp-spotlight-kicker {
 			font-size: 11px;
 			font-weight: 700;
 			text-transform: uppercase;
-			letter-spacing: 0.08em;
-			color: var(--bp-gold-light);
-			margin-bottom: 4px;
+			letter-spacing: 0.12em;
+			color: var(--bp-gold-bright);
 		}
 
 		.bp-spotlight-heading {
 			font-family: var(--bp-font-display);
-			font-size: 18px;
+			font-size: clamp(17px, 1.75vw, 20px);
 			font-weight: 700;
-			line-height: 1.25;
-			margin: 0 0 6px 0;
+			line-height: 1.28;
+			margin: 0;
 		}
 
 		.bp-spotlight-heading a {
-			color: #fffdf9 !important;
+			color: #fffdf8 !important;
 			text-decoration: none !important;
+			transition: color 0.18s ease;
 		}
 
 		.bp-spotlight-heading a:hover {
@@ -886,25 +866,55 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 		}
 
 		.bp-spotlight-loc {
-			font-size: 12px;
-			color: #dbc9ac;
-			margin-bottom: 10px;
+			display: inline-flex;
+			align-items: flex-start;
+			gap: 6px;
+			font-size: 12.5px;
+			color: #b7a88f;
+			line-height: 1.45;
+		}
+
+		.bp-spotlight-loc svg {
+			width: 14px;
+			height: 14px;
+			flex-shrink: 0;
+			margin-top: 2px;
+			color: var(--bp-gold-bright);
+			opacity: 0.85;
 		}
 
 		.bp-spotlight-cta {
 			align-self: flex-start;
 			display: inline-flex;
 			align-items: center;
-			gap: 6px;
-			background: linear-gradient(135deg, #f0c965 0%, #c89128 100%);
-			color: #140b07 !important;
-			font-size: 11.5px;
-			font-weight: 700;
-			text-transform: uppercase;
-			letter-spacing: 0.05em;
-			padding: 7px 13px;
-			border-radius: 7px;
+			gap: 8px;
+			background: transparent;
+			color: var(--bp-gold-light) !important;
+			font-size: 13px;
+			font-weight: 600;
+			letter-spacing: 0.03em;
+			padding: 4px 0 5px;
+			margin-top: 4px;
+			border: none;
+			border-bottom: 1px solid rgba(246, 216, 137, 0.45);
+			border-radius: 0;
 			text-decoration: none !important;
+			transition: color 0.18s ease, border-color 0.18s ease;
+		}
+
+		.bp-spotlight-cta svg {
+			width: 15px;
+			height: 15px;
+			transition: transform 0.18s ease;
+		}
+
+		.bp-spotlight-cta:hover {
+			color: #ffffff !important;
+			border-bottom-color: var(--bp-gold-light);
+		}
+
+		.bp-spotlight-cta:hover svg {
+			transform: translateX(4px);
 		}
 
 		/* 3. MAIN WORKSPACE PANELS (TABS) */
@@ -1494,6 +1504,13 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 		@media (max-width: 1080px) {
 			.bp-hero-grid {
 				grid-template-columns: 1fr;
+				gap: 26px;
+			}
+			.bp-spotlight-card {
+				border-left: none;
+				border-top: 1px solid rgba(200, 145, 40, 0.22);
+				padding-left: 0;
+				padding-top: 24px;
 			}
 			.bp-stories-grid {
 				grid-template-columns: repeat(2, 1fr);
@@ -1523,11 +1540,13 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 				padding: 8px 0;
 				min-height: 38px;
 			}
-			.bp-pillar-cards {
-				grid-template-columns: repeat(2, 1fr);
+			.bp-hero-banner {
+				padding: 24px 14px 28px;
 			}
 			.bp-spotlight-card {
 				grid-template-columns: 1fr;
+				gap: 14px;
+				padding-top: 20px;
 			}
 			.bp-stories-grid {
 				grid-template-columns: 1fr;
@@ -1586,18 +1605,25 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 		</div>
 	</header>
 
-	<!-- 2. HERO BANNER: STREAMLINED INTRO + #1 SPOTLIGHT CHRONICLE (NO DUPLICATE NAV CARDS) -->
+	<!-- 2. HERO BANNER: FRAMELESS EDITORIAL INTRO + BORDERLESS SPOTLIGHT CHRONICLE -->
 	<section class="bp-hero-banner" aria-label="Bharatavarsha Project Overview">
 		<div class="bp-container">
 			<div class="bp-hero-grid">
 				<div>
-					<div class="bp-eyebrow">☸ The Bharatavarsha Legendarium</div>
+					<div class="bp-eyebrow">The Bharatavarsha Legendarium</div>
 					<h1 class="bp-hero-title">
 						Explore Ancient Indian Epics by <span>Genealogy, Sacred Map &amp; Sequence of Action</span>
 					</h1>
-					<p class="bp-hero-desc" style="margin-bottom:0;">
+					<p class="bp-hero-desc">
 						Every chronicle from the <em>Mahabharata</em>, <em>Ramayana</em>, <em>Vedas</em>, and <em>Puranas</em> is interconnected across our 18-generation Kuru-Lunar Family Tree, Geospatial Map of Bharatavarsha, and Chronological Sequence of Action (1 &rarr; <?php echo intval( $total_count ); ?>).
 					</p>
+					<div class="bp-hero-meta-strip">
+						<span><strong><?php echo intval( $total_count ); ?></strong> Sequenced Chronicles</span>
+						<span class="bp-hero-meta-dot" aria-hidden="true"></span>
+						<span><strong>18</strong> Royal &amp; Rishi Generations</span>
+						<span class="bp-hero-meta-dot" aria-hidden="true"></span>
+						<span><strong>5</strong> Cosmic Eras</span>
+					</div>
 				</div>
 
 				<?php if ( $hero_story ) : ?>
@@ -1608,25 +1634,26 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 									src="<?php echo esc_url( $hero_img_src ); ?>"
 									<?php echo $hero_srcset ? 'srcset="' . esc_attr( $hero_srcset ) . '" sizes="' . esc_attr( $hero_sizes ) . '"' : ''; ?>
 									width="520"
-									height="245"
+									height="325"
 									alt="<?php echo esc_attr( $hero_story['title'] ); ?>"
 									loading="eager"
 									fetchpriority="high"
 									decoding="async"
 								>
 							<?php endif; ?>
-							<span class="bp-spotlight-seq-tag">⚡ Action #<?php echo intval( $hero_story['action_seq'] ); ?></span>
 						</a>
 						<div class="bp-spotlight-body">
-							<div>
-								<div class="bp-spotlight-kicker">✦ Opening Chronicle &middot; <?php echo esc_html( $hero_story['parva'] ); ?></div>
-								<h2 class="bp-spotlight-heading">
-									<a href="<?php echo esc_url( $hero_story['permalink'] ); ?>"><?php echo esc_html( $hero_story['title'] ); ?></a>
-								</h2>
-								<div class="bp-spotlight-loc">📍 <?php echo esc_html( $hero_story['ancient_location'] ); ?></div>
+							<div class="bp-spotlight-kicker">Action #<?php echo intval( $hero_story['action_seq'] ); ?> &middot; <?php echo esc_html( $hero_story['parva'] ); ?></div>
+							<h2 class="bp-spotlight-heading">
+								<a href="<?php echo esc_url( $hero_story['permalink'] ); ?>"><?php echo esc_html( $hero_story['title'] ); ?></a>
+							</h2>
+							<div class="bp-spotlight-loc">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+								<span><?php echo esc_html( $hero_story['ancient_location'] ); ?></span>
 							</div>
 							<a href="<?php echo esc_url( $hero_story['permalink'] ); ?>" class="bp-spotlight-cta">
-								Start Reading #1 &rarr;
+								<span>Start Reading Chronicle #<?php echo intval( $hero_story['action_seq'] ); ?></span>
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
 							</a>
 						</div>
 					</article>

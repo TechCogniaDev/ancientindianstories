@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AIS_TIMELOCATION_VERSION', '2.9.0' );
+define( 'AIS_TIMELOCATION_VERSION', '2.9.1' );
 define( 'AIS_GOOGLE_FONTS_URL', 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap' );
 define( 'AIS_TIMELOCATION_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AIS_TIMELOCATION_URL', plugin_dir_url( __FILE__ ) );
