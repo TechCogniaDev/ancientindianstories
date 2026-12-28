@@ -1007,166 +1007,256 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		}
 
 		/* ==========================================================================
-		   PANEL 1: CHRONICLES & STORY ARCHIVE (FILTERABLE & SORTABLE)
+		   PANEL 1: CHRONICLES & STORY ARCHIVE (FRAMELESS EDITORIAL TOOLBAR & GALLERY)
 		   ========================================================================== */
 		.bp-toolbar {
-			background: var(--bp-bg-card);
-			border: 1px solid var(--bp-border-light);
-			border-left: 4px solid var(--bp-crimson);
-			border-radius: 12px;
-			padding: 12px 16px;
-			margin-bottom: 14px;
+			background: transparent;
+			border: none;
+			border-bottom: 1px solid rgba(139, 98, 48, 0.22);
+			border-radius: 0;
+			padding: 4px 0 14px;
+			margin-bottom: 24px;
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
-			gap: 12px;
+			gap: 16px 24px;
 			flex-wrap: wrap;
-			box-shadow: 0 4px 14px rgba(31, 17, 10, 0.05);
+			box-shadow: none;
 		}
 
 		.bp-sort-group {
 			display: flex;
 			align-items: center;
-			gap: 6px;
+			gap: 22px;
 			flex-wrap: wrap;
 		}
 
-		.bp-toolbar-label {
-			font-size: 12px;
-			font-weight: 700;
-			text-transform: uppercase;
-			letter-spacing: 0.06em;
-			color: var(--bp-text-dark);
-			margin-right: 4px;
-		}
-
 		.bp-filter-btn {
+			position: relative;
 			appearance: none;
-			background: #f6ede0;
-			border: 1px solid #d5bc90;
-			color: var(--bp-text-dark) !important;
+			background: transparent;
+			border: none;
+			color: #6b523c !important;
 			font-family: var(--bp-font-sans);
-			font-size: 12px;
-			font-weight: 700;
-			padding: 7px 12px;
-			border-radius: 8px;
+			font-size: 13.5px;
+			font-weight: 500;
+			letter-spacing: 0.01em;
+			padding: 8px 0;
+			border-radius: 0;
 			cursor: pointer;
 			text-decoration: none !important;
 			display: inline-flex;
 			align-items: center;
-			gap: 5px;
+			gap: 7px;
 			min-height: 36px;
+			transition: color 0.18s ease;
+		}
+
+		.bp-filter-btn svg {
+			width: 15px;
+			height: 15px;
+			flex-shrink: 0;
+			opacity: 0.65;
+			transition: opacity 0.18s ease;
+		}
+
+		.bp-filter-btn::after {
+			content: '';
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			height: 2px;
+			background: var(--bp-crimson);
+			border-radius: 2px;
+			transform: scaleX(0);
+			opacity: 0;
+			transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s ease;
 		}
 
 		.bp-filter-btn:hover {
-			border-color: var(--bp-crimson);
+			color: var(--bp-text-dark) !important;
+		}
+
+		.bp-filter-btn:hover svg {
+			opacity: 1;
 		}
 
 		.bp-filter-btn.is-active {
-			background: var(--bp-bg-obsidian);
-			border-color: var(--bp-gold);
-			color: var(--bp-gold-light) !important;
+			background: transparent;
+			border: none;
+			color: var(--bp-text-dark) !important;
+			font-weight: 700;
+		}
+
+		.bp-filter-btn.is-active svg {
+			opacity: 1;
+			color: var(--bp-crimson);
+		}
+
+		.bp-filter-btn.is-active::after {
+			transform: scaleX(1);
+			opacity: 1;
+		}
+
+		.bp-toolbar-sep {
+			width: 1px;
+			height: 18px;
+			background: rgba(139, 98, 48, 0.24);
+			flex-shrink: 0;
+		}
+
+		.bp-era-select-wrap {
+			position: relative;
+			display: inline-flex;
+			align-items: center;
+		}
+
+		.bp-era-select {
+			appearance: none;
+			-webkit-appearance: none;
+			background: transparent;
+			border: none;
+			border-bottom: 1px solid rgba(139, 98, 48, 0.3);
+			border-radius: 0;
+			color: var(--bp-text-dark);
+			font-family: var(--bp-font-sans);
+			font-size: 13px;
+			font-weight: 600;
+			padding: 7px 26px 7px 2px;
+			cursor: pointer;
+			min-height: 36px;
+			transition: border-color 0.18s ease, color 0.18s ease;
+		}
+
+		.bp-era-select:hover,
+		.bp-era-select:focus {
+			outline: none;
+			border-bottom-color: var(--bp-crimson);
+		}
+
+		.bp-era-chevron {
+			position: absolute;
+			right: 4px;
+			width: 14px;
+			height: 14px;
+			color: #7c6044;
+			pointer-events: none;
+		}
+
+		.bp-toolbar-right {
+			display: flex;
+			align-items: center;
+			gap: 18px;
+			flex: 0 1 auto;
+		}
+
+		.bp-results-count {
+			font-size: 12px;
+			font-weight: 600;
+			color: #7d6247;
+			white-space: nowrap;
+			font-variant-numeric: tabular-nums;
 		}
 
 		.bp-search-box {
 			position: relative;
-			flex: 0 1 260px;
+			width: 280px;
+			max-width: 100%;
 		}
 
 		.bp-search-input {
 			width: 100%;
-			padding: 7px 12px 7px 32px;
-			border-radius: 8px;
-			border: 1px solid #c5ab80;
-			background: #ffffff;
+			padding: 7px 10px 7px 30px;
+			border-radius: 0;
+			border: none;
+			border-bottom: 1px solid rgba(139, 98, 48, 0.32);
+			background: transparent;
 			color: var(--bp-text-dark);
-			font-size: 13px;
+			font-family: var(--bp-font-sans);
+			font-size: 13.5px;
 			min-height: 36px;
+			transition: border-color 0.18s ease;
+		}
+
+		.bp-search-input::placeholder {
+			color: #8c7258;
+		}
+
+		.bp-search-input:focus {
+			outline: none;
+			border-bottom-color: var(--bp-crimson);
 		}
 
 		.bp-search-icon {
 			position: absolute;
-			left: 10px;
+			left: 4px;
 			top: 50%;
 			transform: translateY(-50%);
-			font-size: 13px;
+			width: 15px;
+			height: 15px;
+			color: #85694e;
 			pointer-events: none;
 		}
 
-		/* Era Filter Bar */
-		.bp-era-strip {
-			display: flex;
-			align-items: center;
-			gap: 8px;
-			overflow-x: auto;
-			padding-bottom: 8px;
-			margin-bottom: 18px;
-			scrollbar-width: thin;
+		.bp-empty-state {
+			display: none;
+			text-align: center;
+			padding: 52px 20px;
+			color: var(--bp-text-muted);
 		}
 
-		.bp-era-chip {
-			flex: 0 0 auto;
+		.bp-empty-state.is-visible {
+			display: block;
+		}
+
+		.bp-empty-reset {
 			appearance: none;
-			background: var(--bp-bg-card);
-			border: 1px solid var(--bp-border-light);
-			color: var(--bp-text-dark);
-			font-size: 12px;
+			background: transparent;
+			border: none;
+			border-bottom: 1px solid var(--bp-crimson);
+			color: var(--bp-crimson);
+			font-family: var(--bp-font-sans);
+			font-size: 13px;
 			font-weight: 700;
-			padding: 7px 13px;
-			border-radius: 999px;
+			padding: 2px 0;
+			margin-top: 10px;
 			cursor: pointer;
-			display: inline-flex;
-			align-items: center;
-			gap: 6px;
-			min-height: 36px;
-		}
-
-		.bp-era-chip.is-active {
-			background: var(--bp-crimson);
-			border-color: var(--bp-crimson);
-			color: #ffffff;
-		}
-
-		.bp-era-dot {
-			width: 8px;
-			height: 8px;
-			border-radius: 50%;
-			display: inline-block;
 		}
 
 		/* Zero-CLS Story Grid (Deterministic 3-Column Desktop, 2-Column Tablet, 1-Column Mobile) */
 		.bp-stories-grid {
 			display: grid;
 			grid-template-columns: repeat(3, 1fr);
-			gap: 20px;
+			gap: 24px;
 		}
 
 		.bp-story-card {
 			background: var(--bp-bg-card);
-			border: 1px solid var(--bp-border-light);
-			border-top: 3px solid var(--bp-gold);
+			border: 1px solid rgba(168, 134, 84, 0.22);
 			border-radius: 12px;
 			overflow: hidden;
 			display: flex;
 			flex-direction: column;
-			box-shadow: 0 4px 16px rgba(31, 17, 10, 0.06);
-			transition: transform 0.2s ease, box-shadow 0.2s ease;
+			box-shadow: 0 2px 12px rgba(31, 17, 10, 0.04);
+			transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.24s ease, border-color 0.24s ease;
 		}
 
 		.bp-story-card:hover {
-			transform: translateY(-3px);
-			box-shadow: 0 12px 28px rgba(31, 17, 10, 0.13);
+			transform: translateY(-4px);
+			border-color: rgba(200, 145, 40, 0.48);
+			box-shadow: 0 18px 36px -10px rgba(31, 17, 10, 0.14);
 		}
 
 		.bp-story-card:nth-child(n+4) {
 			content-visibility: auto;
-			contain-intrinsic-size: auto 380px;
+			contain-intrinsic-size: auto 390px;
 		}
 
 		.bp-card-thumb {
 			position: relative;
 			width: 100%;
-			aspect-ratio: 520 / 245;
+			aspect-ratio: 16 / 9;
 			background: radial-gradient(circle at 50% 45%, #3a1d11 0%, #140a06 100%);
 			overflow: hidden;
 			display: block;
@@ -1177,6 +1267,11 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			height: 100%;
 			object-fit: cover;
 			display: block;
+			transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+		}
+
+		.bp-story-card:hover .bp-card-thumb img {
+			transform: scale(1.045);
 		}
 
 		.bp-card-art-fallback {
@@ -1212,118 +1307,173 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 
 		.bp-card-badges {
 			position: absolute;
-			top: 8px;
-			left: 8px;
-			right: 8px;
+			top: 10px;
+			left: 10px;
+			right: 10px;
 			display: flex;
 			justify-content: space-between;
-			gap: 6px;
+			align-items: center;
+			gap: 8px;
 			pointer-events: none;
 		}
 
 		.bp-badge-seq {
-			background: rgba(20, 11, 7, 0.9);
+			background: rgba(14, 9, 6, 0.72);
+			-webkit-backdrop-filter: blur(8px);
+			backdrop-filter: blur(8px);
 			color: var(--bp-gold-light);
-			border: 1px solid var(--bp-gold);
+			border: 1px solid rgba(246, 216, 137, 0.28);
 			font-size: 11px;
 			font-weight: 700;
+			letter-spacing: 0.04em;
+			font-variant-numeric: tabular-nums;
 			padding: 3px 9px;
-			border-radius: 6px;
+			border-radius: 999px;
 		}
 
 		.bp-badge-nar {
-			background: rgba(143, 36, 22, 0.92);
-			color: #ffffff;
+			background: rgba(14, 9, 6, 0.62);
+			-webkit-backdrop-filter: blur(8px);
+			backdrop-filter: blur(8px);
+			color: rgba(251, 245, 233, 0.88);
+			border: 1px solid rgba(255, 255, 255, 0.14);
 			font-size: 10.5px;
-			font-weight: 700;
-			padding: 3px 8px;
-			border-radius: 6px;
+			font-weight: 600;
+			letter-spacing: 0.03em;
+			font-variant-numeric: tabular-nums;
+			padding: 3px 9px;
+			border-radius: 999px;
 		}
 
 		.bp-card-body {
-			padding: 16px;
+			padding: 18px 20px 16px;
 			display: flex;
 			flex-direction: column;
 			flex: 1;
 		}
 
-		.bp-card-meta-top {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			gap: 6px;
-			font-size: 11px;
+		.bp-card-parva {
+			font-size: 10.5px;
 			font-weight: 700;
 			color: var(--bp-crimson);
 			text-transform: uppercase;
-			letter-spacing: 0.05em;
+			letter-spacing: 0.09em;
 			margin-bottom: 6px;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
 		}
 
 		.bp-card-title {
 			font-family: var(--bp-font-display);
-			font-size: 17.5px;
+			font-size: 17px;
 			font-weight: 700;
-			line-height: 1.32;
+			line-height: 1.35;
 			margin: 0 0 8px 0;
 		}
 
 		.bp-card-title a {
 			color: var(--bp-text-dark) !important;
 			text-decoration: none !important;
+			transition: color 0.18s ease;
 		}
 
 		.bp-card-title a:hover {
 			color: var(--bp-crimson) !important;
 		}
 
-		.bp-card-loc {
-			background: var(--bp-teal-pale);
-			color: var(--bp-teal);
-			border: 1px solid rgba(20, 73, 77, 0.25);
-			border-radius: 6px;
-			padding: 4px 9px;
-			font-size: 11.5px;
-			font-weight: 700;
+		.bp-card-location {
+			display: flex;
+			align-items: center;
+			gap: 5px;
+			font-size: 12px;
+			font-weight: 500;
+			color: #7c6044;
 			margin-bottom: 10px;
-			display: inline-block;
-			align-self: flex-start;
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+		}
+
+		.bp-card-location svg {
+			width: 13px;
+			height: 13px;
+			flex-shrink: 0;
+			color: var(--bp-gold);
+		}
+
+		.bp-card-location span {
+			overflow: hidden;
+			text-overflow: ellipsis;
 		}
 
 		.bp-card-summary {
 			font-family: var(--bp-font-sans);
 			font-size: 13.5px;
 			font-weight: 400;
-			line-height: 1.6;
-			color: #3b2618;
-			margin: 0 0 12px 0;
+			line-height: 1.65;
+			color: #4a3728;
+			margin: 0 0 16px 0;
 			flex: 1;
+			display: -webkit-box;
+			-webkit-line-clamp: 3;
+			-webkit-box-orient: vertical;
+			overflow: hidden;
 		}
 
 		.bp-card-footer {
-			padding-top: 10px;
-			border-top: 1px solid #eadbc0;
+			padding-top: 12px;
+			border-top: 1px solid rgba(168, 134, 84, 0.18);
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
-			gap: 8px;
-			font-size: 11.5px;
+			gap: 10px;
+			font-size: 12px;
 		}
 
 		.bp-card-chars {
-			color: var(--bp-text-muted);
-			font-weight: 600;
+			display: inline-flex;
+			align-items: center;
+			gap: 6px;
+			color: #7a5e44;
+			font-weight: 500;
+			overflow: hidden;
+			max-width: 72%;
+		}
+
+		.bp-card-chars svg {
+			width: 13px;
+			height: 13px;
+			flex-shrink: 0;
+			opacity: 0.7;
+		}
+
+		.bp-card-chars span {
 			overflow: hidden;
 			text-overflow: ellipsis;
 			white-space: nowrap;
-			max-width: 65%;
 		}
 
 		.bp-card-read {
+			display: inline-flex;
+			align-items: center;
+			gap: 4px;
 			color: var(--bp-crimson) !important;
 			font-weight: 700;
+			font-size: 12.5px;
 			text-decoration: none !important;
 			white-space: nowrap;
+			transition: color 0.18s ease;
+		}
+
+		.bp-card-read svg {
+			width: 13px;
+			height: 13px;
+			transition: transform 0.18s ease;
+		}
+
+		.bp-story-card:hover .bp-card-read svg {
+			transform: translateX(3px);
 		}
 
 		/* ==========================================================================
@@ -1628,8 +1778,16 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			.bp-matrix-grid {
 				grid-template-columns: repeat(2, 1fr);
 			}
+			.bp-toolbar-right {
+				width: 100%;
+				justify-content: space-between;
+			}
 			.bp-search-box {
-				flex: 1 1 100%;
+				flex: 1 1 auto;
+				width: auto;
+			}
+			.bp-toolbar-sep {
+				display: none;
 			}
 		}
 	</style>
@@ -1744,33 +1902,40 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			<div class="bp-toolbar">
 				<div class="bp-sort-group" role="group" aria-label="Sort and filter stories">
 					<button type="button" class="bp-filter-btn is-active" data-bp-sort="action">
-						⚡ Action Order (1 &rarr; <?php echo intval( $total_count ); ?>)
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+						<span>Action Order (1 &rarr; <?php echo intval( $total_count ); ?>)</span>
 					</button>
 					<button type="button" class="bp-filter-btn" data-bp-sort="narration">
-						📜 Textual Order (Adi Parva)
+						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+						<span>Textual Order (Adi Parva)</span>
 					</button>
-
-					<select id="bp-era-select" class="bp-filter-btn" aria-label="Filter by Cosmic Era" style="background:#ffffff;cursor:pointer;">
-						<option value="all">All 5 Cosmic Eras (<?php echo intval( $total_count ); ?>)</option>
-						<?php foreach ( $era_meta as $e_slug => $e_info ) : ?>
-							<option value="<?php echo esc_attr( $e_slug ); ?>">
-								<?php echo esc_html( $e_info['short'] ); ?> (<?php echo intval( $e_info['count'] ); ?>)
-							</option>
-						<?php endforeach; ?>
-					</select>
+					<span class="bp-toolbar-sep" aria-hidden="true"></span>
+					<div class="bp-era-select-wrap">
+						<select id="bp-era-select" class="bp-era-select" aria-label="Filter by Cosmic Era">
+							<option value="all">All 5 Cosmic Eras (<?php echo intval( $total_count ); ?>)</option>
+							<?php foreach ( $era_meta as $e_slug => $e_info ) : ?>
+								<option value="<?php echo esc_attr( $e_slug ); ?>">
+									<?php echo esc_html( $e_info['short'] ); ?> (<?php echo intval( $e_info['count'] ); ?>)
+								</option>
+							<?php endforeach; ?>
+						</select>
+						<svg class="bp-era-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+					</div>
 				</div>
 
-				<div class="bp-search-box">
-					<span class="bp-search-icon" aria-hidden="true">🔍</span>
-					<input type="search" id="bp-archive-search" class="bp-search-input" placeholder="Search king, sage, location, or story..." aria-label="Search stories by character, location, or title">
+				<div class="bp-toolbar-right">
+					<span id="bp-results-count" class="bp-results-count"><?php echo intval( $total_count ); ?> chronicles</span>
+					<div class="bp-search-box">
+						<svg class="bp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+						<input type="search" id="bp-archive-search" class="bp-search-input" placeholder="Search king, sage, location..." aria-label="Search stories by character, location, or title">
+					</div>
 				</div>
 			</div>
 
 			<div id="bp-stories-grid" class="bp-stories-grid">
 				<?php foreach ( $display_stories as $idx => $story ) :
-					$img_src  = ! empty( $story['thumbnail'] ) ? $story['thumbnail'] : '';
-					$srcset   = ! empty( $story['srcset'] ) ? $story['srcset'] : '';
-					$is_eager = ( 0 === $idx );
+					$img_src = ! empty( $story['thumbnail'] ) ? $story['thumbnail'] : '';
+					$srcset  = ! empty( $story['srcset'] ) ? $story['srcset'] : '';
 				?>
 					<article
 						class="bp-story-card"
@@ -1785,7 +1950,7 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 									src="<?php echo esc_url( $img_src ); ?>"
 									<?php echo $srcset ? 'srcset="' . esc_attr( $srcset ) . '" sizes="(max-width: 767px) 280px, 300px"' : ''; ?>
 									width="520"
-									height="245"
+									height="292"
 									alt="<?php echo esc_attr( $story['title'] ); ?>"
 									loading="lazy"
 									decoding="async"
@@ -1797,32 +1962,40 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 								</div>
 							<?php endif; ?>
 							<div class="bp-card-badges">
-								<span class="bp-badge-seq">⚡ #<?php echo intval( $story['action_seq'] ); ?></span>
-								<span class="bp-badge-nar">📜 Nar #<?php echo intval( $story['narration_seq'] ); ?></span>
+								<span class="bp-badge-seq">#<?php echo intval( $story['action_seq'] ); ?></span>
+								<span class="bp-badge-nar">Nar #<?php echo intval( $story['narration_seq'] ); ?></span>
 							</div>
 						</a>
 						<div class="bp-card-body">
-							<div class="bp-card-meta-top">
-								<span><?php echo esc_html( $story['parva'] ); ?></span>
-								<span>📍 <?php echo esc_html( wp_trim_words( $story['ancient_location'], 4, '…' ) ); ?></span>
-							</div>
+							<div class="bp-card-parva"><?php echo esc_html( $story['parva'] ); ?></div>
 							<h2 class="bp-card-title">
 								<a href="<?php echo esc_url( $story['permalink'] ); ?>"><?php echo esc_html( $story['title'] ); ?></a>
 							</h2>
+							<div class="bp-card-location" title="<?php echo esc_attr( $story['ancient_location'] ); ?>">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+								<span><?php echo esc_html( $story['ancient_location'] ); ?></span>
+							</div>
 							<p class="bp-card-summary">
 								<?php echo esc_html( $story['sequence_summary'] ); ?>
 							</p>
 							<div class="bp-card-footer">
 								<span class="bp-card-chars" title="<?php echo esc_attr( $story['characters'] ); ?>">
-									👥 <?php echo esc_html( $story['characters'] ); ?>
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+									<span><?php echo esc_html( $story['characters'] ); ?></span>
 								</span>
-								<a href="<?php echo esc_url( $hero_story ? $story['permalink'] : '#' ); ?>" class="bp-card-read">
-									Read &rarr;
+								<a href="<?php echo esc_url( $story['permalink'] ); ?>" class="bp-card-read">
+									<span>Read</span>
+									<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
 								</a>
 							</div>
 						</div>
 					</article>
 				<?php endforeach; ?>
+			</div>
+
+			<div id="bp-empty-state" class="bp-empty-state" role="status">
+				<p style="margin:0;font-size:15px;">No chronicles match your current filter or search.</p>
+				<button type="button" id="bp-empty-reset" class="bp-empty-reset">Reset filters</button>
 			</div>
 		</section>
 
@@ -2101,13 +2274,34 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		var activeEra = 'all';
 		var eraSelect = document.getElementById('bp-era-select');
 		var searchInput = document.getElementById('bp-archive-search');
+		var resultsCount = document.getElementById('bp-results-count');
+		var emptyState = document.getElementById('bp-empty-state');
+		var emptyReset = document.getElementById('bp-empty-reset');
 
 		function applyArchiveFilters() {
 			var q = searchInput ? (searchInput.value || '').trim().toLowerCase() : '';
+			var visible = 0;
 			cards.forEach(function(card) {
 				var matchEra = (activeEra === 'all') || (card.getAttribute('data-era') === activeEra);
 				var matchSearch = !q || (card.getAttribute('data-search') || '').indexOf(q) !== -1;
-				card.style.display = (matchEra && matchSearch) ? '' : 'none';
+				var show = matchEra && matchSearch;
+				card.style.display = show ? '' : 'none';
+				if (show) visible++;
+			});
+			if (resultsCount) {
+				resultsCount.textContent = visible + (visible === 1 ? ' chronicle' : ' chronicles');
+			}
+			if (emptyState) {
+				emptyState.classList.toggle('is-visible', visible === 0);
+			}
+		}
+
+		if (emptyReset) {
+			emptyReset.addEventListener('click', function() {
+				activeEra = 'all';
+				if (eraSelect) eraSelect.value = 'all';
+				if (searchInput) searchInput.value = '';
+				applyArchiveFilters();
 			});
 		}
 
