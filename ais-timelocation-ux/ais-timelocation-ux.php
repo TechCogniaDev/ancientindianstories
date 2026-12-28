@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AIS_TIMELOCATION_VERSION', '2.13.0' );
+define( 'AIS_TIMELOCATION_VERSION', '2.14.0' );
 define( 'AIS_GOOGLE_FONTS_URL', 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap' );
 define( 'AIS_TIMELOCATION_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AIS_TIMELOCATION_URL', plugin_dir_url( __FILE__ ) );
@@ -25,6 +25,7 @@ define( 'AIS_ORIGINAL_LOGO_REMOTE_URL', 'https://i0.wp.com/ancientindianstories.
 define( 'AIS_ORIGINAL_LOGO_LOCAL_PATH', '/wp-content/uploads/2022/11/cropped-20221119_145455_0000-1.jpg' );
 
 require_once AIS_TIMELOCATION_DIR . 'includes/story-seed-data.php';
+require_once AIS_TIMELOCATION_DIR . 'includes/bharatavarsha-map-paths.php';
 
 /**
  * 0. PREVENT BROKEN JETPACK BOOST CSS CONCATENATION, DISABLE WP EMOJI & EMBEDS, HIDE FRONTEND ADMIN BAR & PURGE STALE PRE-WP CACHE

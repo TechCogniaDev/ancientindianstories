@@ -2169,7 +2169,7 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			align-items: start;
 		}
 
-		/* Left Column: Frameless Antique SVG Map */
+		/* Left Column: KOJD-Style Interactive Cartographic SVG Map */
 		.bp-svg-map-col {
 			position: relative;
 		}
@@ -2179,7 +2179,9 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			width: 100%;
 			border-radius: 14px;
 			overflow: hidden;
-			background: radial-gradient(circle at 46% 42%, #ece5d5 0%, #e1d8c5 100%);
+			background-color: #060b14;
+			background-image: radial-gradient(circle at 46% 42%, rgba(14, 116, 144, 0.16), rgba(6, 11, 20, 0.96) 72%);
+			box-shadow: 0 22px 50px -16px rgba(6, 11, 20, 0.55);
 		}
 
 		.bp-svg-map-tools {
@@ -2190,21 +2192,28 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			display: inline-flex;
 			align-items: center;
 			gap: 12px;
-			padding: 6px 12px;
+			padding: 6px 14px;
 			border-radius: 999px;
-			background: rgba(250, 244, 232, 0.86);
-			-webkit-backdrop-filter: blur(8px);
-			backdrop-filter: blur(8px);
+			background: rgba(6, 11, 20, 0.78);
+			border: 1px solid rgba(251, 191, 36, 0.24);
+			-webkit-backdrop-filter: blur(10px);
+			backdrop-filter: blur(10px);
+		}
+
+		.bp-map-tool-sep {
+			width: 1px;
+			height: 12px;
+			background: rgba(251, 191, 36, 0.25);
 		}
 
 		.bp-map-tool-btn {
 			appearance: none;
 			background: transparent;
 			border: none;
-			color: #563a26;
+			color: #cbd5e1;
 			font-family: var(--bp-font-sans);
 			font-size: 11.5px;
-			font-weight: 700;
+			font-weight: 600;
 			padding: 2px 0;
 			cursor: pointer;
 			transition: color 0.15s ease;
@@ -2212,15 +2221,21 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 
 		.bp-map-tool-btn:hover,
 		.bp-map-tool-btn.is-active {
-			color: var(--bp-crimson);
+			color: #fde68a;
 		}
 
 		.bp-bharat-svg {
 			width: 100%;
 			height: auto;
 			display: block;
-			max-height: 600px;
+			max-height: 620px;
 			user-select: none;
+			cursor: grab;
+			touch-action: none;
+		}
+
+		.bp-bharat-svg.is-dragging {
+			cursor: grabbing;
 		}
 
 		.bp-svg-pin {
@@ -2234,29 +2249,30 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 
 		.bp-svg-pin-ring {
 			fill: none;
-			stroke-width: 2;
+			stroke-width: 2.2;
 			opacity: 0;
 			transform-box: fill-box;
 			transform-origin: center;
 		}
 
 		.bp-svg-pin.is-active .bp-svg-pin-ring {
-			opacity: 0.85;
+			opacity: 0.9;
 			animation: bpPinPulse 2s ease-out infinite;
 		}
 
 		@keyframes bpPinPulse {
-			0% { transform: scale(1); opacity: 0.9; }
-			100% { transform: scale(2.15); opacity: 0; }
+			0% { transform: scale(1); opacity: 0.95; }
+			100% { transform: scale(2.35); opacity: 0; }
 		}
 
 		.bp-svg-journey-line {
 			fill: none;
-			stroke: #8f2416;
-			stroke-width: 2.2;
-			stroke-dasharray: 6 5;
+			stroke: #fbbf24;
+			stroke-width: 2.4;
+			stroke-dasharray: 6 4;
 			stroke-linecap: round;
-			opacity: 0.85;
+			opacity: 0.92;
+			filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.65));
 		}
 
 		.bp-svg-tooltip {
@@ -2264,15 +2280,16 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			z-index: 6;
 			pointer-events: none;
 			opacity: 0;
-			transform: translate(-50%, -115%);
-			background: rgba(20, 11, 7, 0.94);
-			color: #fbf5e9;
-			padding: 8px 12px;
-			border-radius: 8px;
+			transform: translate(-50%, -118%);
+			background: rgba(9, 13, 22, 0.94);
+			border: 1px solid rgba(251, 191, 36, 0.32);
+			color: #fef3c7;
+			padding: 9px 13px;
+			border-radius: 9px;
 			font-size: 12px;
-			line-height: 1.35;
-			max-width: 250px;
-			box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+			line-height: 1.38;
+			max-width: 260px;
+			box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
 			transition: opacity 0.14s ease;
 		}
 
@@ -2949,111 +2966,66 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 				</div>
 			</div>
 
-			<!-- Frameless Split Workspace: Bespoke SVG Map (Left) + Narrative Sequence Rail (Right) -->
+			<!-- Frameless Split Workspace: KOJD-Style Shaded Terrain SVG Map (Left) + Narrative Sequence Rail (Right) -->
+			<?php $kojd_geo = function_exists( 'ais_get_kojd_map_geometry' ) ? ais_get_kojd_map_geometry() : array( 'width' => 1000, 'height' => 840, 'unifiedRealmPath' => '', 'backgroundLandPath' => '' ); ?>
 			<div class="bp-atlas-workspace">
 				<div class="bp-svg-map-col">
 					<div id="bp-svg-map-stage" class="bp-svg-map-stage">
-						<div class="bp-svg-map-tools" role="group" aria-label="Map view zoom">
+						<div class="bp-svg-map-tools" role="group" aria-label="Map style and zoom controls">
+							<button type="button" class="bp-map-tool-btn is-active" data-bp-map-style="terrain">Terrain</button>
+							<button type="button" class="bp-map-tool-btn" data-bp-map-style="night">Night Atlas</button>
+							<span class="bp-map-tool-sep" aria-hidden="true"></span>
 							<button type="button" class="bp-map-tool-btn is-active" data-bp-map-view="aryavarta">Aryavarta</button>
-							<button type="button" class="bp-map-tool-btn" data-bp-map-view="full">Full Subcontinent</button>
+							<button type="button" class="bp-map-tool-btn" data-bp-map-view="full">Full Map</button>
+							<span class="bp-map-tool-sep" aria-hidden="true"></span>
 							<button type="button" class="bp-map-tool-btn" data-bp-map-zoom="in" aria-label="Zoom in">+</button>
 							<button type="button" class="bp-map-tool-btn" data-bp-map-zoom="out" aria-label="Zoom out">&minus;</button>
 						</div>
 
 						<div id="bp-svg-tooltip" class="bp-svg-tooltip" role="tooltip" aria-hidden="true"></div>
 
-						<!-- Antique Cartographic SVG Map of Bharatavarsha (Projection: lng 66..96 -> x 0..800, lat 37..6 -> y 0..840) -->
-						<svg id="bp-bharat-svg" class="bp-bharat-svg" viewBox="40 20 620 500" role="img" aria-label="Interactive Cartographic Map of Bharatavarsha with Story Pins">
+						<!-- KOJD-Matched High-Resolution Natural Earth 50m Mercator SVG Map of Bharatavarsha (1000 x 840) -->
+						<svg id="bp-bharat-svg" class="bp-bharat-svg" viewBox="170 40 610 475" role="img" aria-label="Interactive Terrain Map of Bharatavarsha with Story Pins">
 							<defs>
-								<linearGradient id="bp-land-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-									<stop offset="0%" stop-color="#f8f0dc" />
-									<stop offset="55%" stop-color="#efe2c4" />
-									<stop offset="100%" stop-color="#e5d3ae" />
-								</linearGradient>
-								<filter id="bp-land-shadow" x="-5%" y="-5%" width="110%" height="110%">
-									<feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#5c4223" flood-opacity="0.16" />
-								</filter>
+								<clipPath id="bp-kojd-realm-clip">
+									<path d="<?php echo esc_attr( $kojd_geo['unifiedRealmPath'] ); ?>" />
+								</clipPath>
+								<g id="bp-kojd-river-label-defs"></g>
 							</defs>
 
-							<!-- Subtle Latitude / Longitude Cartographic Graticule -->
-							<g stroke="#b89d72" stroke-opacity="0.18" stroke-width="0.7" fill="none">
-								<line x1="0" y1="135" x2="800" y2="135" />
-								<line x1="0" y1="271" x2="800" y2="271" />
-								<line x1="0" y1="406" x2="800" y2="406" />
-								<line x1="0" y1="542" x2="800" y2="542" />
-								<line x1="0" y1="677" x2="800" y2="677" />
-								<line x1="133" y1="0" x2="133" y2="840" />
-								<line x1="267" y1="0" x2="267" y2="840" />
-								<line x1="400" y1="0" x2="400" y2="840" />
-								<line x1="533" y1="0" x2="533" y2="840" />
-								<line x1="667" y1="0" x2="667" y2="840" />
+							<!-- Subtle KOJD Cartographic Graticule -->
+							<g stroke="rgba(148, 163, 184, 0.08)" stroke-width="0.9" fill="none">
+								<line x1="0" y1="140" x2="1000" y2="140" />
+								<line x1="0" y1="280" x2="1000" y2="280" />
+								<line x1="0" y1="420" x2="1000" y2="420" />
+								<line x1="0" y1="560" x2="1000" y2="560" />
+								<line x1="0" y1="700" x2="1000" y2="700" />
+								<line x1="166" y1="0" x2="166" y2="840" />
+								<line x1="333" y1="0" x2="333" y2="840" />
+								<line x1="500" y1="0" x2="500" y2="840" />
+								<line x1="666" y1="0" x2="666" y2="840" />
+								<line x1="833" y1="0" x2="833" y2="840" />
 							</g>
 
-							<!-- Bharatavarsha (Indian Subcontinent) Landmass -->
-							<path
-								d="M 173,14 L 240,5 L 320,41 L 348,84 L 360,122 L 400,184 L 448,214 L 493,230 L 548,242 L 600,249 L 656,246 L 707,249 L 762,226 L 792,238 L 784,282 L 765,332 L 732,374 L 716,412 L 686,416 L 650,404 L 619,414 L 573,418 L 554,448 L 518,474 L 478,510 L 438,554 L 403,575 L 378,610 L 381,650 L 368,694 L 368,724 L 355,751 L 325,764 L 308,784 L 283,759 L 269,726 L 245,672 L 224,612 L 205,580 L 189,528 L 181,485 L 184,415 L 168,420 L 133,442 L 96,422 L 80,401 L 115,382 L 69,360 L 37,333 L 13,317 L 21,230 L 67,157 L 120,87 L 155,41 Z"
-								fill="url(#bp-land-grad)"
-								stroke="#a9854e"
-								stroke-width="1.6"
-								stroke-linejoin="round"
-								filter="url(#bp-land-shadow)"
-							/>
-
-							<!-- Lankadwipa (Sri Lanka) -->
-							<path
-								d="M 371,737 L 392,750 L 418,790 L 411,824 L 384,835 L 368,814 L 365,772 Z"
-								fill="url(#bp-land-grad)"
-								stroke="#a9854e"
-								stroke-width="1.4"
-								stroke-linejoin="round"
-								filter="url(#bp-land-shadow)"
-							/>
-
-							<!-- Himalayan Mountain Range Chevrons -->
-							<g fill="none" stroke="#9e7b49" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
-								<path d="M 192,48 L 202,34 L 212,48 M 222,52 L 234,36 L 246,52 M 262,76 L 274,60 L 286,76 M 298,104 L 310,88 L 322,104 M 334,136 L 346,120 L 358,136 M 372,166 L 384,150 L 396,166 M 414,196 L 426,180 L 438,196 M 462,218 L 474,202 L 486,218 M 514,232 L 526,216 L 538,232 M 566,242 L 578,226 L 590,242 M 622,244 L 634,228 L 646,244" />
+							<!-- Night Atlas Fallback Vector Base (Visible in Night Atlas Mode or Before Terrain Canvas Ready) -->
+							<g id="bp-kojd-night-layer">
+								<path d="<?php echo esc_attr( $kojd_geo['backgroundLandPath'] ); ?>" fill="#0d1526" stroke="#1e293b" stroke-width="0.85" />
+								<path d="<?php echo esc_attr( $kojd_geo['unifiedRealmPath'] ); ?>" fill="#1b2436" stroke="rgba(251, 191, 36, 0.38)" stroke-width="1.1" />
 							</g>
 
-							<!-- Sacred Rivers of Bharatavarsha -->
-							<g fill="none" stroke="#5d9196" stroke-linecap="round" stroke-linejoin="round" opacity="0.72">
-								<!-- Sindhu (Indus) -->
-								<path d="M 400,154 Q 332,96 276,62 Q 214,68 179,87 Q 152,140 128,195 Q 92,262 64,312 L 40,341" stroke-width="1.7" />
-								<!-- Ganga -->
-								<path d="M 347,165 Q 332,182 323,192 Q 320,214 334,238 Q 362,268 384,285 Q 406,304 424,314 Q 466,318 509,309 Q 554,316 581,331 Q 594,372 597,407" stroke-width="1.9" />
-								<!-- Yamuna -->
-								<path d="M 331,163 Q 312,196 301,228 Q 308,252 324,268 Q 354,290 376,301 L 424,314" stroke-width="1.4" />
-								<!-- Brahmaputra -->
-								<path d="M 762,238 Q 716,274 685,293 Q 652,302 635,312 Q 632,344 638,376 L 653,401" stroke-width="1.5" />
-								<!-- Narmada -->
-								<path d="M 419,387 Q 362,386 312,387 Q 268,395 240,404 L 184,415" stroke-width="1.35" />
-								<!-- Godavari -->
-								<path d="M 205,463 Q 258,478 307,488 Q 344,494 373,501 Q 406,522 432,550" stroke-width="1.35" />
-								<!-- Krishna -->
-								<path d="M 205,518 Q 252,542 288,561 Q 342,562 389,555 L 400,575" stroke-width="1.25" />
-							</g>
+							<!-- KOJD Shaded Procedural Terrain Relief Image (Rendered Client-Side via Offscreen Canvas) -->
+							<image id="bp-kojd-terrain-img" x="0" y="0" width="1000" height="840" preserveAspectRatio="none" style="pointer-events:none;" />
 
-							<!-- Classical Engraved Region Labels -->
-							<g fill="#7c5e36" font-family="Cinzel, Georgia, serif" font-weight="700" letter-spacing="3.5" opacity="0.52" text-anchor="middle">
-								<text x="415" y="136" font-size="11">H I M A V A T</text>
-								<text x="145" y="168" font-size="10">SAPTA SINDHU</text>
-								<text x="358" y="250" font-size="13">ARYAVARTA</text>
-								<text x="275" y="346" font-size="10">MADHYADESHA</text>
-								<text x="315" y="542" font-size="12">DAKSHINAPATHA</text>
-								<text x="430" y="794" font-size="9">LANKADWIPA</text>
-							</g>
-							<g fill="#6d7c7a" font-family="Cinzel, Georgia, serif" font-style="italic" letter-spacing="2.5" opacity="0.55" text-anchor="middle">
-								<text x="108" y="565" font-size="10">PASCHIMA SAMUDRA</text>
-								<text x="530" y="605" font-size="10">PURVA SAMUDRA</text>
-							</g>
+							<!-- KOJD Tapered Glowing Rivers (Clipped Inside Bharatavarsha Coastline) -->
+							<g id="bp-kojd-rivers" clip-path="url(#bp-kojd-realm-clip)" style="pointer-events:none;"></g>
 
-							<!-- Subtle Compass Rose -->
-							<g transform="translate(105, 480)" opacity="0.55" stroke="#8c6c3f" fill="none">
-								<circle cx="0" cy="0" r="18" stroke-width="0.8" />
-								<path d="M 0,-24 L 4,-4 L 24,0 L 4,4 L 0,24 L -4,4 L -24,0 L -4,-4 Z" fill="#c89128" fill-opacity="0.22" stroke-width="0.9" />
-								<text x="0" y="-28" text-anchor="middle" font-family="Cinzel, serif" font-size="9" font-weight="700" fill="#7c5e36" stroke="none">N</text>
-							</g>
+							<!-- Subtle Golden Realm Outline -->
+							<path d="<?php echo esc_attr( $kojd_geo['unifiedRealmPath'] ); ?>" fill="none" stroke="rgba(251, 191, 36, 0.34)" stroke-width="1.05" style="pointer-events:none;" />
 
-							<!-- Dynamic Journey Arcs & Story Pins Layers (Populated by JS) -->
+							<!-- KOJD Physical Map Labels & Curved River Names -->
+							<g id="bp-kojd-labels" style="pointer-events:none;"></g>
+
+							<!-- Dynamic Journey Arcs & Story Pins Layers -->
 							<g id="bp-svg-journeys"></g>
 							<g id="bp-svg-pins"></g>
 						</svg>
@@ -3361,11 +3333,83 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		};
 
 		/* ======================================================================
-		   INTERACTIVE SVG CARTOGRAPHIC MAP OF BHARATAVARSHA + TIMELINE ENGINE
+		   KOJD-MATCHED SHADED TERRAIN SVG MAP OF BHARATAVARSHA + TIMELINE ENGINE
 		   ====================================================================== */
+		var KOJD_GEO = <?php echo wp_json_encode( array(
+			'width'              => $kojd_geo['width'],
+			'height'             => $kojd_geo['height'],
+			'lonMin'             => isset( $kojd_geo['lonMin'] ) ? $kojd_geo['lonMin'] : 62.0,
+			'lonMax'             => isset( $kojd_geo['lonMax'] ) ? $kojd_geo['lonMax'] : 97.0,
+			'latMin'             => isset( $kojd_geo['latMin'] ) ? $kojd_geo['latMin'] : 5.0,
+			'latMax'             => isset( $kojd_geo['latMax'] ) ? $kojd_geo['latMax'] : 38.0,
+			'unifiedRealmPath'   => $kojd_geo['unifiedRealmPath'],
+			'backgroundLandPath' => $kojd_geo['backgroundLandPath'],
+		) ); ?>;
+
+		var KOJD_RIVERS = [
+			{ id: 'indus', name: 'Indus (Sindhu)', showLabel: true, startW: 0.9, endW: 3.1, coords: [[81.2,31.3],[78.6,33.8],[76.4,35.1],[74.5,35.8],[72.9,34.4],[72.2,33.7],[71.4,32.5],[70.9,30.8],[70.4,29.1],[68.9,27.6],[68.3,26.2],[68.2,24.9],[67.5,23.9]] },
+			{ id: 'jhelum', name: 'Jhelum', isTrib: true, startW: 0.55, endW: 1.4, coords: [[75.1,34.1],[73.8,34],[73.5,32.9],[72.3,31.3],[71.9,30.6]] },
+			{ id: 'chenab', name: 'Chenab', isTrib: true, startW: 0.55, endW: 1.6, coords: [[77,32.8],[75.4,33],[74.1,32.4],[72.8,31.2],[71.4,29.9],[70.6,29.2]] },
+			{ id: 'sutlej', name: 'Sutlej', isTrib: true, startW: 0.55, endW: 1.55, coords: [[78.8,31.7],[77.2,31.4],[75.6,31],[73.9,30.6],[72.3,29.9],[71.1,29.4]] },
+			{ id: 'kabul', name: 'Kabul', isTrib: true, startW: 0.5, endW: 1.25, coords: [[68.7,34.5],[69.6,34.6],[70.6,34.4],[71.7,34],[72.2,33.8]] },
+			{ id: 'ganga', name: 'Ganga', showLabel: true, startW: 0.95, endW: 3.3, coords: [[78.9,30.9],[78.2,29.9],[78.3,28.9],[79.4,27.6],[80.4,26.5],[81.8,25.4],[83.1,25.3],[84.9,25.6],[86.6,25.3],[87.9,24.8],[88.6,24.1],[89.7,23.6],[90.5,22.8],[90.8,22.1]] },
+			{ id: 'hooghly', name: 'Hooghly', isTrib: true, startW: 1.2, endW: 2.1, coords: [[88,24.6],[88.3,23.5],[88.35,22.5],[88.1,21.7]] },
+			{ id: 'yamuna', name: 'Yamuna', showLabel: true, isTrib: true, startW: 0.6, endW: 1.85, coords: [[78.4,30.9],[77.5,30.2],[77.2,28.7],[77.8,27.4],[79.1,26.7],[80.6,25.9],[81.8,25.4]] },
+			{ id: 'chambal', name: 'Chambal', isTrib: true, startW: 0.5, endW: 1.3, coords: [[75.6,22.7],[75.8,24.4],[76.3,25.5],[77.7,26.6],[79.2,26.5]] },
+			{ id: 'ghaghara', name: 'Ghaghara', isTrib: true, startW: 0.55, endW: 1.55, coords: [[81.1,29.7],[81.4,28.2],[82.4,26.8],[83.7,26.2],[84.7,25.8]] },
+			{ id: 'brahmaputra', name: 'Brahmaputra', showLabel: true, startW: 0.95, endW: 3.0, coords: [[95.8,28.1],[94.6,27.5],[93.2,26.7],[91.7,26.2],[90.2,26],[89.8,25.1],[89.7,24.1],[89.8,23.6]] },
+			{ id: 'narmada', name: 'Narmada', showLabel: true, startW: 0.6, endW: 1.95, coords: [[81.7,22.7],[80,23.1],[78.2,22.8],[76.4,22.3],[74.6,22],[72.8,21.6]] },
+			{ id: 'tapi', name: 'Tapi', isTrib: true, startW: 0.45, endW: 1.35, coords: [[78.2,21.8],[76.4,21.1],[74.4,21.3],[72.7,21.1]] },
+			{ id: 'mahanadi', name: 'Mahanadi', startW: 0.6, endW: 1.9, coords: [[81.8,20.4],[82.6,21.7],[84,21.4],[85.2,20.5],[86.5,20.3]] },
+			{ id: 'godavari', name: 'Godavari', showLabel: true, startW: 0.65, endW: 2.45, coords: [[73.7,19.9],[75.4,19.4],[77.4,19],[79.2,18.8],[80.6,17.9],[81.7,17],[82.3,16.6]] },
+			{ id: 'krishna', name: 'Krishna', showLabel: true, startW: 0.6, endW: 2.25, coords: [[73.8,17.8],[75.4,16.5],[77.2,16.2],[79,16.2],[80.5,16.5],[81,15.8]] },
+			{ id: 'kaveri', name: 'Kaveri', showLabel: true, startW: 0.6, endW: 1.85, coords: [[75.5,12.4],[76.7,12.3],[77.7,11.7],[78.7,10.9],[79.8,11.1]] }
+		];
+
+		var KOJD_MOUNTAINS = [
+			{ w: 1.0, px: 34, snow: true, coords: [[74.2,35.3],[76.3,34.1],[78.2,32],[80.6,30.2],[83.4,28.9],[86.5,28],[89.4,27.8],[92.8,28],[95.8,28.6]] },
+			{ w: 1.0, px: 28, snow: true, coords: [[72.2,36.7],[74.8,36.2],[76.8,35.6],[78.6,34.7]] },
+			{ w: 0.92, px: 30, snow: true, coords: [[64.5,34.4],[66.8,34.7],[68.9,35.3],[71.1,35.9],[72.8,36.4]] },
+			{ w: 0.65, px: 20, snow: false, coords: [[70.2,33.4],[69.7,31.3],[67.8,29.3],[67.1,26.8]] },
+			{ w: 0.45, px: 16, snow: false, coords: [[73.2,24.4],[74.5,25.8],[76,27.2],[76.8,28]] },
+			{ w: 0.62, px: 17, snow: false, coords: [[73.5,20.3],[73.8,17.8],[74.6,15],[75.8,12.4],[77,9.8]] },
+			{ w: 0.44, px: 17, snow: false, coords: [[75.5,21.6],[78.5,22.3],[81.8,22.2],[83.5,19.6],[81.2,17.4],[79.1,14.5]] }
+		];
+
+		var KOJD_DESERTS = [
+			{ lon: 71.6, lat: 26.9, rx: 56, ry: 44, s: 1.0 },
+			{ lon: 70.5, lat: 28.4, rx: 42, ry: 32, s: 0.85 },
+			{ lon: 64.5, lat: 29.2, rx: 62, ry: 40, s: 0.95 },
+			{ lon: 65.8, lat: 27.4, rx: 48, ry: 32, s: 0.9 }
+		];
+
+		var KOJD_JUNGLES = [
+			{ lon: 75.5, lat: 12.2, rx: 28, ry: 52, s: 0.9 },
+			{ lon: 73.8, lat: 17.5, rx: 20, ry: 40, s: 0.78 },
+			{ lon: 80.8, lat: 20.9, rx: 54, ry: 38, s: 0.88 },
+			{ lon: 93.2, lat: 25.8, rx: 52, ry: 40, s: 0.95 },
+			{ lon: 89.2, lat: 22.1, rx: 30, ry: 20, s: 0.82 },
+			{ lon: 80.7, lat: 7.4, rx: 22, ry: 22, s: 0.88 }
+		];
+
+		var KOJD_LABELS = [
+			{ text: 'H I M A L A Y A S', lon: 84.5, lat: 29.4, kind: 'mountain', rot: 16, size: 11 },
+			{ text: 'H I N D U  K U S H', lon: 68.4, lat: 35.6, kind: 'mountain', rot: -15, size: 9.5 },
+			{ text: 'T H A R  D E S E R T', lon: 71.5, lat: 26.8, kind: 'desert', rot: 0, size: 8.5 },
+			{ text: 'W E S T E R N  G H A T S', lon: 73.6, lat: 15.6, kind: 'mountain', rot: 72, size: 8 },
+			{ text: 'D E C C A N  P L A T E A U', lon: 77.6, lat: 17.6, kind: 'plain', rot: 0, size: 8.5 },
+			{ text: 'A R A B I A N  S E A', lon: 67.2, lat: 15.5, kind: 'sea', rot: 0, size: 11 },
+			{ text: 'B A Y  O F  B E N G A L', lon: 88.2, lat: 15.0, kind: 'sea', rot: 0, size: 11 }
+		];
+
 		var svgEl = document.getElementById('bp-bharat-svg');
 		var pinsLayer = document.getElementById('bp-svg-pins');
 		var journeysLayer = document.getElementById('bp-svg-journeys');
+		var riversLayer = document.getElementById('bp-kojd-rivers');
+		var riverLabelDefs = document.getElementById('bp-kojd-river-label-defs');
+		var labelsLayer = document.getElementById('bp-kojd-labels');
+		var terrainImgEl = document.getElementById('bp-kojd-terrain-img');
+		var nightLayerEl = document.getElementById('bp-kojd-night-layer');
 		var tooltipEl = document.getElementById('bp-svg-tooltip');
 		var stageEl = document.getElementById('bp-svg-map-stage');
 		var spotlightEl = document.getElementById('bp-atlas-spotlight');
@@ -3380,6 +3424,8 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 
 		var mapState = {
 			inited: false,
+			terrainBuilt: false,
+			styleMode: 'terrain',
 			sortMode: 'action',
 			era: 'all',
 			realm: 'all',
@@ -3387,15 +3433,394 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			filtered: [],
 			activeId: null,
 			playTimer: null,
-			viewBox: [40, 20, 620, 500]
+			viewBox: [170, 40, 610, 475],
+			dragging: false,
+			dragMoved: false,
+			dragStart: null
 		};
 
 		var SVG_NS = 'http://www.w3.org/2000/svg';
 
+		function mercY(lat) {
+			var rad = (Math.max(-85, Math.min(85, lat)) * Math.PI) / 180;
+			return Math.log(Math.tan(Math.PI / 4 + rad / 2));
+		}
+		var MERC_TOP = mercY(KOJD_GEO.latMax);
+		var MERC_BOT = mercY(KOJD_GEO.latMin);
+
 		function projectCoord(lat, lng) {
-			var x = ((Number(lng) - 66) / 30) * 800;
-			var y = ((37 - Number(lat)) / 31) * 840;
+			var x = ((Number(lng) - KOJD_GEO.lonMin) / (KOJD_GEO.lonMax - KOJD_GEO.lonMin)) * KOJD_GEO.width;
+			var y = ((MERC_TOP - mercY(Number(lat))) / (MERC_TOP - MERC_BOT)) * KOJD_GEO.height;
 			return { x: x, y: y };
+		}
+
+		function smoothBezierPath(pts) {
+			if (pts.length < 2) return '';
+			if (pts.length === 2) return 'M ' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1) + ' L ' + pts[1][0].toFixed(1) + ' ' + pts[1][1].toFixed(1);
+			var d = 'M ' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+			for (var i = 0; i < pts.length - 1; i++) {
+				var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+				var c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+				var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+				d += ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ', ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ', ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+			}
+			return d;
+		}
+
+		function canvasCurve(ctx, pts) {
+			if (pts.length < 2) return;
+			ctx.beginPath();
+			ctx.moveTo(pts[0][0], pts[0][1]);
+			for (var i = 0; i < pts.length - 1; i++) {
+				var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+				ctx.bezierCurveTo(
+					p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6,
+					p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6,
+					p2[0], p2[1]
+				);
+			}
+			ctx.stroke();
+		}
+
+		function lerp(a, b, t) { return a + (b - a) * t; }
+		function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+		function hash2(x, y) {
+			var s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+			return s - Math.floor(s);
+		}
+		function vNoise(x, y) {
+			var ix = Math.floor(x), iy = Math.floor(y);
+			var fx = x - ix, fy = y - iy;
+			var ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+			var a = hash2(ix, iy), b = hash2(ix + 1, iy), c = hash2(ix, iy + 1), d = hash2(ix + 1, iy + 1);
+			return lerp(lerp(a, b, ux), lerp(c, d, ux), uy);
+		}
+		function fbm(x, y, oct) {
+			var sum = 0, amp = 0.5, freq = 1;
+			for (var i = 0; i < oct; i++) { sum += vNoise(x * freq, y * freq) * amp; freq *= 2.05; amp *= 0.5; }
+			return sum;
+		}
+		function ridgeNoise(x, y, oct) {
+			var sum = 0, amp = 0.5, freq = 1;
+			for (var i = 0; i < oct; i++) {
+				var n = 1 - Math.abs(vNoise(x * freq, y * freq) * 2 - 1);
+				sum += n * n * amp;
+				freq *= 2.1;
+				amp *= 0.5;
+			}
+			return Math.min(1.2, sum);
+		}
+
+		function buildKojdTerrainDataUrl() {
+			if (typeof Path2D === 'undefined') return '';
+			try {
+				var scale = 0.56;
+				var W = KOJD_GEO.width, H = KOJD_GEO.height;
+				var cw = Math.round(W * scale), ch = Math.round(H * scale);
+				var mkCanvas = function() { var c = document.createElement('canvas'); c.width = cw; c.height = ch; return c; };
+
+				var realmP = new Path2D(KOJD_GEO.unifiedRealmPath);
+				var bgP = new Path2D(KOJD_GEO.backgroundLandPath);
+
+				// 1. Coastal distance glow buffer
+				var coastCtx = mkCanvas().getContext('2d', { willReadFrequently: true });
+				coastCtx.save();
+				coastCtx.scale(scale, scale);
+				coastCtx.filter = 'blur(15px)';
+				coastCtx.fillStyle = '#ffffff';
+				coastCtx.fill(realmP);
+				coastCtx.fill(bgP);
+				coastCtx.filter = 'blur(4px)';
+				coastCtx.fill(realmP);
+				coastCtx.restore();
+				var coastData = coastCtx.getImageData(0, 0, cw, ch).data;
+
+				// 2. Mask buffer (Red = Bharatavarsha realm, Blue = neighbor land)
+				var maskCtx = mkCanvas().getContext('2d', { willReadFrequently: true });
+				maskCtx.save();
+				maskCtx.scale(scale, scale);
+				maskCtx.fillStyle = '#0000ff';
+				maskCtx.fill(bgP);
+				maskCtx.fillStyle = '#ff0000';
+				maskCtx.fill(realmP);
+				maskCtx.restore();
+				var maskData = maskCtx.getImageData(0, 0, cw, ch).data;
+
+				// 3. Biome buffers: A (R=mountain, G=snow, B=jungle), B (R=desert, G=river valley)
+				var bioA = mkCanvas().getContext('2d', { willReadFrequently: true });
+				var bioB = mkCanvas().getContext('2d', { willReadFrequently: true });
+				bioA.fillStyle = '#000'; bioA.fillRect(0, 0, cw, ch); bioA.globalCompositeOperation = 'lighter';
+				bioB.fillStyle = '#000'; bioB.fillRect(0, 0, cw, ch); bioB.globalCompositeOperation = 'lighter';
+
+				var radSpot = function(ctx, cx, cy, rx, ry, col) {
+					ctx.save();
+					ctx.translate(cx * scale, cy * scale);
+					ctx.scale(rx * scale, ry * scale);
+					var g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+					g.addColorStop(0, col);
+					g.addColorStop(1, 'rgba(0,0,0,0)');
+					ctx.fillStyle = g;
+					ctx.beginPath();
+					ctx.arc(0, 0, 1, 0, Math.PI * 2);
+					ctx.fill();
+					ctx.restore();
+				};
+
+				bioA.save(); bioA.scale(scale, scale); bioA.lineCap = 'round'; bioA.lineJoin = 'round';
+				KOJD_MOUNTAINS.forEach(function(m) {
+					var pts = m.coords.map(function(c) { var p = projectCoord(c[1], c[0]); return [p.x, p.y]; });
+					bioA.filter = 'blur(11px)';
+					bioA.strokeStyle = 'rgba(' + Math.round(165 * m.w) + ', 0, 0, 0.85)';
+					bioA.lineWidth = m.px * 1.4;
+					canvasCurve(bioA, pts);
+					bioA.filter = 'blur(4px)';
+					bioA.strokeStyle = 'rgba(' + Math.round(235 * m.w) + ', ' + (m.snow ? Math.round(215 * m.w) : 0) + ', 0, 0.95)';
+					bioA.lineWidth = m.px * 0.55;
+					canvasCurve(bioA, pts);
+				});
+				bioA.restore();
+
+				KOJD_JUNGLES.forEach(function(j) {
+					var p = projectCoord(j.lat, j.lon);
+					radSpot(bioA, p.x, p.y, j.rx, j.ry, 'rgba(0, 0, ' + Math.round(210 * j.s) + ', 0.92)');
+				});
+				KOJD_DESERTS.forEach(function(d) {
+					var p = projectCoord(d.lat, d.lon);
+					radSpot(bioB, p.x, p.y, d.rx, d.ry, 'rgba(' + Math.round(235 * d.s) + ', 0, 0, 0.95)');
+				});
+
+				bioB.save(); bioB.scale(scale, scale); bioB.lineCap = 'round'; bioB.lineJoin = 'round';
+				KOJD_RIVERS.forEach(function(r) {
+					var pts = r.coords.map(function(c) { var p = projectCoord(c[1], c[0]); return [p.x, p.y]; });
+					bioB.filter = 'blur(6px)';
+					bioB.strokeStyle = r.isTrib ? 'rgba(0, 145, 0, 0.65)' : 'rgba(0, 215, 0, 0.85)';
+					bioB.lineWidth = r.isTrib ? 7 : 13;
+					canvasCurve(bioB, pts);
+				});
+				bioB.restore();
+
+				var dA = bioA.getImageData(0, 0, cw, ch).data;
+				var dB = bioB.getImageData(0, 0, cw, ch).data;
+
+				// 4. Elevation & hillshade lighting matching KOJD
+				var elev = new Float32Array(cw * ch);
+				for (var y = 0; y < ch; y++) {
+					var gy = y / scale, row = y * cw;
+					for (var x = 0; x < cw; x++) {
+						var idx = row + x, p4 = idx * 4;
+						var inRealm = maskData[p4] > 100, inBg = maskData[p4 + 2] > 100;
+						if (!inRealm && !inBg) { elev[idx] = -1; continue; }
+						var gx = x / scale;
+						var mnt = dA[p4] / 255, jng = dA[p4 + 2] / 255, des = dB[p4] / 255, val = dB[p4 + 1] / 255;
+						var base = fbm(gx * 0.014, gy * 0.014, 2) * 0.14 + 0.16;
+						var mH = mnt > 0.02 ? Math.pow(mnt, 1.15) * (0.48 + ridgeNoise(gx * 0.03 + 11.4, gy * 0.03 + 3.7, 3) * 0.85) : 0;
+						var dH = des > 0.08 ? des * (1 - mnt * 0.7) * 0.12 : 0;
+						var jH = jng > 0.08 ? jng * 0.06 : 0;
+						elev[idx] = Math.max(0.02, base + mH + dH + jH - val * 0.13);
+					}
+				}
+
+				var outCanvas = mkCanvas();
+				var outCtx = outCanvas.getContext('2d');
+				var img = outCtx.createImageData(cw, ch);
+				var out = img.data;
+
+				for (var yy = 0; yy < ch; yy++) {
+					var gyy = yy / scale, r0 = yy * cw, rUp = Math.max(0, yy - 1) * cw, rDn = Math.min(ch - 1, yy + 1) * cw;
+					for (var xx = 0; xx < cw; xx++) {
+						var k = r0 + xx, o4 = k * 4;
+						var isR = maskData[o4] > 100, isB = maskData[o4 + 2] > 100;
+						if (!isR && !isB) {
+							// KOJD deep oceanic teal coastal shelf gradient
+							var cg = coastData[o4] / 255;
+							var rC, gC, bC;
+							if (cg > 0.45) {
+								var t1 = (cg - 0.45) / 0.55;
+								rC = lerp(22, 56, t1); gC = lerp(78, 148, t1); bC = lerp(110, 166, t1);
+							} else {
+								var t2 = cg / 0.45;
+								rC = lerp(7, 22, t2); gC = lerp(22, 78, t2); bC = lerp(42, 110, t2);
+							}
+							out[o4] = rC | 0; out[o4 + 1] = gC | 0; out[o4 + 2] = bC | 0; out[o4 + 3] = 255;
+							continue;
+						}
+
+						var xl = Math.max(0, xx - 1), xr = Math.min(cw - 1, xx + 1);
+						var eC = elev[k];
+						var eL = elev[r0 + xl] >= 0 ? elev[r0 + xl] : eC;
+						var eR = elev[r0 + xr] >= 0 ? elev[r0 + xr] : eC;
+						var eU = elev[rUp + xx] >= 0 ? elev[rUp + xx] : eC;
+						var eD = elev[rDn + xx] >= 0 ? elev[rDn + xx] : eC;
+						var gxS = (eR - eL) * 8.2, gyS = (eD - eU) * 8.2;
+						var invL = 1 / Math.sqrt(gxS * gxS + gyS * gyS + 1);
+						var dot = (-gxS * -0.62 + -gyS * -0.62 + 0.48) * invL;
+						var shade = 0.56 + Math.max(0, dot + 0.14) * 0.86;
+
+						if (!isR && isB) {
+							// Surrounding Eurasia in muted KOJD slate
+							var bm = dA[o4] / 255;
+							out[o4] = (lerp(24, 46, bm) * shade) | 0;
+							out[o4 + 1] = (lerp(32, 50, bm) * shade) | 0;
+							out[o4 + 2] = (lerp(42, 58, bm) * shade) | 0;
+							out[o4 + 3] = 255;
+							continue;
+						}
+
+						var gxx = xx / scale;
+						var mn = dA[o4] / 255, sn = dA[o4 + 1] / 255, jg = dA[o4 + 2] / 255;
+						var ds = dB[o4] / 255, vl = dB[o4 + 1] / 255;
+						var n0 = fbm(gxx * 0.045, gyy * 0.045, 2) - 0.5;
+
+						// Base sunlit alluvial plains
+						var R = 104 + n0 * 24, G = 126 + n0 * 22, B = 70 + n0 * 14;
+						if (ds > 0.04) {
+							var td = clamp01(Math.pow(ds, 0.85) * (1 - vl * 0.65));
+							R = lerp(R, 198 + n0 * 16, td); G = lerp(G, 158 + n0 * 14, td); B = lerp(B, 102 + n0 * 10, td);
+						}
+						if (jg > 0.04) {
+							var tj = clamp01(Math.pow(jg, 0.82) * (1 - ds * 0.65));
+							R = lerp(R, 42 + n0 * 14, tj); G = lerp(G, 88 + n0 * 18, tj); B = lerp(B, 48 + n0 * 10, tj);
+						}
+						if (vl > 0.05) {
+							var tv = clamp01(vl * 0.82);
+							R = lerp(R, 62 + n0 * 12, tv); G = lerp(G, 112 + n0 * 16, tv); B = lerp(B, 58 + n0 * 10, tv);
+						}
+						if (eC > 0.34 || mn > 0.18) {
+							var tm = clamp01((eC - 0.32) * 1.95) * clamp01(mn * 1.45);
+							R = lerp(R, 128 + n0 * 16, tm * 0.88); G = lerp(G, 116 + n0 * 14, tm * 0.88); B = lerp(B, 98 + n0 * 10, tm * 0.88);
+							if (sn > 0.12 && eC > 0.54) {
+								var ts = clamp01((eC - 0.54) * 2.8 * sn);
+								R = lerp(R, dot > 0.08 ? 242 : 190, ts * 0.94);
+								G = lerp(G, dot > 0.08 ? 246 : 208, ts * 0.94);
+								B = lerp(B, dot > 0.08 ? 252 : 228, ts * 0.94);
+							}
+						}
+						var shDark = Math.max(0, 0.85 - shade);
+						out[o4] = Math.max(0, Math.min(255, R * shade - shDark * 10)) | 0;
+						out[o4 + 1] = Math.max(0, Math.min(255, G * shade - shDark * 4)) | 0;
+						out[o4 + 2] = Math.max(0, Math.min(255, B * shade + shDark * 16)) | 0;
+						out[o4 + 3] = 255;
+					}
+				}
+				outCtx.putImageData(img, 0, 0);
+				outCtx.save();
+				outCtx.scale(scale, scale);
+				outCtx.strokeStyle = 'rgba(22, 62, 78, 0.55)';
+				outCtx.lineWidth = 1.1;
+				outCtx.stroke(realmP);
+				outCtx.restore();
+				return outCanvas.toDataURL('image/png');
+			} catch (e) {
+				return '';
+			}
+		}
+
+		function buildKojdRiversAndLabels() {
+			if (!riversLayer || !labelsLayer || !riverLabelDefs) return;
+			riversLayer.innerHTML = '';
+			riverLabelDefs.innerHTML = '';
+			labelsLayer.innerHTML = '';
+
+			KOJD_RIVERS.forEach(function(r) {
+				var pts = r.coords.map(function(c) { var p = projectCoord(c[1], c[0]); return [p.x, p.y]; });
+				var fullD = smoothBezierPath(pts);
+
+				// Dark river-bed casing
+				var casing = document.createElementNS(SVG_NS, 'path');
+				casing.setAttribute('d', fullD);
+				casing.setAttribute('fill', 'none');
+				casing.setAttribute('stroke', 'rgba(7, 34, 48, 0.52)');
+				casing.setAttribute('stroke-width', String((r.endW + 1.3).toFixed(2)));
+				casing.setAttribute('stroke-linecap', 'round');
+				casing.setAttribute('stroke-linejoin', 'round');
+				riversLayer.appendChild(casing);
+
+				// Tapered river segments + water specular highlight
+				var segs = pts.length - 1;
+				for (var i = 0; i < segs; i++) {
+					var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(segs, i + 2)];
+					var segD = 'M ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1) + ' C ' +
+						(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ', ' +
+						(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ', ' +
+						p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+					var w = r.startW + (r.endW - r.startW) * Math.pow((i + 0.5) / segs, 1.2);
+
+					var water = document.createElementNS(SVG_NS, 'path');
+					water.setAttribute('d', segD);
+					water.setAttribute('fill', 'none');
+					water.setAttribute('stroke', r.isTrib ? '#2f8fb5' : '#2b88b8');
+					water.setAttribute('stroke-width', w.toFixed(2));
+					water.setAttribute('stroke-linecap', 'round');
+					riversLayer.appendChild(water);
+
+					if (!r.isTrib) {
+						var hi = document.createElementNS(SVG_NS, 'path');
+						hi.setAttribute('d', segD);
+						hi.setAttribute('fill', 'none');
+						hi.setAttribute('stroke', 'rgba(165, 230, 250, 0.52)');
+						hi.setAttribute('stroke-width', (w * 0.36).toFixed(2));
+						hi.setAttribute('stroke-linecap', 'round');
+						riversLayer.appendChild(hi);
+					}
+				}
+
+				if (r.showLabel) {
+					var defPath = document.createElementNS(SVG_NS, 'path');
+					defPath.setAttribute('id', 'bp-rv-lbl-' + r.id);
+					var lblPts = pts[0][0] > pts[pts.length - 1][0] ? pts.slice().reverse() : pts;
+					defPath.setAttribute('d', smoothBezierPath(lblPts));
+					riverLabelDefs.appendChild(defPath);
+
+					var txt = document.createElementNS(SVG_NS, 'text');
+					txt.setAttribute('fill', '#d6f2ff');
+					txt.setAttribute('font-size', r.isTrib ? '7.2' : '8.4');
+					txt.setAttribute('font-style', 'italic');
+					txt.setAttribute('font-weight', '600');
+					txt.setAttribute('letter-spacing', '0.1em');
+					txt.setAttribute('opacity', '0.88');
+					txt.setAttribute('style', 'text-shadow: 0 1px 2.5px rgba(5, 22, 34, 0.95);');
+					var tp = document.createElementNS(SVG_NS, 'textPath');
+					tp.setAttribute('href', '#bp-rv-lbl-' + r.id);
+					tp.setAttribute('startOffset', '50%');
+					tp.setAttribute('text-anchor', 'middle');
+					tp.textContent = r.name;
+					txt.appendChild(tp);
+					labelsLayer.appendChild(txt);
+				}
+			});
+
+			KOJD_LABELS.forEach(function(lbl) {
+				var p = projectCoord(lbl.lat, lbl.lon);
+				var el = document.createElementNS(SVG_NS, 'text');
+				el.setAttribute('x', p.x.toFixed(1));
+				el.setAttribute('y', p.y.toFixed(1));
+				el.setAttribute('text-anchor', 'middle');
+				el.setAttribute('dominant-baseline', 'central');
+				if (lbl.rot) el.setAttribute('transform', 'rotate(' + lbl.rot + ' ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ')');
+				var col = lbl.kind === 'sea' ? 'rgba(147, 213, 240, 0.45)' : lbl.kind === 'mountain' ? 'rgba(241, 245, 249, 0.78)' : lbl.kind === 'desert' ? 'rgba(254, 243, 199, 0.76)' : 'rgba(226, 232, 240, 0.65)';
+				el.setAttribute('fill', col);
+				el.setAttribute('font-size', String(lbl.size));
+				el.setAttribute('font-family', 'Cinzel, Georgia, serif');
+				el.setAttribute('font-style', lbl.kind === 'sea' ? 'italic' : 'normal');
+				el.setAttribute('font-weight', lbl.kind === 'mountain' ? '700' : '600');
+				el.setAttribute('letter-spacing', lbl.kind === 'sea' ? '0.2em' : '0.12em');
+				el.setAttribute('style', 'text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92);');
+				el.textContent = lbl.text;
+				labelsLayer.appendChild(el);
+			});
+		}
+
+		function applyMapStyleMode(mode) {
+			mapState.styleMode = mode;
+			if (terrainImgEl) {
+				terrainImgEl.style.display = (mode === 'terrain') ? '' : 'none';
+			}
+			if (nightLayerEl) {
+				nightLayerEl.style.display = (mode === 'terrain') ? 'none' : '';
+			}
+			if (riversLayer) {
+				riversLayer.style.opacity = (mode === 'terrain') ? '1' : '0.68';
+			}
 		}
 
 		function escHtml(str) {
@@ -3444,15 +3869,15 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 					for (var i = 0; i < placed.length; i++) {
 						var dx = placed[i].x - x;
 						var dy = placed[i].y - y;
-						if (dx * dx + dy * dy < 324) { // 18px min separation
+						if (dx * dx + dy * dy < 380) { // ~19.5px min separation
 							collides = true;
 							break;
 						}
 					}
 					if (!collides) break;
 					attempt++;
-					var angle = attempt * 2.39996; // Golden angle spiral
-					var radius = 11 + Math.floor(attempt / 5) * 9;
+					var angle = attempt * 2.39996;
+					var radius = 13 + Math.floor(attempt / 5) * 10;
 					x = base.x + Math.cos(angle) * radius;
 					y = base.y + Math.sin(angle) * radius;
 				}
@@ -3481,9 +3906,9 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 				var dot = document.createElementNS(SVG_NS, 'circle');
 				dot.setAttribute('cx', p.x.toFixed(1));
 				dot.setAttribute('cy', p.y.toFixed(1));
-				dot.setAttribute('r', '4');
-				dot.setAttribute('fill', '#f6d889');
-				dot.setAttribute('stroke', '#8f2416');
+				dot.setAttribute('r', '4.2');
+				dot.setAttribute('fill', '#fef08a');
+				dot.setAttribute('stroke', '#0f172a');
 				dot.setAttribute('stroke-width', '1.6');
 				journeysLayer.appendChild(dot);
 			});
@@ -3515,7 +3940,7 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 				'<div class="bp-svg-tooltip-seq">Action #' + story.action_seq + ' &middot; Nar #' + story.narration_seq + '</div>' +
 				'<div class="bp-svg-tooltip-title">' + escHtml(story.title) + '</div>' +
 				'<div class="bp-svg-tooltip-loc">' + escHtml(story.ancient_location) + '</div>';
-			tooltipEl.style.left = Math.max(125, Math.min(rect.width - 125, clientX - rect.left)) + 'px';
+			tooltipEl.style.left = Math.max(130, Math.min(rect.width - 130, clientX - rect.left)) + 'px';
 			tooltipEl.style.top = Math.max(76, clientY - rect.top) + 'px';
 			tooltipEl.classList.add('is-visible');
 		}
@@ -3538,7 +3963,7 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 					var isAct = parseInt(g.getAttribute('data-story-id'), 10) === storyId;
 					g.classList.toggle('is-active', isAct);
 					if (isAct && g.parentNode) {
-						g.parentNode.appendChild(g); // bring active pin to front
+						g.parentNode.appendChild(g);
 					}
 				});
 			}
@@ -3565,13 +3990,11 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 				mapCountEl.textContent = n + (n === 1 ? ' story' : ' stories');
 			}
 
-			// Ensure activeId stays valid
 			var found = items.some(function(it) { return it.story.id === mapState.activeId; });
 			if (!found) {
 				mapState.activeId = items.length ? items[0].story.id : null;
 			}
 
-			// Render SVG Pins
 			if (pinsLayer) {
 				pinsLayer.innerHTML = '';
 				items.forEach(function(it) {
@@ -3584,16 +4007,15 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 					g.setAttribute('role', 'button');
 					g.setAttribute('aria-label', '#' + getSeqNum(s) + ' ' + s.title + ' — ' + s.ancient_location);
 
-					// Connector hair if radially deconflicted from exact anchor
 					if (Math.abs(it.x - it.baseX) > 2 || Math.abs(it.y - it.baseY) > 2) {
 						var stem = document.createElementNS(SVG_NS, 'line');
 						stem.setAttribute('x1', it.baseX.toFixed(1));
 						stem.setAttribute('y1', it.baseY.toFixed(1));
 						stem.setAttribute('x2', it.x.toFixed(1));
 						stem.setAttribute('y2', it.y.toFixed(1));
-						stem.setAttribute('stroke', color);
-						stem.setAttribute('stroke-width', '0.9');
-						stem.setAttribute('stroke-opacity', '0.5');
+						stem.setAttribute('stroke', '#fde68a');
+						stem.setAttribute('stroke-width', '1');
+						stem.setAttribute('stroke-opacity', '0.6');
 						g.appendChild(stem);
 					}
 
@@ -3601,31 +4023,34 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 					ring.setAttribute('class', 'bp-svg-pin-ring');
 					ring.setAttribute('cx', it.x.toFixed(1));
 					ring.setAttribute('cy', it.y.toFixed(1));
-					ring.setAttribute('r', '10');
-					ring.setAttribute('stroke', color);
+					ring.setAttribute('r', '10.5');
+					ring.setAttribute('stroke', '#fde68a');
 					g.appendChild(ring);
 
 					var circle = document.createElementNS(SVG_NS, 'circle');
 					circle.setAttribute('cx', it.x.toFixed(1));
 					circle.setAttribute('cy', it.y.toFixed(1));
-					circle.setAttribute('r', '9.5');
+					circle.setAttribute('r', '10');
 					circle.setAttribute('fill', color);
-					circle.setAttribute('stroke', '#fffdf8');
-					circle.setAttribute('stroke-width', '1.8');
+					circle.setAttribute('stroke', '#fef3c7');
+					circle.setAttribute('stroke-width', '1.9');
+					circle.setAttribute('style', 'filter: drop-shadow(0 2px 4px rgba(0,0,0,0.65));');
 					g.appendChild(circle);
 
 					var label = document.createElementNS(SVG_NS, 'text');
 					label.setAttribute('x', it.x.toFixed(1));
-					label.setAttribute('y', (it.y + 3.2).toFixed(1));
+					label.setAttribute('y', (it.y + 3.4).toFixed(1));
 					label.setAttribute('text-anchor', 'middle');
 					label.setAttribute('fill', '#ffffff');
 					label.setAttribute('font-family', 'Plus Jakarta Sans, sans-serif');
-					label.setAttribute('font-size', '8.5');
+					label.setAttribute('font-size', '9');
 					label.setAttribute('font-weight', '700');
 					label.textContent = String(getSeqNum(s));
 					g.appendChild(label);
 
-					g.addEventListener('click', function() {
+					g.addEventListener('click', function(ev) {
+						if (mapState.dragMoved) return;
+						ev.stopPropagation();
 						stopMapPlayback();
 						selectMapStory(s.id, true);
 					});
@@ -3644,7 +4069,6 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 				});
 			}
 
-			// Render Frameless Vertical Timeline Rows
 			if (timelineListEl) {
 				if (!items.length) {
 					timelineListEl.innerHTML = '<p style="color:#7c6044;font-size:13px;padding:18px 4px;">No chronicles match your filters.</p>';
@@ -3709,6 +4133,74 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			if (mapState.inited) return;
 			mapState.inited = true;
 
+			buildKojdRiversAndLabels();
+			if (!mapState.terrainBuilt && terrainImgEl) {
+				mapState.terrainBuilt = true;
+				var url = buildKojdTerrainDataUrl();
+				if (url) {
+					terrainImgEl.setAttribute('href', url);
+					applyMapStyleMode('terrain');
+				} else {
+					applyMapStyleMode('night');
+				}
+			}
+
+			// Drag-pan & wheel-zoom on SVG map (just like KOJD)
+			if (svgEl) {
+				svgEl.addEventListener('wheel', function(ev) {
+					ev.preventDefault();
+					var vb = mapState.viewBox.slice();
+					var factor = ev.deltaY > 0 ? 1.14 : 0.88;
+					var newW = Math.max(260, Math.min(KOJD_GEO.width, vb[2] * factor));
+					var newH = Math.max(220, Math.min(KOJD_GEO.height, vb[3] * factor));
+					var rect = svgEl.getBoundingClientRect();
+					var rx = (ev.clientX - rect.left) / Math.max(1, rect.width);
+					var ry = (ev.clientY - rect.top) / Math.max(1, rect.height);
+					var nx = Math.max(0, Math.min(KOJD_GEO.width - newW, vb[0] + (vb[2] - newW) * rx));
+					var ny = Math.max(0, Math.min(KOJD_GEO.height - newH, vb[1] + (vb[3] - newH) * ry));
+					setSvgViewBox([nx, ny, newW, newH]);
+				}, { passive: false });
+
+				svgEl.addEventListener('pointerdown', function(ev) {
+					if (ev.button !== 0) return;
+					mapState.dragging = true;
+					mapState.dragMoved = false;
+					mapState.dragStart = { x: ev.clientX, y: ev.clientY, vb: mapState.viewBox.slice() };
+					svgEl.classList.add('is-dragging');
+				});
+
+				window.addEventListener('pointermove', function(ev) {
+					if (!mapState.dragging || !mapState.dragStart || !svgEl) return;
+					var dxPx = ev.clientX - mapState.dragStart.x;
+					var dyPx = ev.clientY - mapState.dragStart.y;
+					if (Math.abs(dxPx) > 4 || Math.abs(dyPx) > 4) mapState.dragMoved = true;
+					var rect = svgEl.getBoundingClientRect();
+					var vb = mapState.dragStart.vb;
+					var dx = (dxPx / Math.max(1, rect.width)) * vb[2];
+					var dy = (dyPx / Math.max(1, rect.height)) * vb[3];
+					var nx = Math.max(0, Math.min(KOJD_GEO.width - vb[2], vb[0] - dx));
+					var ny = Math.max(0, Math.min(KOJD_GEO.height - vb[3], vb[1] - dy));
+					setSvgViewBox([nx, ny, vb[2], vb[3]]);
+				});
+
+				window.addEventListener('pointerup', function() {
+					if (!mapState.dragging) return;
+					mapState.dragging = false;
+					if (svgEl) svgEl.classList.remove('is-dragging');
+					setTimeout(function() { mapState.dragMoved = false; }, 30);
+				});
+			}
+
+			document.querySelectorAll('[data-bp-map-style]').forEach(function(btn) {
+				btn.addEventListener('click', function() {
+					var m = btn.getAttribute('data-bp-map-style') || 'terrain';
+					document.querySelectorAll('[data-bp-map-style]').forEach(function(b) {
+						b.classList.toggle('is-active', b === btn);
+					});
+					applyMapStyleMode(m);
+				});
+			});
+
 			document.querySelectorAll('[data-bp-map-sort]').forEach(function(btn) {
 				btn.addEventListener('click', function() {
 					mapState.sortMode = btn.getAttribute('data-bp-map-sort') || 'action';
@@ -3766,9 +4258,9 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 						b.classList.toggle('is-active', b === btn);
 					});
 					if (v === 'full') {
-						setSvgViewBox([0, 0, 800, 840]);
+						setSvgViewBox([0, 0, KOJD_GEO.width, KOJD_GEO.height]);
 					} else {
-						setSvgViewBox([40, 20, 620, 500]);
+						setSvgViewBox([170, 40, 610, 475]);
 					}
 				});
 			});
@@ -3778,12 +4270,12 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 					var dir = btn.getAttribute('data-bp-map-zoom');
 					var vb = mapState.viewBox.slice();
 					var factor = dir === 'in' ? 0.8 : 1.25;
-					var newW = Math.max(240, Math.min(800, vb[2] * factor));
-					var newH = Math.max(200, Math.min(840, vb[3] * factor));
+					var newW = Math.max(260, Math.min(KOJD_GEO.width, vb[2] * factor));
+					var newH = Math.max(220, Math.min(KOJD_GEO.height, vb[3] * factor));
 					var cx = vb[0] + vb[2] / 2;
 					var cy = vb[1] + vb[3] / 2;
-					var nx = Math.max(0, Math.min(800 - newW, cx - newW / 2));
-					var ny = Math.max(0, Math.min(840 - newH, cy - newH / 2));
+					var nx = Math.max(0, Math.min(KOJD_GEO.width - newW, cx - newW / 2));
+					var ny = Math.max(0, Math.min(KOJD_GEO.height - newH, cy - newH / 2));
 					setSvgViewBox([nx, ny, newW, newH]);
 				});
 			});
