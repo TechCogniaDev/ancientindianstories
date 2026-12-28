@@ -12,12 +12,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AIS_TIMELOCATION_VERSION', '2.8.1' );
+define( 'AIS_TIMELOCATION_VERSION', '2.9.0' );
 define( 'AIS_GOOGLE_FONTS_URL', 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap' );
 define( 'AIS_TIMELOCATION_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AIS_TIMELOCATION_URL', plugin_dir_url( __FILE__ ) );
 define( 'AIS_EXPLORER_PAGE_SLUG', 'explore-ancient-indian-stories-by-sequence-of-action-sacred-geography' );
 define( 'AIS_EXPLORER_PAGE_TITLE', 'Explore Ancient Indian Stories by Sequence of Action & Sacred Geography' );
+define( 'AIS_KOJD_GAME_PAGE_SLUG', 'kingdoms-of-jambudvipa' );
+define( 'AIS_KOJD_GAME_PAGE_TITLE', 'Kingdoms of Jambudvipa — Free Browser Grand Strategy MMO' );
+define( 'AIS_KOJD_GAME_URL', 'https://kojd.ancientindianstories.com/' );
 define( 'AIS_ORIGINAL_LOGO_REMOTE_URL', 'https://i0.wp.com/ancientindianstories.com/wp-content/uploads/2022/11/cropped-20221119_145455_0000-1.jpg?fit=500%2C345&ssl=1' );
 define( 'AIS_ORIGINAL_LOGO_LOCAL_PATH', '/wp-content/uploads/2022/11/cropped-20221119_145455_0000-1.jpg' );
 
@@ -238,6 +241,66 @@ function ais_is_explorer_page() {
 }
 
 /**
+ * 1C. AUTO-CREATE & ROUTE DEDICATED KINGDOMS OF JAMBUDVIPA (KOJD) GAME MARKETING PAGE
+ */
+function ais_ensure_kojd_game_page( $force = false ) {
+	$saved_id = intval( get_option( 'ais_kojd_game_page_id', 0 ) );
+	if ( ! $force && $saved_id > 0 ) {
+		$existing_post = get_post( $saved_id );
+		if ( $existing_post && 'publish' === $existing_post->post_status && 'page' === $existing_post->post_type ) {
+			return $saved_id;
+		}
+	}
+
+	$by_path = get_page_by_path( AIS_KOJD_GAME_PAGE_SLUG, OBJECT, 'page' );
+	if ( $by_path && 'publish' === $by_path->post_status ) {
+		update_option( 'ais_kojd_game_page_id', intval( $by_path->ID ) );
+		return intval( $by_path->ID );
+	}
+
+	$page_id = wp_insert_post( array(
+		'post_title'     => AIS_KOJD_GAME_PAGE_TITLE,
+		'post_name'      => AIS_KOJD_GAME_PAGE_SLUG,
+		'post_content'   => 'Kingdoms of Jambudvipa — Free Browser Historical Grand Strategy MMO (https://kojd.ancientindianstories.com/).',
+		'post_status'    => 'publish',
+		'post_type'      => 'page',
+		'comment_status' => 'closed',
+		'ping_status'    => 'closed',
+	) );
+
+	if ( ! is_wp_error( $page_id ) && $page_id > 0 ) {
+		update_option( 'ais_kojd_game_page_id', intval( $page_id ) );
+		flush_rewrite_rules( false );
+		return intval( $page_id );
+	}
+
+	return 0;
+}
+add_action( 'init', 'ais_ensure_kojd_game_page', 5 );
+
+function ais_get_kojd_game_page_url() {
+	$page_id = intval( get_option( 'ais_kojd_game_page_id', 0 ) );
+	if ( $page_id > 0 ) {
+		$url = get_permalink( $page_id );
+		if ( $url ) {
+			return $url;
+		}
+	}
+	return home_url( '/' . AIS_KOJD_GAME_PAGE_SLUG . '/' );
+}
+
+function ais_is_kojd_game_page() {
+	if ( is_admin() || wp_doing_ajax() || wp_is_json_request() || ! is_page() ) {
+		return false;
+	}
+	$page_id = intval( get_option( 'ais_kojd_game_page_id', 0 ) );
+	if ( $page_id > 0 && is_page( $page_id ) ) {
+		return true;
+	}
+	return is_page( AIS_KOJD_GAME_PAGE_SLUG ) || is_page( AIS_KOJD_GAME_PAGE_TITLE );
+}
+
+/**
  * Determine whether the current request should render the LOTRProject-style Bharatavarsha Portal Template
  */
 function ais_is_lotr_portal_view() {
@@ -248,6 +311,12 @@ function ais_is_lotr_portal_view() {
 }
 
 add_filter( 'template_include', function( $template ) {
+	if ( ais_is_kojd_game_page() ) {
+		$game_template = AIS_TIMELOCATION_DIR . 'includes/template-kojd-game.php';
+		if ( file_exists( $game_template ) ) {
+			return $game_template;
+		}
+	}
 	if ( ais_is_lotr_portal_view() ) {
 		$portal_template = AIS_TIMELOCATION_DIR . 'includes/template-lotr-portal.php';
 		if ( file_exists( $portal_template ) ) {
@@ -261,6 +330,7 @@ register_activation_hook( __FILE__, function() {
 	ais_repair_broken_cache_and_css( true );
 	ais_seed_curated_stories( true );
 	ais_ensure_explorer_page( true );
+	ais_ensure_kojd_game_page( true );
 } );
 
 /**
@@ -654,9 +724,9 @@ add_action( 'wp_enqueue_scripts', function() {
 	remove_action( 'wp_enqueue_scripts', 'writeup_enqueue_google_fonts' );
 	wp_dequeue_style( 'roboto' );
 
-	// On the LOTRProject-style Bharatavarsha Portal (Home + Explorer Page), dequeue ALL legacy theme & plugin styles/scripts
-	// so the page loads with 0 render-blocking CSS/JS and 0.000 CLS (Leaflet & Atlas CSS/JS load on-demand when Map tab opens)
-	if ( ais_is_lotr_portal_view() ) {
+	// On the LOTRProject-style Bharatavarsha Portal (Home + Explorer Page) and Kingdoms of Jambudvipa Game Page,
+	// dequeue ALL legacy theme & plugin styles/scripts for 0 render-blocking CSS/JS and 0.000 CLS
+	if ( ais_is_lotr_portal_view() || ais_is_kojd_game_page() ) {
 		global $wp_styles, $wp_scripts;
 		if ( isset( $wp_styles->queue ) && is_array( $wp_styles->queue ) ) {
 			foreach ( $wp_styles->queue as $st_handle ) {
@@ -1004,6 +1074,7 @@ add_action( 'wp_body_open', 'ais_render_reading_progress_bar', 5 );
 function ais_get_lotr_sticky_masthead_html() {
 	$home_url    = home_url( '/' );
 	$atlas_url   = ais_get_explorer_page_url();
+	$game_page   = ais_get_kojd_game_page_url();
 	$logo_url    = ais_get_official_logo_url();
 	$total_count = count( ais_get_all_timelocation_stories() );
 	$is_about    = is_page( 'about' );
@@ -1203,6 +1274,10 @@ function ais_get_lotr_sticky_masthead_html() {
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
 					<span>Statistics</span>
 				</a>
+				<a href="<?php echo esc_url( $game_page ); ?>" class="bp-nav-tab">
+					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg>
+					<span>Game</span>
+				</a>
 				<span class="bp-nav-divider" aria-hidden="true"></span>
 				<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>" class="bp-nav-tab bp-nav-link-secondary <?php echo $is_about ? 'is-active' : ''; ?>">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
@@ -1219,7 +1294,7 @@ function ais_get_lotr_sticky_masthead_html() {
  * Server-Side HTML Optimizer (Zero-CLS Header Unification, Server-Side Story Card Chips & WCAG Accessibility Fixes)
  */
 function ais_optimize_frontend_html( $html ) {
-	if ( empty( $html ) || false === strpos( $html, '<body' ) || ais_is_lotr_portal_view() ) {
+	if ( empty( $html ) || false === strpos( $html, '<body' ) || ais_is_lotr_portal_view() || ais_is_kojd_game_page() ) {
 		return $html;
 	}
 

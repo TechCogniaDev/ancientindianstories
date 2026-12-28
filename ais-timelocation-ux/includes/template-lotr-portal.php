@@ -394,6 +394,7 @@ $genealogy_branches = array(
 
 $home_url  = home_url( '/' );
 $atlas_url = ais_get_explorer_page_url();
+$game_page = function_exists( 'ais_get_kojd_game_page_url' ) ? ais_get_kojd_game_page_url() : home_url( '/kingdoms-of-jambudvipa/' );
 $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_logo_url() : home_url( '/wp-content/uploads/2022/11/cropped-20221119_145455_0000-1.jpg' );
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -1572,6 +1573,10 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
 					<span>Statistics</span>
 				</button>
+				<a href="<?php echo esc_url( $game_page ); ?>" class="bp-nav-tab">
+					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg>
+					<span>Game</span>
+				</a>
 				<span class="bp-nav-divider" aria-hidden="true"></span>
 				<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>" class="bp-nav-tab bp-nav-link-secondary">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
@@ -1907,6 +1912,7 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 				</div>
 			</div>
 			<div style="display:flex;gap:16px;flex-wrap:wrap;">
+				<a href="<?php echo esc_url( $game_page ); ?>">Kingdoms of Jambudvipa (Game)</a>
 				<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>">About</a>
 				<a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a>
 				<a href="<?php echo esc_url( home_url( '/terms-of-service/' ) ); ?>">Terms of Service</a>
