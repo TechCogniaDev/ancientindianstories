@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AIS_TIMELOCATION_VERSION', '3.4.0' );
+define( 'AIS_TIMELOCATION_VERSION', '3.5.0' );
 define( 'AIS_GOOGLE_FONTS_URL', 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap' );
 define( 'AIS_TIMELOCATION_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AIS_TIMELOCATION_URL', plugin_dir_url( __FILE__ ) );
@@ -533,6 +533,12 @@ add_filter( 'template_include', function( $template ) {
 		$portal_template = AIS_TIMELOCATION_DIR . 'includes/template-lotr-portal.php';
 		if ( file_exists( $portal_template ) ) {
 			return $portal_template;
+		}
+	}
+	if ( is_singular( 'post' ) ) {
+		$single_template = AIS_TIMELOCATION_DIR . 'includes/template-single-story.php';
+		if ( file_exists( $single_template ) ) {
+			return $single_template;
 		}
 	}
 	return $template;
@@ -1610,7 +1616,7 @@ function ais_optimize_frontend_html( $html ) {
 }
 
 add_action( 'template_redirect', function() {
-	if ( ! is_admin() && ! wp_doing_ajax() && ! wp_is_json_request() && ! ais_is_lotr_portal_view() ) {
+	if ( ! is_admin() && ! wp_doing_ajax() && ! wp_is_json_request() && ! ais_is_lotr_portal_view() && ! ais_is_kojd_game_page() && ! ais_is_about_page() && ! is_singular( 'post' ) ) {
 		ob_start( 'ais_optimize_frontend_html' );
 	}
 }, 1 );
@@ -1695,7 +1701,7 @@ add_action( 'loop_start', function( $query ) {
  * 9. SINGLE STORY POST: IN-ARTICLE TIMELOCATION PASSPORT, MINI-MAP & SEQUENCE PREV/NEXT NAVIGATOR
  */
 add_filter( 'the_content', function( $content ) {
-	if ( ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
+	if ( defined( 'AIS_RENDERING_SINGLE_TEMPLATE' ) || ! is_singular( 'post' ) || ! in_the_loop() || ! is_main_query() ) {
 		return $content;
 	}
 

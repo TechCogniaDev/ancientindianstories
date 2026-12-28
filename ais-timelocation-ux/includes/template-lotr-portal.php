@@ -5075,6 +5075,15 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 				});
 			});
 
+			// Support deep-linking from article pages (?story=<id>)
+			try {
+				var urlParams = new URLSearchParams(window.location.search);
+				var deepStoryId = parseInt(urlParams.get('story') || '', 10);
+				if (deepStoryId > 0) {
+					mapState.activeId = deepStoryId;
+				}
+			} catch (err) {}
+
 			renderSvgAtlas();
 		}
 
