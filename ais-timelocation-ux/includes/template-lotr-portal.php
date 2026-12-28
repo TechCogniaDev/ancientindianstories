@@ -3069,6 +3069,9 @@ if ( function_exists( 'ais_render_seo_head_tags' ) ) {
 			.bp-matrix-grid {
 				grid-template-columns: repeat(2, 1fr);
 			}
+			.bp-toolbar .bp-sort-group {
+				display: none;
+			}
 			.bp-toolbar-right {
 				width: 100%;
 				justify-content: space-between;
