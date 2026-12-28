@@ -10,12 +10,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $home_url     = home_url( '/' );
+$tree_url     = function_exists( 'ais_get_family_tree_page_url' ) ? ais_get_family_tree_page_url() : home_url( '/family-tree/' );
 $atlas_url    = ais_get_explorer_page_url();
+$stats_url    = function_exists( 'ais_get_statistics_page_url' ) ? ais_get_statistics_page_url() : home_url( '/statistics/' );
 $game_page    = function_exists( 'ais_get_kojd_game_page_url' ) ? ais_get_kojd_game_page_url() : home_url( '/kingdoms-of-jambudvipa/' );
 $about_url    = function_exists( 'ais_get_about_page_url' ) ? ais_get_about_page_url() : home_url( '/about/' );
 $game_url     = defined( 'AIS_KOJD_GAME_URL' ) ? AIS_KOJD_GAME_URL : 'https://kojd.ancientindianstories.com/';
 $logo_url     = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_logo_url() : home_url( '/wp-content/uploads/2022/11/cropped-20221119_145455_0000-1.jpg' );
 $total_count  = count( ais_get_all_timelocation_stories() );
+$site_name    = get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'Ancient Indian Stories';
 $fonts_url    = defined( 'AIS_GOOGLE_FONTS_URL' ) ? AIS_GOOGLE_FONTS_URL : 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
 $nominate_api = rest_url( 'ais/v1/nominate' );
 
@@ -77,9 +80,47 @@ $donation_tiers = array(
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>About the Initiative, Roadmap, Donate &amp; Contribute | <?php echo esc_html( get_bloginfo( 'name' ) ); ?></title>
-	<meta name="description" content="Learn about the Ancient Indian Stories initiative, how we are building the Bharatavarsha Legendarium (chronology, interactive family tree & sacred atlas), how to donate, and how to nominate yourself to contribute stories, research, or artwork.">
-	<link rel="canonical" href="<?php echo esc_url( $about_url ); ?>">
+<?php
+$about_title = 'About the Initiative, Roadmap, Donate & Contribute | ' . $site_name;
+$about_desc  = 'Learn about the Ancient Indian Stories initiative, how we are building the Bharatavarsha Legendarium (chronology, interactive family tree & sacred atlas), how to donate, and how to nominate yourself to contribute stories, research, or artwork.';
+$about_graph = array(
+	array(
+		'@type'       => 'AboutPage',
+		'@id'         => $about_url . '#webpage',
+		'url'         => $about_url,
+		'name'        => $about_title,
+		'description' => $about_desc,
+		'isPartOf'    => array( '@id' => $home_url . '#website' ),
+		'mainEntity'  => array( '@id' => $home_url . '#organization' ),
+		'inLanguage'  => 'en-US',
+	),
+);
+if ( function_exists( 'ais_seo_breadcrumb_node' ) ) {
+	$about_graph[] = ais_seo_breadcrumb_node(
+		$about_url,
+		array(
+			array( 'name' => 'Home', 'url' => $home_url ),
+			array( 'name' => 'About', 'url' => $about_url ),
+		)
+	);
+}
+if ( function_exists( 'ais_render_seo_head_tags' ) ) {
+	ais_render_seo_head_tags( array(
+		'title'         => $about_title,
+		'description'   => $about_desc,
+		'canonical'     => $about_url,
+		'keywords'      => 'About Ancient Indian Stories, Bharatavarsha Legendarium, Contribute Indian Mythology, Donate Ancient Indian Stories, Mahabharata Preservation Project',
+		'og_type'       => 'website',
+		'image'         => function_exists( 'ais_seo_default_image_url' ) ? ais_seo_default_image_url() : $logo_url,
+		'image_alt'     => 'About Ancient Indian Stories — The Bharatavarsha Legendarium Initiative',
+		'json_ld_graph' => $about_graph,
+	) );
+} else {
+	echo "\t<title>" . esc_html( $about_title ) . "</title>\n";
+	echo "\t<meta name=\"description\" content=\"" . esc_attr( $about_desc ) . "\">\n";
+	echo "\t<link rel=\"canonical\" href=\"" . esc_url( $about_url ) . "\">\n";
+}
+?>
 	<link rel="icon" type="image/jpeg" href="<?php echo esc_url( $logo_url ); ?>">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -956,7 +997,7 @@ $donation_tiers = array(
 					<span>Chronicles</span>
 					<span class="bp-nav-badge"><?php echo intval( $total_count ); ?></span>
 				</a>
-				<a href="<?php echo esc_url( add_query_arg( 'tab', 'tree', $home_url ) ); ?>" class="bp-nav-tab">
+				<a href="<?php echo esc_url( $tree_url ); ?>" class="bp-nav-tab">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="2" y="17" width="6" height="4" rx="1"/><rect x="16" y="17" width="6" height="4" rx="1"/><path d="M12 7v5"/><path d="M5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/></svg>
 					<span>Family Tree</span>
 				</a>
@@ -964,7 +1005,7 @@ $donation_tiers = array(
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
 					<span>Map &amp; Timeline</span>
 				</a>
-				<a href="<?php echo esc_url( add_query_arg( 'tab', 'stats', $home_url ) ); ?>" class="bp-nav-tab">
+				<a href="<?php echo esc_url( $stats_url ); ?>" class="bp-nav-tab">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
 					<span>Statistics</span>
 				</a>
@@ -1240,10 +1281,14 @@ $donation_tiers = array(
 				</div>
 			</div>
 			<div style="display:flex;gap:16px;flex-wrap:wrap;">
+				<a href="<?php echo esc_url( $tree_url ); ?>">Family Tree</a>
+				<a href="<?php echo esc_url( $atlas_url ); ?>">Map &amp; Timeline</a>
+				<a href="<?php echo esc_url( $stats_url ); ?>">Statistics</a>
 				<a href="<?php echo esc_url( $game_page ); ?>">Kingdoms of Jambudvipa (Game)</a>
 				<a href="<?php echo esc_url( $about_url ); ?>">About</a>
 				<a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a>
 				<a href="<?php echo esc_url( home_url( '/terms-of-service/' ) ); ?>">Terms of Service</a>
+				<a href="<?php echo esc_url( home_url( '/sitemap_index.xml' ) ); ?>">Sitemap</a>
 			</div>
 		</div>
 	</footer>

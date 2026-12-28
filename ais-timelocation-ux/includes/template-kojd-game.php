@@ -11,11 +11,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $home_url    = home_url( '/' );
+$tree_url    = function_exists( 'ais_get_family_tree_page_url' ) ? ais_get_family_tree_page_url() : home_url( '/family-tree/' );
 $atlas_url   = ais_get_explorer_page_url();
+$stats_url   = function_exists( 'ais_get_statistics_page_url' ) ? ais_get_statistics_page_url() : home_url( '/statistics/' );
 $game_page   = ais_get_kojd_game_page_url();
+$about_url   = function_exists( 'ais_get_about_page_url' ) ? ais_get_about_page_url() : home_url( '/about/' );
 $game_url    = defined( 'AIS_KOJD_GAME_URL' ) ? AIS_KOJD_GAME_URL : 'https://kojd.ancientindianstories.com/';
 $logo_url    = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_logo_url() : home_url( '/wp-content/uploads/2022/11/cropped-20221119_145455_0000-1.jpg' );
 $total_count = count( ais_get_all_timelocation_stories() );
+$site_name   = get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'Ancient Indian Stories';
 $fonts_url   = defined( 'AIS_GOOGLE_FONTS_URL' ) ? AIS_GOOGLE_FONTS_URL : 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap';
 
 $kojd_assets = array(
@@ -163,46 +167,73 @@ $donation_tiers = array(
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Kingdoms of Jambudvipa — Free Browser Grand Strategy MMO | <?php echo esc_html( get_bloginfo( 'name' ) ); ?></title>
-	<meta name="description" content="Play Kingdoms of Jambudvipa free in your browser. Command ancient Indian empires across 78 historic provinces in 4 historical eras — Mahabharata, Maurya, Gupta &amp; Mughal. Explore features, gameplay, Imperial Passes, Gold Vault packs, and Royal Patronage donations.">
-	<link rel="canonical" href="<?php echo esc_url( $game_page ); ?>">
+<?php
+$kojd_title = 'Kingdoms of Jambudvipa — Free Browser Grand Strategy MMO | ' . $site_name;
+$kojd_desc  = 'Play Kingdoms of Jambudvipa free in your browser. Command ancient Indian empires across 78 historic provinces in 4 historical eras — Mahabharata, Maurya, Gupta & Mughal. Explore features, gameplay, Imperial Passes, Gold Vault packs, and Royal Patronage donations.';
+$kojd_graph = array(
+	array(
+		'@type'       => 'WebPage',
+		'@id'         => $game_page . '#webpage',
+		'url'         => $game_page,
+		'name'        => $kojd_title,
+		'description' => $kojd_desc,
+		'isPartOf'    => array( '@id' => $home_url . '#website' ),
+		'inLanguage'  => 'en-US',
+	),
+	array(
+		'@type'               => 'VideoGame',
+		'@id'                 => $game_page . '#videogame',
+		'name'                => 'Kingdoms of Jambudvipa',
+		'alternateName'       => array( 'Samrajya', 'KOJD', 'Kingdoms of Jambudvipa MMO' ),
+		'url'                 => $game_url,
+		'mainEntityOfPage'    => $game_page,
+		'image'               => $kojd_assets['cover'],
+		'description'         => 'Free-to-play historical grand strategy browser MMO spanning 78 provinces across ancient India (Jambudvipa), Persia, Suvarnabhumi, and Nusantara across 4 historical eras.',
+		'genre'               => array( 'Grand Strategy', 'MMO', 'Historical Strategy', '4X' ),
+		'gamePlatform'        => 'Web Browser',
+		'applicationCategory' => 'Game',
+		'operatingSystem'     => 'Web Browser',
+		'offers'              => array(
+			'@type'        => 'Offer',
+			'price'        => '0',
+			'priceCurrency'=> 'USD',
+			'availability' => 'https://schema.org/InStock',
+			'url'          => $game_url,
+		),
+		'publisher'           => array( '@id' => $home_url . '#organization' ),
+	),
+);
+if ( function_exists( 'ais_seo_breadcrumb_node' ) ) {
+	$kojd_graph[] = ais_seo_breadcrumb_node(
+		$game_page,
+		array(
+			array( 'name' => 'Home', 'url' => $home_url ),
+			array( 'name' => 'Kingdoms of Jambudvipa (Game)', 'url' => $game_page ),
+		)
+	);
+}
+if ( function_exists( 'ais_render_seo_head_tags' ) ) {
+	ais_render_seo_head_tags( array(
+		'title'         => $kojd_title,
+		'description'   => $kojd_desc,
+		'canonical'     => $game_page,
+		'keywords'      => 'Kingdoms of Jambudvipa, KOJD, Ancient India Strategy Game, Free Browser MMO, Mahabharata Strategy Game, Maurya Empire Game, Gupta Empire, Grand Strategy Browser Game, Imperial Passes',
+		'og_type'       => 'website',
+		'image'         => $kojd_assets['cover'],
+		'image_alt'     => 'Kingdoms of Jambudvipa — Free Historical Browser Grand Strategy MMO',
+		'json_ld_graph' => $kojd_graph,
+	) );
+} else {
+	echo "\t<title>" . esc_html( $kojd_title ) . "</title>\n";
+	echo "\t<meta name=\"description\" content=\"" . esc_attr( $kojd_desc ) . "\">\n";
+	echo "\t<link rel=\"canonical\" href=\"" . esc_url( $game_page ) . "\">\n";
+}
+?>
 	<link rel="icon" type="image/jpeg" href="<?php echo esc_url( $logo_url ); ?>">
-	<meta property="og:type" content="website">
-	<meta property="og:title" content="Kingdoms of Jambudvipa — Free Browser Grand Strategy MMO">
-	<meta property="og:description" content="Unite 78 historic provinces across ancient Jambudvipa, Persia, Suvarnabhumi &amp; Nusantara in 60-day real-time multiplayer strategy campaigns.">
-	<meta property="og:image" content="<?php echo esc_url( $kojd_assets['cover'] ); ?>">
-	<meta property="og:url" content="<?php echo esc_url( $game_page ); ?>">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="<?php echo esc_url( $fonts_url ); ?>" rel="stylesheet">
 	<link rel="preload" as="image" href="<?php echo esc_url( $kojd_assets['cover'] ); ?>" fetchpriority="high">
-	<script type="application/ld+json">
-	{
-		"@context": "https://schema.org",
-		"@type": "VideoGame",
-		"name": "Kingdoms of Jambudvipa",
-		"alternateName": ["Samrajya", "KOJ", "Kingdoms of Jambudvipa MMO"],
-		"url": "https://kojd.ancientindianstories.com/",
-		"image": "https://kojd.ancientindianstories.com/images/og-cover.jpg",
-		"description": "Free-to-play historical grand strategy browser MMO spanning 78 provinces across ancient India (Jambudvipa), Persia, Suvarnabhumi, and Nusantara across 4 historical eras.",
-		"genre": ["Grand Strategy", "MMO", "Historical Strategy", "4X"],
-		"gamePlatform": "Web Browser",
-		"applicationCategory": "Game",
-		"operatingSystem": "Desktop Web Browser",
-		"offers": {
-			"@type": "Offer",
-			"price": "0",
-			"priceCurrency": "USD",
-			"availability": "https://schema.org/InStock",
-			"url": "https://kojd.ancientindianstories.com/"
-		},
-		"publisher": {
-			"@type": "Organization",
-			"name": "ancientindianstories.com",
-			"url": "https://ancientindianstories.com/"
-		}
-	}
-	</script>
 	<style id="ais-kojd-game-css">
 		@font-face {
 			font-family: 'Cinzel Fallback';
@@ -1279,7 +1310,7 @@ $donation_tiers = array(
 					<span>Chronicles</span>
 					<span class="bp-nav-badge"><?php echo intval( $total_count ); ?></span>
 				</a>
-				<a href="<?php echo esc_url( add_query_arg( 'tab', 'tree', $home_url ) ); ?>" class="bp-nav-tab">
+				<a href="<?php echo esc_url( $tree_url ); ?>" class="bp-nav-tab">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="2" y="17" width="6" height="4" rx="1"/><rect x="16" y="17" width="6" height="4" rx="1"/><path d="M12 7v5"/><path d="M5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/></svg>
 					<span>Family Tree</span>
 				</a>
@@ -1287,7 +1318,7 @@ $donation_tiers = array(
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
 					<span>Map &amp; Timeline</span>
 				</a>
-				<a href="<?php echo esc_url( add_query_arg( 'tab', 'stats', $home_url ) ); ?>" class="bp-nav-tab">
+				<a href="<?php echo esc_url( $stats_url ); ?>" class="bp-nav-tab">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
 					<span>Statistics</span>
 				</a>
@@ -1296,7 +1327,7 @@ $donation_tiers = array(
 					<span>Game</span>
 				</a>
 				<span class="bp-nav-divider" aria-hidden="true"></span>
-				<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>" class="bp-nav-tab bp-nav-link-secondary">
+				<a href="<?php echo esc_url( $about_url ); ?>" class="bp-nav-tab bp-nav-link-secondary">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
 					<span>About</span>
 				</a>
@@ -1750,9 +1781,12 @@ $donation_tiers = array(
 			</div>
 			<div style="display:flex;gap:16px;flex-wrap:wrap;">
 				<a href="<?php echo esc_url( $game_url ); ?>" target="_blank" rel="noopener noreferrer">Play Game</a>
-				<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>">About</a>
+				<a href="<?php echo esc_url( $tree_url ); ?>">Family Tree</a>
+				<a href="<?php echo esc_url( $atlas_url ); ?>">Map &amp; Timeline</a>
+				<a href="<?php echo esc_url( $about_url ); ?>">About</a>
 				<a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a>
 				<a href="<?php echo esc_url( home_url( '/terms-of-service/' ) ); ?>">Terms of Service</a>
+				<a href="<?php echo esc_url( home_url( '/sitemap_index.xml' ) ); ?>">Sitemap</a>
 			</div>
 		</div>
 	</footer>

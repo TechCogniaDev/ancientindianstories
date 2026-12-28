@@ -12,12 +12,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'AIS_TIMELOCATION_VERSION', '2.16.1' );
+define( 'AIS_TIMELOCATION_VERSION', '3.0.0' );
 define( 'AIS_GOOGLE_FONTS_URL', 'https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap' );
 define( 'AIS_TIMELOCATION_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AIS_TIMELOCATION_URL', plugin_dir_url( __FILE__ ) );
 define( 'AIS_EXPLORER_PAGE_SLUG', 'explore-ancient-indian-stories-by-sequence-of-action-sacred-geography' );
 define( 'AIS_EXPLORER_PAGE_TITLE', 'Explore Ancient Indian Stories by Sequence of Action & Sacred Geography' );
+define( 'AIS_FAMILY_TREE_PAGE_SLUG', 'family-tree' );
+define( 'AIS_FAMILY_TREE_PAGE_TITLE', 'Family Tree (Vamshavali) of Bharatavarsha' );
+define( 'AIS_STATISTICS_PAGE_SLUG', 'statistics' );
+define( 'AIS_STATISTICS_PAGE_TITLE', 'Statistics of the Bharatavarsha Chronicles' );
 define( 'AIS_KOJD_GAME_PAGE_SLUG', 'kingdoms-of-jambudvipa' );
 define( 'AIS_KOJD_GAME_PAGE_TITLE', 'Kingdoms of Jambudvipa — Free Browser Grand Strategy MMO' );
 define( 'AIS_KOJD_GAME_URL', 'https://kojd.ancientindianstories.com/' );
@@ -28,6 +32,7 @@ define( 'AIS_ORIGINAL_LOGO_LOCAL_PATH', '/wp-content/uploads/2022/11/cropped-202
 
 require_once AIS_TIMELOCATION_DIR . 'includes/story-seed-data.php';
 require_once AIS_TIMELOCATION_DIR . 'includes/bharatavarsha-map-paths.php';
+require_once AIS_TIMELOCATION_DIR . 'includes/seo-engine.php';
 
 /**
  * 0. PREVENT BROKEN JETPACK BOOST CSS CONCATENATION, DISABLE WP EMOJI & EMBEDS, HIDE FRONTEND ADMIN BAR & PURGE STALE PRE-WP CACHE
@@ -377,13 +382,122 @@ function ais_is_about_page() {
 }
 
 /**
+ * 1E. AUTO-CREATE & ROUTE DEDICATED SEO URLs FOR FAMILY TREE (/family-tree/) AND STATISTICS (/statistics/)
+ */
+function ais_ensure_named_page( $option_key, $slug, $title, $content, $force = false ) {
+	$saved_id = intval( get_option( $option_key, 0 ) );
+	if ( ! $force && $saved_id > 0 ) {
+		$existing = get_post( $saved_id );
+		if ( $existing && 'publish' === $existing->post_status && 'page' === $existing->post_type ) {
+			return $saved_id;
+		}
+	}
+
+	$by_path = get_page_by_path( $slug, OBJECT, 'page' );
+	if ( $by_path ) {
+		if ( 'publish' !== $by_path->post_status ) {
+			wp_update_post( array( 'ID' => intval( $by_path->ID ), 'post_status' => 'publish' ) );
+		}
+		update_option( $option_key, intval( $by_path->ID ) );
+		return intval( $by_path->ID );
+	}
+
+	$page_id = wp_insert_post( array(
+		'post_title'     => $title,
+		'post_name'      => $slug,
+		'post_content'   => $content,
+		'post_status'    => 'publish',
+		'post_type'      => 'page',
+		'comment_status' => 'closed',
+		'ping_status'    => 'closed',
+	) );
+
+	if ( ! is_wp_error( $page_id ) && $page_id > 0 ) {
+		update_option( $option_key, intval( $page_id ) );
+		flush_rewrite_rules( false );
+		return intval( $page_id );
+	}
+	return 0;
+}
+
+function ais_ensure_section_pages( $force = false ) {
+	ais_ensure_named_page(
+		'ais_family_tree_page_id',
+		AIS_FAMILY_TREE_PAGE_SLUG,
+		AIS_FAMILY_TREE_PAGE_TITLE,
+		'Interactive Vamshavali Mind Map tracing the Cosmic, Bhargava, Lunar, Bharata, and Kuru dynasties of Bharatavarsha.',
+		$force
+	);
+	ais_ensure_named_page(
+		'ais_statistics_page_id',
+		AIS_STATISTICS_PAGE_SLUG,
+		AIS_STATISTICS_PAGE_TITLE,
+		'Quantitative corpus analytics across Cosmic Eras, Mahabharata Sub-Parvas, Sacred Geography realms, and key hubs of Bharatavarsha.',
+		$force
+	);
+}
+add_action( 'init', 'ais_ensure_section_pages', 5 );
+
+function ais_get_family_tree_page_url() {
+	$page_id = intval( get_option( 'ais_family_tree_page_id', 0 ) );
+	if ( $page_id > 0 ) {
+		$url = get_permalink( $page_id );
+		if ( $url ) {
+			return $url;
+		}
+	}
+	return home_url( '/' . AIS_FAMILY_TREE_PAGE_SLUG . '/' );
+}
+
+function ais_get_statistics_page_url() {
+	$page_id = intval( get_option( 'ais_statistics_page_id', 0 ) );
+	if ( $page_id > 0 ) {
+		$url = get_permalink( $page_id );
+		if ( $url ) {
+			return $url;
+		}
+	}
+	return home_url( '/' . AIS_STATISTICS_PAGE_SLUG . '/' );
+}
+
+function ais_request_path_slug() {
+	return isset( $_SERVER['REQUEST_URI'] ) ? strtolower( trim( (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ), '/' ) ) : '';
+}
+
+function ais_is_family_tree_page() {
+	if ( is_admin() || wp_doing_ajax() || wp_is_json_request() ) {
+		return false;
+	}
+	if ( is_page() ) {
+		$page_id = intval( get_option( 'ais_family_tree_page_id', 0 ) );
+		if ( ( $page_id > 0 && is_page( $page_id ) ) || is_page( AIS_FAMILY_TREE_PAGE_SLUG ) ) {
+			return true;
+		}
+	}
+	return ( AIS_FAMILY_TREE_PAGE_SLUG === ais_request_path_slug() );
+}
+
+function ais_is_statistics_page() {
+	if ( is_admin() || wp_doing_ajax() || wp_is_json_request() ) {
+		return false;
+	}
+	if ( is_page() ) {
+		$page_id = intval( get_option( 'ais_statistics_page_id', 0 ) );
+		if ( ( $page_id > 0 && is_page( $page_id ) ) || is_page( AIS_STATISTICS_PAGE_SLUG ) ) {
+			return true;
+		}
+	}
+	return ( AIS_STATISTICS_PAGE_SLUG === ais_request_path_slug() );
+}
+
+/**
  * Determine whether the current request should render the LOTRProject-style Bharatavarsha Portal Template
  */
 function ais_is_lotr_portal_view() {
 	if ( is_admin() || wp_doing_ajax() || wp_is_json_request() ) {
 		return false;
 	}
-	return is_home() || is_front_page() || ais_is_explorer_page();
+	return is_home() || is_front_page() || ais_is_explorer_page() || ais_is_family_tree_page() || ais_is_statistics_page();
 }
 
 add_filter( 'template_include', function( $template ) {
@@ -399,12 +513,22 @@ add_filter( 'template_include', function( $template ) {
 		}
 	}
 	if ( ais_is_kojd_game_page() ) {
+		status_header( 200 );
+		global $wp_query;
+		if ( isset( $wp_query ) ) {
+			$wp_query->is_404 = false;
+		}
 		$game_template = AIS_TIMELOCATION_DIR . 'includes/template-kojd-game.php';
 		if ( file_exists( $game_template ) ) {
 			return $game_template;
 		}
 	}
 	if ( ais_is_lotr_portal_view() ) {
+		status_header( 200 );
+		global $wp_query;
+		if ( isset( $wp_query ) ) {
+			$wp_query->is_404 = false;
+		}
 		$portal_template = AIS_TIMELOCATION_DIR . 'includes/template-lotr-portal.php';
 		if ( file_exists( $portal_template ) ) {
 			return $portal_template;
@@ -419,6 +543,7 @@ register_activation_hook( __FILE__, function() {
 	ais_ensure_explorer_page( true );
 	ais_ensure_kojd_game_page( true );
 	ais_ensure_about_page( true );
+	ais_ensure_section_pages( true );
 } );
 
 /**
@@ -1244,17 +1369,20 @@ add_action( 'wp_body_open', 'ais_render_reading_progress_bar', 5 );
 
 /**
  * Render the LOTRProject-style Sticky Masthead HTML for Single Story Posts & Archive Pages
+ * IMPORTANT: Never use ob_start() inside this function because it is invoked inside an ob_start() output buffer callback!
  */
 function ais_get_lotr_sticky_masthead_html() {
-	$home_url    = home_url( '/' );
-	$atlas_url   = ais_get_explorer_page_url();
-	$game_page   = ais_get_kojd_game_page_url();
-	$logo_url    = ais_get_official_logo_url();
-	$total_count = count( ais_get_all_timelocation_stories() );
-	$is_about    = is_page( 'about' );
-	$is_story    = is_singular( 'post' );
-	ob_start();
-	?>
+	$home_url    = esc_url( home_url( '/' ) );
+	$tree_url    = esc_url( ais_get_family_tree_page_url() );
+	$atlas_url   = esc_url( ais_get_explorer_page_url() );
+	$stats_url   = esc_url( ais_get_statistics_page_url() );
+	$game_page   = esc_url( ais_get_kojd_game_page_url() );
+	$about_url   = esc_url( ais_get_about_page_url() );
+	$total_count = intval( count( ais_get_all_timelocation_stories() ) );
+	$story_cls   = is_singular( 'post' ) ? ' is-active' : '';
+	$about_cls   = is_page( 'about' ) ? ' is-active' : '';
+
+	return <<<HTML
 	<style id="ais-lotr-single-masthead-css">
 		html, body { margin-top: 0 !important; padding-top: 0 !important; }
 		#header, #subheader, #owl-featured, #wpadminbar, .ais-header-ribbon { display: none !important; height: 0 !important; margin: 0 !important; padding: 0 !important; }
@@ -1290,18 +1418,12 @@ function ais_get_lotr_sticky_masthead_html() {
 		.bp-brand-title {
 			font-family: 'Cinzel', Georgia, serif;
 			font-size: clamp(15px, 2.2vw, 20px);
-			font-weight: 700;
+			font-weight: 800;
 			letter-spacing: 0.06em;
 			text-transform: uppercase;
 			color: #f6d889;
 			line-height: 1.15;
 			margin: 0;
-		}
-		.bp-brand-sub {
-			font-size: 11px;
-			color: #d6c3a5;
-			letter-spacing: 0.04em;
-			display: block;
 		}
 		.bp-module-nav {
 			display: flex;
@@ -1310,7 +1432,6 @@ function ais_get_lotr_sticky_masthead_html() {
 			padding: 0;
 			background: transparent;
 			border: none;
-			border-radius: 0;
 			overflow-x: auto;
 			scrollbar-width: none;
 			-webkit-overflow-scrolling: touch;
@@ -1327,7 +1448,6 @@ function ais_get_lotr_sticky_masthead_html() {
 			font-weight: 500;
 			letter-spacing: 0.02em;
 			padding: 10px 2px;
-			border-radius: 0;
 			text-decoration: none !important;
 			white-space: nowrap;
 			display: inline-flex;
@@ -1356,112 +1476,58 @@ function ais_get_lotr_sticky_masthead_html() {
 			opacity: 0.65;
 			transition: opacity 0.18s ease, color 0.18s ease;
 		}
-		.bp-nav-tab:hover {
-			background: transparent;
-			color: #fffaf0 !important;
-		}
+		.bp-nav-tab:hover { color: #fffaf0 !important; }
 		.bp-nav-tab:hover .bp-nav-icon { opacity: 0.95; }
-		.bp-nav-tab:hover::after {
-			transform: scaleX(1);
-			opacity: 0.35;
-		}
-		.bp-nav-tab:focus-visible {
-			outline: 2px solid #f6d889;
-			outline-offset: 4px;
-			border-radius: 4px;
-		}
-		.bp-nav-tab.is-active {
-			background: transparent;
-			border: none;
-			color: #f6d889 !important;
-			font-weight: 600;
-			box-shadow: none;
-		}
+		.bp-nav-tab:hover::after { transform: scaleX(1); opacity: 0.35; }
+		.bp-nav-tab.is-active { color: #f6d889 !important; font-weight: 600; }
 		.bp-nav-tab.is-active .bp-nav-icon { opacity: 1; color: #f6d889; }
-		.bp-nav-tab.is-active::after {
-			transform: scaleX(1);
-			opacity: 1;
-			box-shadow: 0 0 8px rgba(246, 216, 137, 0.45);
-		}
-		.bp-nav-badge {
-			font-size: 11px;
-			line-height: 1;
-			padding: 0;
-			margin-left: 1px;
-			background: transparent;
-			color: rgba(246, 216, 137, 0.6);
-			font-weight: 600;
-			font-variant-numeric: tabular-nums;
-		}
-		.bp-nav-tab.is-active .bp-nav-badge {
-			background: transparent;
-			color: rgba(246, 216, 137, 0.85);
-		}
-		.bp-nav-divider {
-			width: 1px;
-			height: 16px;
-			background: rgba(200, 145, 40, 0.24);
-			margin: 0 -4px;
-			flex-shrink: 0;
-		}
-		.bp-nav-link-secondary {
-			color: #a3967f !important;
-			font-weight: 500;
-		}
-		.bp-nav-link-secondary:hover {
-			color: #f6d889 !important;
-		}
+		.bp-nav-tab.is-active::after { transform: scaleX(1); opacity: 1; box-shadow: 0 0 8px rgba(246, 216, 137, 0.45); }
+		.bp-nav-badge { font-size: 11px; line-height: 1; margin-left: 1px; color: rgba(246, 216, 137, 0.65); font-weight: 600; font-variant-numeric: tabular-nums; }
+		.bp-nav-divider { width: 1px; height: 16px; background: rgba(200, 145, 40, 0.24); margin: 0 -4px; flex-shrink: 0; }
+		.bp-nav-link-secondary { color: #a3967f !important; }
+		.bp-nav-link-secondary:hover { color: #f6d889 !important; }
 		@media (max-width: 767px) {
-			.bp-masthead-inner {
-				flex-direction: column;
-				align-items: stretch;
-				gap: 8px;
-				padding: 10px 12px;
-			}
-			.bp-brand-sub { display: none; }
+			.bp-masthead-inner { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 12px; }
 			.bp-module-nav { width: 100%; gap: 18px; padding: 0 2px; }
 			.bp-nav-tab { font-size: 13px; padding: 8px 0; min-height: 38px; }
 		}
 	</style>
 	<header class="bp-masthead" role="banner">
 		<div class="bp-masthead-inner">
-			<a href="<?php echo esc_url( $home_url ); ?>" class="bp-brand">
-				<span class="bp-brand-text">
-					<span class="bp-brand-title">Ancient Indian Stories</span>
-				</span>
+			<a href="{$home_url}" class="bp-brand">
+				<span class="bp-brand-text"><span class="bp-brand-title">Ancient Indian Stories</span></span>
 			</a>
 			<nav class="bp-module-nav" aria-label="Bharatavarsha Project Modules">
-				<a href="<?php echo esc_url( $home_url ); ?>" class="bp-nav-tab <?php echo $is_story ? 'is-active' : ''; ?>">
+				<a href="{$home_url}" class="bp-nav-tab{$story_cls}">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
 					<span>Chronicles</span>
-					<span class="bp-nav-badge"><?php echo intval( $total_count ); ?></span>
+					<span class="bp-nav-badge">{$total_count}</span>
 				</a>
-				<a href="<?php echo esc_url( add_query_arg( 'tab', 'tree', $home_url ) ); ?>" class="bp-nav-tab">
+				<a href="{$tree_url}" class="bp-nav-tab">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="2" y="17" width="6" height="4" rx="1"/><rect x="16" y="17" width="6" height="4" rx="1"/><path d="M12 7v5"/><path d="M5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/></svg>
 					<span>Family Tree</span>
 				</a>
-				<a href="<?php echo esc_url( $atlas_url ); ?>" class="bp-nav-tab">
+				<a href="{$atlas_url}" class="bp-nav-tab">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
 					<span>Map &amp; Timeline</span>
 				</a>
-				<a href="<?php echo esc_url( add_query_arg( 'tab', 'stats', $home_url ) ); ?>" class="bp-nav-tab">
+				<a href="{$stats_url}" class="bp-nav-tab">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
 					<span>Statistics</span>
 				</a>
-				<a href="<?php echo esc_url( $game_page ); ?>" class="bp-nav-tab">
+				<a href="{$game_page}" class="bp-nav-tab">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg>
 					<span>Game</span>
 				</a>
 				<span class="bp-nav-divider" aria-hidden="true"></span>
-				<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>" class="bp-nav-tab bp-nav-link-secondary <?php echo $is_about ? 'is-active' : ''; ?>">
+				<a href="{$about_url}" class="bp-nav-tab bp-nav-link-secondary{$about_cls}">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
 					<span>About</span>
 				</a>
 			</nav>
 		</div>
 	</header>
-	<?php
-	return ob_get_clean();
+HTML;
 }
 
 /**
@@ -1474,12 +1540,15 @@ function ais_optimize_frontend_html( $html ) {
 
 	// 1. Replace Writeup's legacy #header and #subheader (#owl-featured carousel) with the Zero-CLS LOTRProject Masthead
 	$lotr_masthead = ais_get_lotr_sticky_masthead_html();
-	$html          = preg_replace(
+	$replaced      = preg_replace(
 		'/<header id="header"[\s\S]*?<\/header><!--\/#header-->(\s*<div id="subheader"[\s\S]*?<\/div><!--\/#subheader-->)?/i',
 		$lotr_masthead,
 		$html,
 		1
 	);
+	if ( is_string( $replaced ) && '' !== $replaced ) {
+		$html = $replaced;
+	}
 
 	// 2. Server-Side Story Card Timelocation Chips & Featured Hero Badges (Zero JS Layout Shift)
 	$seeds = ais_get_curated_story_seed_data();

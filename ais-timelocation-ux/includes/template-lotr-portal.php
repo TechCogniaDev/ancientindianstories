@@ -12,14 +12,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 $all_stories = ais_get_all_timelocation_stories();
 $total_count = count( $all_stories );
 
-// Determine default active tab & sort mode
+// Determine default active tab from clean canonical route (with legacy ?tab= fallback)
+$is_tree_page  = function_exists( 'ais_is_family_tree_page' ) && ais_is_family_tree_page();
 $is_atlas_page = ais_is_explorer_page();
-$active_tab    = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : ( $is_atlas_page ? 'map' : 'chronicles' );
+$is_stats_page = function_exists( 'ais_is_statistics_page' ) && ais_is_statistics_page();
+
+if ( $is_tree_page ) {
+	$default_tab = 'tree';
+} elseif ( $is_atlas_page ) {
+	$default_tab = 'map';
+} elseif ( $is_stats_page ) {
+	$default_tab = 'stats';
+} else {
+	$default_tab = 'chronicles';
+}
+
+$active_tab = isset( $_GET['tab'] ) ? sanitize_key( $_GET['tab'] ) : $default_tab;
 if ( 'timeline' === $active_tab ) {
 	$active_tab = 'map';
 }
 if ( ! in_array( $active_tab, array( 'chronicles', 'tree', 'map', 'stats' ), true ) ) {
-	$active_tab = 'chronicles';
+	$active_tab = $default_tab;
 }
 
 $current_sort = isset( $_GET['ais_sort'] ) ? sanitize_key( $_GET['ais_sort'] ) : 'action_asc';
@@ -393,19 +406,152 @@ $genealogy_branches = array(
 );
 
 $home_url       = home_url( '/' );
+$tree_url       = function_exists( 'ais_get_family_tree_page_url' ) ? ais_get_family_tree_page_url() : home_url( '/family-tree/' );
 $atlas_url      = ais_get_explorer_page_url();
+$stats_url      = function_exists( 'ais_get_statistics_page_url' ) ? ais_get_statistics_page_url() : home_url( '/statistics/' );
 $game_page      = function_exists( 'ais_get_kojd_game_page_url' ) ? ais_get_kojd_game_page_url() : home_url( '/kingdoms-of-jambudvipa/' );
+$about_url      = function_exists( 'ais_get_about_page_url' ) ? ais_get_about_page_url() : home_url( '/about/' );
 $game_url       = defined( 'AIS_KOJD_GAME_URL' ) ? AIS_KOJD_GAME_URL : 'https://kojd.ancientindianstories.com/';
 $game_cover_url = 'https://kojd.ancientindianstories.com/images/og-cover.jpg';
 $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_logo_url() : home_url( '/wp-content/uploads/2022/11/cropped-20221119_145455_0000-1.jpg' );
+$site_name      = get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'Ancient Indian Stories';
+
+// Build unique per-section SEO metadata & JSON-LD structured data
+$chronicles_itemlist = array();
+$item_pos            = 1;
+foreach ( $all_stories as $st ) {
+	$chronicles_itemlist[] = array(
+		'@type'    => 'ListItem',
+		'position' => $item_pos++,
+		'name'     => $st['title'],
+		'url'      => $st['url'],
+	);
+}
+
+$section_seo_map = array(
+	'chronicles' => array(
+		'title'         => $site_name . ' — The Bharatavarsha Legendarium Project',
+		'description'   => 'Explore ' . intval( $total_count ) . ' interconnected Ancient Indian Stories from the Mahabharata, Ramayana, Vedas, and Puranas by Chronological Sequence of Action, Genealogy Mind Map, and Sacred Geography of Bharatavarsha.',
+		'canonical'     => $home_url,
+		'keywords'      => 'Ancient Indian Stories, Mahabharata, Adi Parva, Ramayana, Puranas, Vedas, Bharatavarsha, Indian Mythology, Chronological Mahabharata, Kingdoms of Jambudvipa',
+		'json_ld_graph' => array(
+			array(
+				'@type'       => 'CollectionPage',
+				'@id'         => $home_url . '#webpage',
+				'url'         => $home_url,
+				'name'        => $site_name . ' — Chronicles of Bharatavarsha',
+				'description' => 'Chronological archive of ' . intval( $total_count ) . ' interconnected Ancient Indian epics and stories from the Mahabharata Adi Parva, Vedas, and Puranas.',
+				'isPartOf'    => array( '@id' => $home_url . '#website' ),
+				'inLanguage'  => 'en-US',
+				'mainEntity'  => array(
+					'@type'           => 'ItemList',
+					'name'            => 'Chronological Sequence of Ancient Indian Chronicles',
+					'numberOfItems'   => intval( $total_count ),
+					'itemListOrder'   => 'https://schema.org/ItemListOrderAscending',
+					'itemListElement' => $chronicles_itemlist,
+				),
+			),
+		),
+	),
+	'tree'       => array(
+		'title'         => 'Vamshavali Family Tree Mind Map of Ancient Indian Epics | ' . $site_name,
+		'description'   => 'Explore the interactive 18-generation Vamshavali genealogy mind map tracing Cosmic & Kashyapa lineages, Bhargava & Angirasa Rishis, and the Lunar–Paurava–Bharata–Kuru royal dynasty of the Mahabharata.',
+		'canonical'     => $tree_url,
+		'keywords'      => 'Mahabharata Family Tree, Vamshavali, Kuru Dynasty Genealogy, Chandravamsha, Lunar Dynasty, Kashyapa Lineage, Bhargava Rishis, Bharata Family Tree, Ancient Indian Genealogy',
+		'json_ld_graph' => array(
+			array(
+				'@type'       => 'CollectionPage',
+				'@id'         => $tree_url . '#webpage',
+				'url'         => $tree_url,
+				'name'        => 'Vamshavali — Interactive Family Tree Mind Map of Bharatavarsha',
+				'description' => 'Interactive pan-and-zoom genealogical mind map connecting 28 legendary ancestors, sages, and kings across 18 generations of Ancient Indian epics.',
+				'isPartOf'    => array( '@id' => $home_url . '#website' ),
+				'inLanguage'  => 'en-US',
+			),
+			function_exists( 'ais_seo_breadcrumb_node' ) ? ais_seo_breadcrumb_node(
+				$tree_url,
+				array(
+					array( 'name' => 'Home', 'url' => $home_url ),
+					array( 'name' => 'Family Tree (Vamshavali)', 'url' => $tree_url ),
+				)
+			) : array(),
+		),
+	),
+	'map'        => array(
+		'title'         => 'Interactive Map & Chronological Timeline of Bharatavarsha | ' . $site_name,
+		'description'   => 'Navigate ancient Bharatavarsha on an interactive shaded terrain SVG map and chronological timeline spanning ' . intval( $total_count ) . ' Mahabharata episodes across Hastinapura, Kurukshetra, Naimisharanya, Takshashila, and Pratishthana.',
+		'canonical'     => $atlas_url,
+		'keywords'      => 'Map of Bharatavarsha, Mahabharata Sacred Geography, Ancient Indian Kingdoms Map, Hastinapura, Kurukshetra, Naimisharanya, Takshashila, Pratishthana, Chronological Sequence of Action',
+		'json_ld_graph' => array(
+			array(
+				'@type'       => 'CollectionPage',
+				'@id'         => $atlas_url . '#webpage',
+				'url'         => $atlas_url,
+				'name'        => 'Interactive Map & Narrative Sequence Timeline of Bharatavarsha',
+				'description' => 'Geospatial SVG atlas and chronological sequence timeline mapping ' . intval( $total_count ) . ' episodes across terrestrial kingdoms, river tirthas, and celestial realms.',
+				'isPartOf'    => array( '@id' => $home_url . '#website' ),
+				'inLanguage'  => 'en-US',
+			),
+			function_exists( 'ais_seo_breadcrumb_node' ) ? ais_seo_breadcrumb_node(
+				$atlas_url,
+				array(
+					array( 'name' => 'Home', 'url' => $home_url ),
+					array( 'name' => 'Map & Timeline of Bharatavarsha', 'url' => $atlas_url ),
+				)
+			) : array(),
+		),
+	),
+	'stats'      => array(
+		'title'         => 'Statistics & Quantitative Lore Breakdown of Bharatavarsha | ' . $site_name,
+		'description'   => 'Quantitative breakdown of ' . intval( $total_count ) . ' Ancient Indian chronicles across 5 Cosmic Eras, Adi Parva sub-parvas, sacred geography hubs, multi-stop pilgrimage journeys, and royal dynasties.',
+		'canonical'     => $stats_url,
+		'keywords'      => 'Mahabharata Statistics, Adi Parva Breakdown, Ancient Indian Lore Analytics, Bharatavarsha Corpus Data, Cosmic Eras Distribution',
+		'json_ld_graph' => array(
+			array(
+				'@type'       => 'Dataset',
+				'@id'         => $stats_url . '#dataset',
+				'url'         => $stats_url,
+				'name'        => 'Bharatavarsha Chronicles Quantitative Lore Dataset',
+				'description' => 'Structured chronological, textual, and geospatial breakdown of ' . intval( $total_count ) . ' Ancient Indian epic chronicles across 5 narrative eras and terrestrial/celestial realms.',
+				'creator'     => array( '@id' => $home_url . '#organization' ),
+				'inLanguage'  => 'en-US',
+				'isAccessibleForFree' => true,
+			),
+			function_exists( 'ais_seo_breadcrumb_node' ) ? ais_seo_breadcrumb_node(
+				$stats_url,
+				array(
+					array( 'name' => 'Home', 'url' => $home_url ),
+					array( 'name' => 'Statistics', 'url' => $stats_url ),
+				)
+			) : array(),
+		),
+	),
+);
+
+$current_seo = isset( $section_seo_map[ $active_tab ] ) ? $section_seo_map[ $active_tab ] : $section_seo_map['chronicles'];
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title><?php echo esc_html( get_bloginfo( 'name' ) ); ?> — The Bharatavarsha Legendarium Project</title>
-	<meta name="description" content="Explore Ancient Indian Epics from the Mahabharata, Ramayana, Vedas, and Puranas by Genealogy (Vamshavali), Sacred Geography Map of Bharatavarsha, and play Kingdoms of Jambudvipa free in your browser.">
-	<link rel="canonical" href="<?php echo esc_url( $is_atlas_page ? $atlas_url : $home_url ); ?>">
+<?php
+if ( function_exists( 'ais_render_seo_head_tags' ) ) {
+	ais_render_seo_head_tags( array(
+		'title'         => $current_seo['title'],
+		'description'   => $current_seo['description'],
+		'canonical'     => $current_seo['canonical'],
+		'keywords'      => $current_seo['keywords'],
+		'og_type'       => 'website',
+		'image'         => $game_cover_url,
+		'image_alt'     => $current_seo['title'],
+		'json_ld_graph' => array_values( array_filter( $current_seo['json_ld_graph'] ) ),
+	) );
+} else {
+	echo "\t<title>" . esc_html( $current_seo['title'] ) . "</title>\n";
+	echo "\t<meta name=\"description\" content=\"" . esc_attr( $current_seo['description'] ) . "\">\n";
+	echo "\t<link rel=\"canonical\" href=\"" . esc_url( $current_seo['canonical'] ) . "\">\n";
+}
+?>
 	<link rel="icon" type="image/jpeg" href="<?php echo esc_url( $logo_url ); ?>">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2835,30 +2981,30 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 				</span>
 			</a>
 
-			<nav class="bp-module-nav" role="tablist" aria-label="Bharatavarsha Project Modules">
-				<button type="button" role="tab" aria-selected="<?php echo 'chronicles' === $active_tab ? 'true' : 'false'; ?>" class="bp-nav-tab <?php echo 'chronicles' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="chronicles">
+			<nav class="bp-module-nav" aria-label="Bharatavarsha Project Modules">
+				<a href="<?php echo esc_url( $home_url ); ?>" <?php echo 'chronicles' === $active_tab ? 'aria-current="page"' : ''; ?> class="bp-nav-tab <?php echo 'chronicles' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="chronicles">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
 					<span>Chronicles</span>
 					<span class="bp-nav-badge"><?php echo intval( $total_count ); ?></span>
-				</button>
-				<button type="button" role="tab" aria-selected="<?php echo 'tree' === $active_tab ? 'true' : 'false'; ?>" class="bp-nav-tab <?php echo 'tree' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="tree">
+				</a>
+				<a href="<?php echo esc_url( $tree_url ); ?>" <?php echo 'tree' === $active_tab ? 'aria-current="page"' : ''; ?> class="bp-nav-tab <?php echo 'tree' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="tree">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="2" y="17" width="6" height="4" rx="1"/><rect x="16" y="17" width="6" height="4" rx="1"/><path d="M12 7v5"/><path d="M5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/></svg>
 					<span>Family Tree</span>
-				</button>
-				<button type="button" role="tab" aria-selected="<?php echo 'map' === $active_tab ? 'true' : 'false'; ?>" class="bp-nav-tab <?php echo 'map' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="map">
+				</a>
+				<a href="<?php echo esc_url( $atlas_url ); ?>" <?php echo 'map' === $active_tab ? 'aria-current="page"' : ''; ?> class="bp-nav-tab <?php echo 'map' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="map">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
 					<span>Map &amp; Timeline</span>
-				</button>
-				<button type="button" role="tab" aria-selected="<?php echo 'stats' === $active_tab ? 'true' : 'false'; ?>" class="bp-nav-tab <?php echo 'stats' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="stats">
+				</a>
+				<a href="<?php echo esc_url( $stats_url ); ?>" <?php echo 'stats' === $active_tab ? 'aria-current="page"' : ''; ?> class="bp-nav-tab <?php echo 'stats' === $active_tab ? 'is-active' : ''; ?>" data-bp-tab="stats">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
 					<span>Statistics</span>
-				</button>
+				</a>
 				<a href="<?php echo esc_url( $game_page ); ?>" class="bp-nav-tab">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg>
 					<span>Game</span>
 				</a>
 				<span class="bp-nav-divider" aria-hidden="true"></span>
-				<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>" class="bp-nav-tab bp-nav-link-secondary">
+				<a href="<?php echo esc_url( $about_url ); ?>" class="bp-nav-tab bp-nav-link-secondary">
 					<svg class="bp-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
 					<span>About</span>
 				</a>
@@ -3189,6 +3335,30 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 					<span class="bp-svg-legend-item"><span class="bp-stat-dot" style="background:#d97745;"></span><span>Bhargava &amp; Angirasa Rishis</span></span>
 					<span class="bp-svg-legend-item"><span class="bp-stat-dot" style="background:#e0523c;"></span><span>Lunar–Paurava–Kuru Dynasty</span></span>
 					<span class="bp-svg-legend-item"><span style="width:16px;height:0;border-top:1.5px dashed #b79557;display:inline-block;"></span><span>Cross-Lineage Union / Destiny</span></span>
+				</div>
+
+				<!-- Screen-reader & Search Crawler Semantic Index of the Vamshavali Mind Map -->
+				<div class="bp-sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;" aria-label="Vamshavali Lineage Directory">
+					<?php foreach ( $genealogy_branches as $br ) : ?>
+						<h3><?php echo esc_html( $br['branch_title'] ); ?></h3>
+						<p><?php echo esc_html( $br['branch_sub'] ); ?></p>
+						<ul>
+							<?php foreach ( $br['generations'] as $gen ) : ?>
+								<?php foreach ( $gen['nodes'] as $nd ) : ?>
+									<li>
+										<strong><?php echo esc_html( $nd['name'] ); ?></strong> (<?php echo esc_html( $nd['title'] ); ?>) — <?php echo esc_html( $nd['relation'] ); ?>
+										<?php if ( ! empty( $nd['story_ids'] ) ) : ?>
+											<?php foreach ( $nd['story_ids'] as $sid ) : ?>
+												<?php if ( isset( $story_by_id[ $sid ] ) ) : ?>
+													<a href="<?php echo esc_url( $story_by_id[ $sid ]['url'] ); ?>"><?php echo esc_html( $story_by_id[ $sid ]['title'] ); ?></a>
+												<?php endif; ?>
+											<?php endforeach; ?>
+										<?php endif; ?>
+									</li>
+								<?php endforeach; ?>
+							<?php endforeach; ?>
+						</ul>
+					<?php endforeach; ?>
 				</div>
 			</div>
 		</section>
@@ -3617,10 +3787,14 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 				</div>
 			</div>
 			<div style="display:flex;gap:16px;flex-wrap:wrap;">
+				<a href="<?php echo esc_url( $tree_url ); ?>">Family Tree</a>
+				<a href="<?php echo esc_url( $atlas_url ); ?>">Map &amp; Timeline</a>
+				<a href="<?php echo esc_url( $stats_url ); ?>">Statistics</a>
 				<a href="<?php echo esc_url( $game_page ); ?>">Kingdoms of Jambudvipa (Game)</a>
-				<a href="<?php echo esc_url( home_url( '/about/' ) ); ?>">About</a>
+				<a href="<?php echo esc_url( $about_url ); ?>">About</a>
 				<a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a>
 				<a href="<?php echo esc_url( home_url( '/terms-of-service/' ) ); ?>">Terms of Service</a>
+				<a href="<?php echo esc_url( home_url( '/sitemap_index.xml' ) ); ?>">Sitemap</a>
 			</div>
 		</div>
 	</footer>
@@ -5138,7 +5312,53 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			}
 		}
 
-		function activateTab(tabName) {
+		var TAB_SEO_META = {
+			chronicles: {
+				url: <?php echo wp_json_encode( $home_url ); ?>,
+				title: <?php echo wp_json_encode( $section_seo_map['chronicles']['title'] ); ?>,
+				description: <?php echo wp_json_encode( $section_seo_map['chronicles']['description'] ); ?>
+			},
+			tree: {
+				url: <?php echo wp_json_encode( $tree_url ); ?>,
+				title: <?php echo wp_json_encode( $section_seo_map['tree']['title'] ); ?>,
+				description: <?php echo wp_json_encode( $section_seo_map['tree']['description'] ); ?>
+			},
+			map: {
+				url: <?php echo wp_json_encode( $atlas_url ); ?>,
+				title: <?php echo wp_json_encode( $section_seo_map['map']['title'] ); ?>,
+				description: <?php echo wp_json_encode( $section_seo_map['map']['description'] ); ?>
+			},
+			stats: {
+				url: <?php echo wp_json_encode( $stats_url ); ?>,
+				title: <?php echo wp_json_encode( $section_seo_map['stats']['title'] ); ?>,
+				description: <?php echo wp_json_encode( $section_seo_map['stats']['description'] ); ?>
+			}
+		};
+
+		function updateHeadSeoForTab(tabName, pushHistory) {
+			var meta = TAB_SEO_META[tabName];
+			if (!meta) return;
+			if (meta.title) {
+				document.title = meta.title;
+			}
+			var descEl = document.querySelector('meta[name="description"]');
+			if (descEl && meta.description) {
+				descEl.setAttribute('content', meta.description);
+			}
+			var canonEl = document.querySelector('link[rel="canonical"]');
+			if (canonEl && meta.url) {
+				canonEl.setAttribute('href', meta.url);
+			}
+			if (pushHistory && window.history && typeof window.history.pushState === 'function' && meta.url) {
+				try {
+					if (window.location.href !== meta.url) {
+						window.history.pushState({ bpTab: tabName }, meta.title, meta.url);
+					}
+				} catch (err) {}
+			}
+		}
+
+		function activateTab(tabName, pushHistory) {
 			if (!panels[tabName]) return;
 			Object.keys(panels).forEach(function(k) {
 				if (panels[k]) {
@@ -5148,8 +5368,13 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			tabButtons.forEach(function(btn) {
 				var isCurrent = btn.getAttribute('data-bp-tab') === tabName;
 				btn.classList.toggle('is-active', isCurrent);
-				btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+				if (isCurrent) {
+					btn.setAttribute('aria-current', 'page');
+				} else {
+					btn.removeAttribute('aria-current');
+				}
 			});
+			updateHeadSeoForTab(tabName, !!pushHistory);
 			if (tabName === 'map') {
 				initSvgAtlasOnce();
 			} else {
@@ -5161,10 +5386,32 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		}
 
 		tabButtons.forEach(function(btn) {
-			btn.addEventListener('click', function() {
+			btn.addEventListener('click', function(e) {
+				// Preserve native browser behavior for middle-click, ctrl/cmd-click, or shift-click
+				if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === 'number' && e.button !== 0)) {
+					return;
+				}
+				e.preventDefault();
 				var target = btn.getAttribute('data-bp-tab');
-				activateTab(target);
+				activateTab(target, true);
 			});
+		});
+
+		window.addEventListener('popstate', function(e) {
+			if (e.state && e.state.bpTab) {
+				activateTab(e.state.bpTab, false);
+				return;
+			}
+			var p = (window.location.pathname || '/').replace(/\/+$/, '');
+			if (p.indexOf('/family-tree') !== -1) {
+				activateTab('tree', false);
+			} else if (p.indexOf('/statistics') !== -1) {
+				activateTab('stats', false);
+			} else if (p.indexOf('/explore-ancient-indian-stories') !== -1) {
+				activateTab('map', false);
+			} else {
+				activateTab('chronicles', false);
+			}
 		});
 
 		if (<?php echo wp_json_encode( 'map' === $active_tab ); ?>) {
@@ -5244,7 +5491,7 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 				if (eraSelect) eraSelect.value = era;
 				if (searchInput) searchInput.value = '';
 				applyArchiveFilters();
-				activateTab('chronicles');
+				activateTab('chronicles', true);
 				var mainEl = document.getElementById('bp-main-content');
 				if (mainEl) mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 			});
@@ -5254,7 +5501,7 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			btn.addEventListener('click', function() {
 				var target = btn.getAttribute('data-bp-jump-tab');
 				if (target) {
-					activateTab(target);
+					activateTab(target, true);
 					var mainEl = document.getElementById('bp-main-content');
 					if (mainEl) mainEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
 				}
