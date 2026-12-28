@@ -1498,24 +1498,61 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		}
 
 		.bp-mindmap-workspace {
-			display: grid;
-			grid-template-columns: 1.42fr 0.88fr;
-			gap: 34px;
-			align-items: start;
+			display: block;
 		}
 
 		.bp-mindmap-stage {
 			position: relative;
 			width: 100%;
-			height: 640px;
+			height: 680px;
 			border-radius: 14px;
 			overflow: hidden;
 			background-color: #090d16;
 			background-image:
-				radial-gradient(circle at 40% 45%, rgba(200, 145, 40, 0.11) 0%, transparent 55%),
+				radial-gradient(circle at 38% 45%, rgba(200, 145, 40, 0.11) 0%, transparent 55%),
 				radial-gradient(rgba(246, 216, 137, 0.08) 1px, transparent 1px);
 			background-size: 100% 100%, 26px 26px;
 			box-shadow: 0 22px 50px -16px rgba(6, 11, 20, 0.55);
+		}
+
+		.bp-mindmap-stage:fullscreen,
+		.bp-mindmap-stage:-webkit-full-screen,
+		.bp-mindmap-stage.is-fullscreen {
+			position: fixed !important;
+			inset: 0 !important;
+			width: 100vw !important;
+			height: 100vh !important;
+			border-radius: 0 !important;
+			z-index: 99999 !important;
+		}
+
+		.bp-mm-tools-left {
+			position: absolute;
+			top: 14px;
+			left: 14px;
+			z-index: 6;
+			display: inline-flex;
+			align-items: center;
+			gap: 12px;
+			padding: 7px 14px;
+			border-radius: 999px;
+			background: rgba(6, 11, 20, 0.82);
+			border: 1px solid rgba(251, 191, 36, 0.24);
+			-webkit-backdrop-filter: blur(10px);
+			backdrop-filter: blur(10px);
+			flex-wrap: wrap;
+			max-width: calc(100% - 28px);
+		}
+
+		.bp-mm-tools-left .bp-map-tool-btn {
+			display: inline-flex;
+			align-items: center;
+			gap: 5px;
+		}
+
+		.bp-mm-tools-left svg {
+			width: 13px;
+			height: 13px;
 		}
 
 		.bp-mindmap-svg {
@@ -1533,11 +1570,11 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 
 		.bp-mm-hint {
 			position: absolute;
-			left: 14px;
+			left: 16px;
 			bottom: 12px;
 			z-index: 4;
 			font-size: 11px;
-			color: rgba(226, 216, 198, 0.6);
+			color: rgba(226, 216, 198, 0.58);
 			pointer-events: none;
 		}
 
@@ -1589,64 +1626,111 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			animation: bpPinPulse 2.2s ease-out infinite;
 		}
 
-		/* Right-Side Frameless Individual Inspector */
+		/* Integrated Frosted Dark Side Panel Inside the Mind Map Stage */
 		.bp-mm-inspector {
-			border-left: 1px solid rgba(139, 98, 48, 0.22);
-			padding-left: 28px;
-			max-height: 640px;
+			position: absolute;
+			top: 0;
+			right: 0;
+			bottom: 0;
+			width: 375px;
+			max-width: 92%;
+			z-index: 8;
+			padding: 20px 22px 26px;
+			background: rgba(9, 13, 22, 0.9);
+			-webkit-backdrop-filter: blur(18px);
+			backdrop-filter: blur(18px);
+			border-left: 1px solid rgba(246, 216, 137, 0.22);
+			color: #e6dfd1;
 			overflow-y: auto;
 			scrollbar-width: thin;
-			scrollbar-color: rgba(139, 98, 48, 0.32) transparent;
+			scrollbar-color: rgba(246, 216, 137, 0.28) transparent;
+			transform: translateX(0);
+			transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.22s ease;
+			box-shadow: -18px 0 42px rgba(0, 0, 0, 0.55);
+		}
+
+		.bp-mm-inspector.is-collapsed {
+			transform: translateX(102%);
+			opacity: 0;
+			pointer-events: none;
+		}
+
+		.bp-mm-insp-top {
+			display: flex;
+			align-items: flex-start;
+			justify-content: space-between;
+			gap: 10px;
+			margin-bottom: 6px;
+		}
+
+		.bp-mm-insp-close {
+			appearance: none;
+			background: transparent;
+			border: none;
+			color: #a6b2c7;
+			cursor: pointer;
+			padding: 4px;
+			margin: -4px -4px 0 0;
+			border-radius: 6px;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			flex-shrink: 0;
+			transition: color 0.16s ease, background 0.16s ease;
+		}
+
+		.bp-mm-insp-close:hover {
+			color: #fffdf8;
+			background: rgba(255, 255, 255, 0.08);
 		}
 
 		.bp-mm-insp-kicker {
 			display: inline-flex;
 			align-items: center;
 			gap: 8px;
-			font-size: 11px;
+			font-size: 10.5px;
 			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: 0.1em;
-			color: var(--bp-crimson);
-			margin-bottom: 6px;
+			color: var(--bp-gold-bright);
 		}
 
 		.bp-mm-insp-name {
 			font-family: var(--bp-font-display);
-			font-size: 22px;
+			font-size: 20px;
 			font-weight: 800;
-			color: var(--bp-text-dark);
+			color: #fffdf8;
 			margin: 0 0 4px;
 			line-height: 1.24;
 		}
 
 		.bp-mm-insp-title {
-			font-size: 13.5px;
+			font-size: 13px;
 			font-weight: 600;
-			color: #7c542b;
-			margin-bottom: 12px;
+			color: var(--bp-gold-light);
+			margin-bottom: 10px;
 		}
 
 		.bp-mm-insp-bio {
-			font-size: 14px;
-			color: #3d2a1c;
-			line-height: 1.65;
-			margin: 0 0 20px;
+			font-size: 13.5px;
+			color: #cbd5e1;
+			line-height: 1.62;
+			margin: 0 0 18px;
 		}
 
 		.bp-mm-insp-group {
-			padding-top: 16px;
-			margin-top: 16px;
-			border-top: 1px solid rgba(139, 98, 48, 0.18);
+			padding-top: 14px;
+			margin-top: 14px;
+			border-top: 1px solid rgba(246, 216, 137, 0.16);
 		}
 
 		.bp-mm-insp-label {
-			font-size: 10.5px;
+			font-size: 10px;
 			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: 0.12em;
-			color: #7c6044;
-			margin-bottom: 10px;
+			color: #94a3b8;
+			margin-bottom: 9px;
 		}
 
 		.bp-mm-rel-list {
@@ -1659,9 +1743,9 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			appearance: none;
 			background: transparent;
 			border: none;
-			border-bottom: 1px solid rgba(143, 36, 22, 0.35);
+			border-bottom: 1px solid rgba(246, 216, 137, 0.35);
 			padding: 2px 0;
-			color: var(--bp-text-dark);
+			color: #f1e6d2;
 			font-family: var(--bp-font-sans);
 			font-size: 12.5px;
 			font-weight: 600;
@@ -1673,14 +1757,14 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		}
 
 		.bp-mm-rel-btn:hover {
-			color: var(--bp-crimson);
-			border-bottom-color: var(--bp-crimson);
+			color: var(--bp-gold-light);
+			border-bottom-color: var(--bp-gold-light);
 		}
 
 		.bp-mm-story-item {
 			display: block;
-			padding: 12px 0;
-			border-bottom: 1px solid rgba(139, 98, 48, 0.14);
+			padding: 11px 0;
+			border-bottom: 1px solid rgba(246, 216, 137, 0.12);
 			text-decoration: none !important;
 			color: inherit;
 			transition: padding-left 0.18s ease;
@@ -1695,38 +1779,38 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		}
 
 		.bp-mm-story-meta {
-			font-size: 10.5px;
+			font-size: 10px;
 			font-weight: 700;
 			text-transform: uppercase;
 			letter-spacing: 0.08em;
-			color: var(--bp-crimson);
+			color: var(--bp-gold-bright);
 			margin-bottom: 3px;
 		}
 
 		.bp-mm-story-title {
 			font-family: var(--bp-font-display);
-			font-size: 14.5px;
+			font-size: 14px;
 			font-weight: 700;
-			color: var(--bp-text-dark);
+			color: #fffdf8;
 			line-height: 1.32;
-			margin-bottom: 4px;
+			margin-bottom: 3px;
 			transition: color 0.16s ease;
 		}
 
 		.bp-mm-story-item:hover .bp-mm-story-title {
-			color: var(--bp-crimson);
+			color: var(--bp-gold-light);
 		}
 
 		.bp-mm-story-loc {
-			font-size: 12px;
-			color: #7c6044;
+			font-size: 11.5px;
+			color: #94a3b8;
 			margin-bottom: 5px;
 		}
 
 		.bp-mm-story-cta {
 			font-size: 12px;
 			font-weight: 700;
-			color: var(--bp-crimson);
+			color: var(--bp-gold-light);
 		}
 
 		.bp-mm-legend {
@@ -2647,20 +2731,15 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 				grid-template-columns: repeat(2, minmax(0, 1fr));
 			}
 			.bp-stats-grid,
-			.bp-atlas-workspace,
-			.bp-mindmap-workspace {
+			.bp-atlas-workspace {
 				grid-template-columns: 1fr;
 				gap: 28px;
 			}
 			.bp-mindmap-stage {
-				height: 480px;
+				height: 560px;
 			}
 			.bp-mm-inspector {
-				border-left: none;
-				border-top: 1px solid rgba(139, 98, 48, 0.22);
-				padding-left: 0;
-				padding-top: 22px;
-				max-height: none;
+				width: 330px;
 			}
 			.bp-atlas-timeline-col {
 				border-left: none;
@@ -3073,36 +3152,44 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 				</div>
 			</div>
 
-			<!-- Split Mind Map Canvas (Left) + Frameless Individual Detail Inspector (Right) -->
+			<!-- Full-Width Mind Map Canvas with Integrated Right-Side Inspector Panel & Full Screen Support -->
 			<div class="bp-mindmap-workspace">
-				<div>
-					<div id="bp-mindmap-stage" class="bp-mindmap-stage">
-						<div class="bp-svg-map-tools" role="group" aria-label="Mind map zoom controls">
-							<button type="button" class="bp-map-tool-btn" data-bp-mm-action="center">Center Selected</button>
-							<button type="button" class="bp-map-tool-btn" data-bp-mm-action="fit">Fit All</button>
-							<span class="bp-map-tool-sep" aria-hidden="true"></span>
-							<button type="button" class="bp-map-tool-btn" data-bp-mm-zoom="in" aria-label="Zoom in">+</button>
-							<button type="button" class="bp-map-tool-btn" data-bp-mm-zoom="out" aria-label="Zoom out">&minus;</button>
-						</div>
-
-						<svg id="bp-mindmap-svg" class="bp-mindmap-svg" viewBox="80 60 1560 1050" role="img" aria-label="Interactive Mind Map of Bharatavarsha Lineages">
-							<g id="bp-mm-edges"></g>
-							<g id="bp-mm-nodes"></g>
-						</svg>
-
-						<div class="bp-mm-hint">Drag to pan &middot; Scroll to zoom &middot; Click any node to inspect &amp; navigate</div>
+				<div id="bp-mindmap-stage" class="bp-mindmap-stage">
+					<div class="bp-mm-tools-left" role="group" aria-label="Mind map controls">
+						<button type="button" class="bp-map-tool-btn" data-bp-mm-action="center">Center</button>
+						<button type="button" class="bp-map-tool-btn" data-bp-mm-action="fit">Fit All</button>
+						<span class="bp-map-tool-sep" aria-hidden="true"></span>
+						<button type="button" class="bp-map-tool-btn" data-bp-mm-zoom="in" aria-label="Zoom in">+</button>
+						<button type="button" class="bp-map-tool-btn" data-bp-mm-zoom="out" aria-label="Zoom out">&minus;</button>
+						<span class="bp-map-tool-sep" aria-hidden="true"></span>
+						<button type="button" id="bp-mm-toggle-panel" class="bp-map-tool-btn is-active" aria-expanded="true">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+							<span>Details</span>
+						</button>
+						<span class="bp-map-tool-sep" aria-hidden="true"></span>
+						<button type="button" id="bp-mm-fullscreen" class="bp-map-tool-btn" aria-label="Toggle full screen">
+							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+							<span>Full Screen</span>
+						</button>
 					</div>
 
-					<div class="bp-mm-legend" aria-label="Lineage color legend">
-						<span class="bp-svg-legend-item"><span class="bp-stat-dot" style="background:#eab84b;"></span><span>Cosmic &amp; Kashyapa</span></span>
-						<span class="bp-svg-legend-item"><span class="bp-stat-dot" style="background:#d97745;"></span><span>Bhargava &amp; Angirasa Rishis</span></span>
-						<span class="bp-svg-legend-item"><span class="bp-stat-dot" style="background:#e0523c;"></span><span>Lunar–Paurava–Kuru Dynasty</span></span>
-						<span class="bp-svg-legend-item"><span style="width:16px;height:0;border-top:1.5px dashed #b79557;display:inline-block;"></span><span>Cross-Lineage Union / Destiny</span></span>
-					</div>
+					<svg id="bp-mindmap-svg" class="bp-mindmap-svg" viewBox="80 60 1560 1050" role="img" aria-label="Interactive Mind Map of Bharatavarsha Lineages">
+						<g id="bp-mm-edges"></g>
+						<g id="bp-mm-nodes"></g>
+					</svg>
+
+					<!-- Integrated Right-Docked Frosted Side Panel Inside Mind Map -->
+					<aside id="bp-mm-inspector" class="bp-mm-inspector" aria-live="polite" aria-label="Selected Individual Details"></aside>
+
+					<div class="bp-mm-hint">Drag to pan &middot; Scroll to zoom &middot; Click any node to inspect &amp; navigate</div>
 				</div>
 
-				<!-- Right-Side Individual Detail & Associated Links Inspector -->
-				<aside id="bp-mm-inspector" class="bp-mm-inspector" aria-live="polite" aria-label="Selected Individual Details"></aside>
+				<div class="bp-mm-legend" aria-label="Lineage color legend">
+					<span class="bp-svg-legend-item"><span class="bp-stat-dot" style="background:#eab84b;"></span><span>Cosmic &amp; Kashyapa</span></span>
+					<span class="bp-svg-legend-item"><span class="bp-stat-dot" style="background:#d97745;"></span><span>Bhargava &amp; Angirasa Rishis</span></span>
+					<span class="bp-svg-legend-item"><span class="bp-stat-dot" style="background:#e0523c;"></span><span>Lunar–Paurava–Kuru Dynasty</span></span>
+					<span class="bp-svg-legend-item"><span style="width:16px;height:0;border-top:1.5px dashed #b79557;display:inline-block;"></span><span>Cross-Lineage Union / Destiny</span></span>
+				</div>
 			</div>
 		</section>
 
@@ -4532,22 +4619,77 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			});
 		});
 
+		var mmStage = document.getElementById('bp-mindmap-stage');
 		var mmSvg = document.getElementById('bp-mindmap-svg');
 		var mmEdgesG = document.getElementById('bp-mm-edges');
 		var mmNodesG = document.getElementById('bp-mm-nodes');
 		var mmInspector = document.getElementById('bp-mm-inspector');
+		var mmTogglePanelBtn = document.getElementById('bp-mm-toggle-panel');
+		var mmFullscreenBtn = document.getElementById('bp-mm-fullscreen');
 		var mmSearch = document.getElementById('bp-mm-search');
 
 		var mmState = {
 			inited: false,
 			activeId: 'narayana-brahma',
 			branchFilter: 'all',
+			panelOpen: true,
+			isFullscreen: false,
 			vb: [80, 60, 1560, 1050],
 			animFrame: null,
 			dragging: false,
 			dragMoved: false,
 			dragStart: null
 		};
+
+		function setMmPanelOpen(open) {
+			mmState.panelOpen = !!open;
+			if (mmInspector) {
+				mmInspector.classList.toggle('is-collapsed', !mmState.panelOpen);
+			}
+			if (mmTogglePanelBtn) {
+				mmTogglePanelBtn.classList.toggle('is-active', mmState.panelOpen);
+				mmTogglePanelBtn.setAttribute('aria-expanded', mmState.panelOpen ? 'true' : 'false');
+			}
+		}
+
+		function syncFullscreenUi() {
+			var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+			var active = (fsEl === mmStage) || (mmStage && mmStage.classList.contains('is-fullscreen'));
+			mmState.isFullscreen = active;
+			if (mmFullscreenBtn) {
+				mmFullscreenBtn.classList.toggle('is-active', active);
+				var sp = mmFullscreenBtn.querySelector('span');
+				if (sp) sp.textContent = active ? 'Exit Full Screen' : 'Full Screen';
+			}
+		}
+
+		function toggleMmFullscreen() {
+			if (!mmStage) return;
+			var fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+			if (fsEl === mmStage) {
+				if (document.exitFullscreen) document.exitFullscreen();
+				else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+				mmStage.classList.remove('is-fullscreen');
+				syncFullscreenUi();
+				return;
+			}
+			if (mmStage.classList.contains('is-fullscreen')) {
+				mmStage.classList.remove('is-fullscreen');
+				syncFullscreenUi();
+				return;
+			}
+			if (mmStage.requestFullscreen) {
+				mmStage.requestFullscreen().catch(function() {
+					mmStage.classList.add('is-fullscreen');
+					syncFullscreenUi();
+				});
+			} else if (mmStage.webkitRequestFullscreen) {
+				mmStage.webkitRequestFullscreen();
+			} else {
+				mmStage.classList.add('is-fullscreen');
+				syncFullscreenUi();
+			}
+		}
 
 		function setMmViewBox(vb) {
 			mmState.vb = vb;
@@ -4582,10 +4724,12 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		function focusMmNode(nodeId, zoomW) {
 			var nd = mmNodeById[nodeId];
 			if (!nd) return;
-			var w = zoomW || Math.min(mmState.vb[2], 980);
+			var w = zoomW || Math.min(mmState.vb[2], 1020);
 			var h = w * (1050 / 1560);
-			var nx = Math.max(-120, Math.min(1820 - w, nd.x - w / 2));
-			var ny = Math.max(-60, Math.min(1180 - h, nd.y - h / 2));
+			// Offset slightly right when the right-docked side panel is open so node sits centered in visible canvas
+			var panelOffset = (mmState.panelOpen && mmStage && mmStage.clientWidth > 760) ? (w * 0.14) : 0;
+			var nx = Math.max(-160, Math.min(1880 - w, nd.x - w / 2 + panelOffset));
+			var ny = Math.max(-80, Math.min(1200 - h, nd.y - h / 2));
 			animateMmViewBox([nx, ny, w, h], 420);
 		}
 
@@ -4648,9 +4792,14 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 			}
 
 			var html =
-				'<div class="bp-mm-insp-kicker">' +
-					'<span class="bp-stat-dot" style="background:' + col + ';"></span>' +
-					'<span>' + escHtml(nd.house) + ' &middot; ' + escHtml(nd.genLabel) + '</span>' +
+				'<div class="bp-mm-insp-top">' +
+					'<div class="bp-mm-insp-kicker">' +
+						'<span class="bp-stat-dot" style="background:' + col + ';"></span>' +
+						'<span>' + escHtml(nd.house) + ' &middot; ' + escHtml(nd.genLabel) + '</span>' +
+					'</div>' +
+					'<button type="button" class="bp-mm-insp-close" id="bp-mm-close-panel" aria-label="Close side panel" title="Close details panel">' +
+						'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
+					'</button>' +
 				'</div>' +
 				'<h3 class="bp-mm-insp-name">' + escHtml(nd.name) + '</h3>' +
 				'<div class="bp-mm-insp-title">' + escHtml(nd.title) + '</div>' +
@@ -4673,6 +4822,13 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 
 			mmInspector.innerHTML = html;
 
+			var closeBtn = document.getElementById('bp-mm-close-panel');
+			if (closeBtn) {
+				closeBtn.addEventListener('click', function() {
+					setMmPanelOpen(false);
+				});
+			}
+
 			mmInspector.querySelectorAll('[data-bp-mm-goto]').forEach(function(btn) {
 				btn.addEventListener('click', function() {
 					var tid = btn.getAttribute('data-bp-mm-goto');
@@ -4684,6 +4840,9 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 		function selectMmNode(nodeId, shouldFocus) {
 			if (!mmNodeById[nodeId]) return;
 			mmState.activeId = nodeId;
+			if (shouldFocus) {
+				setMmPanelOpen(true);
+			}
 			var connected = getConnectedSet(nodeId);
 
 			if (mmNodesG) {
@@ -4942,6 +5101,25 @@ $logo_url       = function_exists( 'ais_get_official_logo_url' ) ? ais_get_offic
 					var cy = vb[1] + vb[3] / 2;
 					animateMmViewBox([cx - newW / 2, cy - newH / 2, newW, newH], 220);
 				});
+			});
+
+			if (mmTogglePanelBtn) {
+				mmTogglePanelBtn.addEventListener('click', function() {
+					setMmPanelOpen(!mmState.panelOpen);
+				});
+			}
+
+			if (mmFullscreenBtn) {
+				mmFullscreenBtn.addEventListener('click', toggleMmFullscreen);
+			}
+
+			document.addEventListener('fullscreenchange', syncFullscreenUi);
+			document.addEventListener('webkitfullscreenchange', syncFullscreenUi);
+			window.addEventListener('keydown', function(ev) {
+				if (ev.key === 'Escape' && mmStage && mmStage.classList.contains('is-fullscreen')) {
+					mmStage.classList.remove('is-fullscreen');
+					syncFullscreenUi();
+				}
 			});
 
 			if (mmSearch) {
