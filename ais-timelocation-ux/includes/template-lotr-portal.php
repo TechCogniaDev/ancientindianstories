@@ -573,19 +573,18 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 			display: block;
 		}
 
-		/* Refined Segmented Glass Navigation Rail */
+		/* Clean Frameless Editorial Underline Navigation (Zero Boxes) */
 		.bp-module-nav {
-			display: inline-flex;
+			display: flex;
 			align-items: center;
-			gap: 4px;
-			padding: 4px;
-			background: rgba(255, 255, 255, 0.04);
-			border: 1px solid rgba(200, 145, 40, 0.24);
-			border-radius: 12px;
+			gap: 24px;
+			padding: 0;
+			background: transparent;
+			border: none;
+			border-radius: 0;
 			overflow-x: auto;
 			scrollbar-width: none;
 			-webkit-overflow-scrolling: touch;
-			scroll-snap-type: x proximity;
 			max-width: 100%;
 		}
 
@@ -594,88 +593,115 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 		}
 
 		.bp-nav-tab {
+			position: relative;
 			appearance: none;
 			background: transparent;
-			border: 1px solid transparent;
-			color: #dfd2bc !important;
+			border: none;
+			color: #bfb29b !important;
 			font-family: var(--bp-font-sans);
-			font-size: 13px;
-			font-weight: 600;
-			letter-spacing: 0.015em;
-			padding: 8px 14px;
-			border-radius: 8px;
+			font-size: 13.5px;
+			font-weight: 500;
+			letter-spacing: 0.02em;
+			padding: 10px 2px;
+			border-radius: 0;
 			cursor: pointer;
 			text-decoration: none !important;
 			white-space: nowrap;
 			display: inline-flex;
 			align-items: center;
 			gap: 7px;
-			min-height: 36px;
-			scroll-snap-align: start;
-			transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+			min-height: 40px;
+			transition: color 0.18s ease;
+		}
+
+		.bp-nav-tab::after {
+			content: '';
+			position: absolute;
+			left: 0;
+			right: 0;
+			bottom: 2px;
+			height: 2px;
+			background: linear-gradient(90deg, #c89128 0%, #f6d889 50%, #c89128 100%);
+			border-radius: 2px;
+			transform: scaleX(0);
+			opacity: 0;
+			transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.22s ease;
 		}
 
 		.bp-nav-icon {
 			width: 15px;
 			height: 15px;
 			flex-shrink: 0;
-			opacity: 0.72;
-			transition: opacity 0.18s ease, transform 0.18s ease;
+			opacity: 0.65;
+			transition: opacity 0.18s ease, color 0.18s ease;
 		}
 
 		.bp-nav-tab:hover {
-			background: rgba(246, 216, 137, 0.1);
+			background: transparent;
 			color: #fffaf0 !important;
 		}
 
 		.bp-nav-tab:hover .bp-nav-icon {
-			opacity: 1;
+			opacity: 0.95;
+		}
+
+		.bp-nav-tab:hover::after {
+			transform: scaleX(1);
+			opacity: 0.35;
 		}
 
 		.bp-nav-tab:focus-visible {
 			outline: 2px solid var(--bp-gold-light);
-			outline-offset: 2px;
+			outline-offset: 4px;
+			border-radius: 4px;
 		}
 
 		.bp-nav-tab.is-active {
-			background: linear-gradient(135deg, #f5d377 0%, #c89128 100%);
-			border-color: rgba(255, 244, 214, 0.35);
-			color: #140b07 !important;
-			font-weight: 700;
-			box-shadow: inset 0 1px 0 rgba(255, 250, 232, 0.52), 0 4px 14px rgba(200, 145, 40, 0.3);
+			background: transparent;
+			border: none;
+			color: var(--bp-gold-light) !important;
+			font-weight: 600;
+			box-shadow: none;
 		}
 
 		.bp-nav-tab.is-active .bp-nav-icon {
 			opacity: 1;
+			color: var(--bp-gold-light);
+		}
+
+		.bp-nav-tab.is-active::after {
+			transform: scaleX(1);
+			opacity: 1;
+			box-shadow: 0 0 8px rgba(246, 216, 137, 0.45);
 		}
 
 		.bp-nav-badge {
 			font-size: 11px;
 			line-height: 1;
-			padding: 3px 7px;
-			border-radius: 999px;
-			background: rgba(200, 145, 40, 0.18);
-			color: var(--bp-gold-light);
-			font-weight: 700;
+			padding: 0;
+			margin-left: 1px;
+			background: transparent;
+			color: rgba(246, 216, 137, 0.6);
+			font-weight: 600;
 			font-variant-numeric: tabular-nums;
-			transition: background 0.18s ease, color 0.18s ease;
+			transition: color 0.18s ease;
 		}
 
 		.bp-nav-tab.is-active .bp-nav-badge {
-			background: rgba(20, 11, 7, 0.16);
-			color: #140b07;
+			background: transparent;
+			color: rgba(246, 216, 137, 0.85);
 		}
 
 		.bp-nav-divider {
 			width: 1px;
-			height: 20px;
+			height: 16px;
 			background: rgba(200, 145, 40, 0.24);
-			margin: 0 2px;
+			margin: 0 -4px;
 			flex-shrink: 0;
 		}
 
 		.bp-nav-link-secondary {
-			color: #bfb097 !important;
+			color: #a3967f !important;
 			font-weight: 500;
 		}
 
@@ -1507,11 +1533,12 @@ $logo_url  = function_exists( 'ais_get_official_logo_url' ) ? ais_get_official_l
 			}
 			.bp-module-nav {
 				width: 100%;
-				padding: 3px;
+				gap: 18px;
+				padding: 0 2px;
 			}
 			.bp-nav-tab {
-				font-size: 12.5px;
-				padding: 8px 12px;
+				font-size: 13px;
+				padding: 8px 0;
 				min-height: 38px;
 			}
 			.bp-pillar-cards {
